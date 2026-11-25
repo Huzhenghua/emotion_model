@@ -1,0 +1,296 @@
+nohup: ignoring input
+W1125 23:26:05.140000 45068 site-packages/torch/utils/_pytree.py:646] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1125 23:26:05.233000 45068 site-packages/torch/utils/_pytree.py:646] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+
+WARN  Python GIL is enabled: Multi-gpu quant acceleration for MoE models is sub-optimal and multi-core accelerated cpu packing is also disabled. We recommend Python >= 3.13.3t with Pytorch > 2.8 for mult-gpu quantization and multi-cpu packing with env `PYTHON_GIL=0`.
+INFO  ENV: Auto setting PYTORCH_ALLOC_CONF='expandable_segments:True' for memory saving.
+INFO  ENV: Auto setting CUDA_DEVICE_ORDER=PCI_BUS_ID for correctness.           
+INFO    ┌─────────────┐    ┌────────────────────────┐    ┌────────────┐    ┌─────────┐ │ GPT-QModel  │ -> │ ▓▓▓▓▓▓▓▓▓▓▓▓ 16bit     │ -> │ ▒▒▒▒ 8bit  │ -> │ ░░ 4bit │ └─────────────┘    └────────────────────────┘    └────────────┘    └─────────┘ GPT-QModel   : 7.12.2 Transformers : 5.24.0 Torch        : 2.15.0+cu132 Triton       : 3.9.0
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: tokenizer.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: dataset.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: backend.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: model_seqlen.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: block_name_to_quantize.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: module_name_preceding_first_block.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: batch_size.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: pad_token_id.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: max_input_length.
+INFO  QuantizeConfig: Ignoring unknown parameter in the quantization configuration: cache_block_outputs.
+INFO  QuantizeConfig: offload_to_disk_path auto set to temporary dir `/tmp/gptqmodel_h9utxjf5`
+WARNING:gptqmodel.utils.cpp:ExLlamaV2 AWQ: removing stale torch JIT build lock left by a dead process: pid=45068 path=/root/.cache/gptqmodel/torch_extensions/exllamav2_awq/a691a792276ee755/lock
+INFO  ExLlamaV2 AWQ: compiling torch.ops JIT extension in `/root/.cache/gptqmodel/torch_extensions/exllamav2_awq/a691a792276ee755`.
+[0 of 100] ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░| 0:00:00 / 0:00:00 [0/100] 0.0%Compiling extension: ExLlamaV2 AWQ... elapsed 0.0s / estimated ~35s | 0:00:00 / Compiling extension: ExLlamaV2 AWQ... elapsed 1.0s / estimated ~35s | 0:00:01 / Compiling extension: ExLlamaV2 AWQ... elapsed 2.0s / estimated ~35s | 0:00:02 / Compiling extension: ExLlamaV2 AWQ... elapsed 3.0s / estimated ~35s | 0:00:03 / Compiling extension: ExLlamaV2 AWQ... elapsed 4.0s / estimated ~35s | 0:00:04 / Compiling extension: ExLlamaV2 AWQ... elapsed 5.0s / estimated ~35s | 0:00:05 / INFO  ExLlamaV2 AWQ: torch.ops JIT compilation failed in 5.3s (estimated ~35s, -30s); using fallback path.
+Compiling extension: ExLlamaV2 AWQ... elapsed 5.0s / estimated ~35s | 0:00:05 / Compiling extension: ExLlamaV2 AWQ... elapsed 5.8s / estimated ~35s | 0:00:05 /                                                                                 WARNING:gptqmodel.utils.cpp:AWQ: removing stale torch JIT build lock left by a dead process: pid=45068 path=/root/.cache/gptqmodel/torch_extensions/awq/912ee41d5d91d8ca/lock
+INFO  AWQ: compiling torch.ops JIT extension in `/root/.cache/gptqmodel/torch_extensions/awq/912ee41d5d91d8ca`.
+[0 of 100] ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░| 0:00:00 / 0:00:00 [0/100] 0.0%Compiling extension: AWQ... elapsed 0.0s / estimated ~62s | 0:00:00 / 0:00:00 [0Compiling extension: AWQ... elapsed 1.0s / estimated ~62s | 0:00:01 / 0:01:40 [1Compiling extension: AWQ... elapsed 2.0s / estimated ~62s | 0:00:02 / 0:01:06 [3Compiling extension: AWQ... elapsed 3.0s / estimated ~62s | 0:00:03 / 0:01:15 [4Compiling extension: AWQ... elapsed 4.0s / estimated ~62s | 0:00:04 / 0:01:06 [6INFO  AWQ: torch.ops JIT compilation failed in 4.1s (estimated ~62s, -58s); using fallback path.
+Compiling extension: AWQ... elapsed 4.0s / estimated ~62s | 0:00:04 / 0:01:06 [6Compiling extension: AWQ... elapsed 4.2s / estimated ~62s | 0:00:04 / 0:01:06 [6                                                                                INFO  Kernel: Auto-selection: adding candidate `AwqGEMMTritonLinear`            
+INFO  Kernel: selected -> `AwqGEMMTritonLinear`.                                
+Loading weights:   0%|          | 0/731 [00:00<?, ?it/s]Loading weights:   0%|          | 1/731 [00:04<51:55,  4.27s/it]Loading weights:   0%|          | 2/731 [00:07<43:58,  3.62s/it]Loading weights:   1%|          | 6/731 [00:07<10:55,  1.11it/s]Loading weights:   1%|▏         | 10/731 [00:07<05:24,  2.22it/s]Loading weights:   4%|▎         | 26/731 [00:08<01:31,  7.68it/s]Loading weights:   5%|▌         | 40/731 [00:08<00:48, 14.12it/s]Loading weights:   7%|▋         | 52/731 [00:08<00:37, 18.09it/s]Loading weights:   8%|▊         | 59/731 [00:09<00:36, 18.24it/s]Loading weights:  11%|█         | 78/731 [00:09<00:24, 26.15it/s]Loading weights:  11%|█▏        | 83/731 [00:09<00:22, 28.18it/s]Loading weights:  15%|█▍        | 108/731 [00:10<00:16, 38.88it/s]Loading weights:  16%|█▌        | 114/731 [00:10<00:18, 32.89it/s]Loading weights:  17%|█▋        | 127/731 [00:10<00:17, 34.32it/s]Loading weights:  19%|█▉        | 139/731 [00:10<00:13, 43.48it/s]Loading weights:  22%|██▏       | 158/731 [00:11<00:12, 44.17it/s]Loading weights:  22%|██▏       | 164/731 [00:11<00:12, 44.50it/s]Loading weights:  25%|██▌       | 186/731 [00:11<00:07, 68.59it/s]Loading weights:  27%|██▋       | 199/731 [00:11<00:09, 54.01it/s]Loading weights:  29%|██▉       | 213/731 [00:12<00:10, 47.88it/s]Loading weights:  33%|███▎      | 239/731 [00:12<00:06, 74.61it/s]Loading weights:  36%|███▌      | 260/731 [00:12<00:07, 63.89it/s]Loading weights:  38%|███▊      | 279/731 [00:12<00:05, 79.79it/s]Loading weights:  40%|███▉      | 292/731 [00:13<00:09, 47.40it/s]Loading weights:  41%|████▏     | 302/731 [00:13<00:10, 42.83it/s]Loading weights:  43%|████▎     | 312/731 [00:14<00:10, 39.92it/s]Loading weights:  44%|████▍     | 320/731 [00:14<00:09, 44.36it/s]Loading weights:  46%|████▌     | 338/731 [00:14<00:08, 45.45it/s]Loading weights:  48%|████▊     | 352/731 [00:14<00:06, 56.64it/s]Loading weights:  50%|████▉     | 364/731 [00:15<00:07, 50.34it/s]Loading weights:  52%|█████▏    | 380/731 [00:15<00:07, 45.77it/s]Loading weights:  55%|█████▍    | 400/731 [00:15<00:05, 64.32it/s]Loading weights:  58%|█████▊    | 423/731 [00:15<00:03, 87.52it/s]Loading weights:  61%|██████▏   | 449/731 [00:15<00:02, 113.94it/s]Loading weights:  65%|██████▍   | 472/731 [00:15<00:02, 117.95it/s]Loading weights:  67%|██████▋   | 487/731 [00:16<00:04, 49.50it/s] Loading weights:  68%|██████▊   | 498/731 [00:17<00:04, 52.53it/s]Loading weights:  69%|██████▉   | 508/731 [00:17<00:04, 55.00it/s]Loading weights:  72%|███████▏  | 524/731 [00:17<00:04, 47.69it/s]Loading weights:  73%|███████▎  | 532/731 [00:18<00:05, 34.38it/s]Loading weights:  75%|███████▌  | 550/731 [00:18<00:04, 36.83it/s]Loading weights:  76%|███████▌  | 556/731 [00:18<00:04, 38.48it/s]Loading weights:  79%|███████▉  | 576/731 [00:18<00:02, 51.90it/s]Loading weights:  80%|████████  | 586/731 [00:19<00:03, 43.55it/s]Loading weights:  83%|████████▎ | 604/731 [00:19<00:02, 59.78it/s]Loading weights:  85%|████████▌ | 624/731 [00:19<00:01, 79.24it/s]Loading weights:  87%|████████▋ | 636/731 [00:19<00:01, 55.07it/s]Loading weights:  90%|████████▉ | 657/731 [00:20<00:01, 73.15it/s]Loading weights:  93%|█████████▎| 678/731 [00:20<00:00, 93.96it/s]Loading weights:  95%|█████████▍| 692/731 [00:20<00:00, 66.95it/s]Loading weights:  97%|█████████▋| 707/731 [00:20<00:00, 76.46it/s]Loading weights: 100%|██████████| 731/731 [00:20<00:00, 35.36it/s]
+[transformers] [1mQwen2ForCausalLM LOAD REPORT[0m from: /workspace/emotion_model/Qwen2.5-7B-Instruct-AWQ
+Key                                                  | Status  | 
+-----------------------------------------------------+---------+-
+model.layers.{0...27}.self_attn.k_proj.qzeros_format | MISSING | 
+model.layers.{0...27}.self_attn.v_proj.qzeros_format | MISSING | 
+model.layers.{0...27}.mlp.gate_proj.qzeros_format    | MISSING | 
+model.layers.{0...27}.self_attn.o_proj.qzeros_format | MISSING | 
+model.layers.{0...27}.self_attn.q_proj.qzeros_format | MISSING | 
+model.layers.{0...27}.mlp.up_proj.qzeros_format      | MISSING | 
+model.layers.{0...27}.mlp.down_proj.qzeros_format    | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+INFO  QuantizeConfig: `format` is missing from the quantization configuration and is automatically inferred to FORMAT.GEMM
+INFO  QuantizeConfig: offload_to_disk_path auto set to temporary dir `/tmp/gptqmodel_7sp4xi2v`
+INFO  QuantizeConfig: `format` is missing from the quantization configuration and is automatically inferred to FORMAT.GEMM
+INFO  QuantizeConfig: offload_to_disk_path auto set to temporary dir `/tmp/gptqmodel_ys5lz0a0`
+INFO  gc.collect() reclaimed 78 objects in 0.244s                               
+pool size: 500
+resume: 0 units already done
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+phase none collected
+phase old collected
+phase v2 collected
+
+==== SUMMARY ====
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/model_selection/_validation.py:945: UserWarning: Scoring failed. The score on this train-test partition for these parameters will be set to nan. Details: 
+Traceback (most recent call last):
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 166, in __call__
+    score = scorer._score(
+            ^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_scorer.py", line 417, in _score
+    return self._sign * self._score_func(y_true, y_pred, **scoring_kwargs)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.pyenv/versions/3.11.1/lib/python3.11/site-packages/sklearn/metrics/_ranking.py", line 697, in roc_auc_score
+    raise ValueError("multi_class must be in ('ovo', 'ovr')")
+ValueError: multi_class must be in ('ovo', 'ovr')
+
+  warnings.warn(
+L24 probe AUC: none=nan  old=nan  v2=nan
