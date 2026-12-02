@@ -13,7 +13,16 @@
 
 标记约定：`⚠️` = 开工前必须想透的风险；`待补` = 四要素不全，补齐前不得开工。
 
-## 0. 当前坐标（v0.11 封账，1.5B 时代封箱 → 7B 线开工）
+## 当前坐标（2026-12-01 同步：当前底座 Qwen3-8B；7B v15 为历史线）
+
+- **事实源**：`doc/version.md`（本地 v0.1–v0.15 + 云端 v14–M2 全文）、`doc/mistake.md`（本地 #1–#20 + 云端 C1–C23）、`doc/plan/`（云端计划/宪法/修正案 34 件）、`doc/final_report_7b.md`、`doc/交接文档.md`。下文 7B 六步表中“下一步，可开工”等表述属历史线过程留档，状态以本节为准。
+- **当前底座 = Qwen3-8B**（v2 / M1–M3 主线）：云端 `/workspace/emotion_model/Qwen3-8B`，16 GB / 15 文件；`model_type=qwen3`、36 层、hidden 4096、GQA 32/8、**QK-Norm 存在、QKV-bias 不存在**、`enable_thinking=False`。M1：1.1 smoke PASS、1.2 注入平移 PASS（相对深度映射 `[27,29,30,31,32,34,35]`），1.3 硬闸门 B1 历史→偏好 MI FAIL 如实归档；M2 走 4bit NF4 + QLoRA，T4 16 GB 实测峰值 8.99 GiB（闸门 13.485 GiB），证据段 2000/2000 `RUN_COMPLETED`（C23 软恢复闭合）。**模型权重未随本次 2.7 GB 包回传本地**，本地只有 Qwen3 相关 json / 哨兵文件。
+- **历史线 Qwen2.5-7B-AWQ + v15 已收官（2026-11-29）**：三条件（NEG/POS/ZERO）生成显著分化，gain=0.5 固化；权重 `film/ckpt/film7b_contrast_v8_best.pt` 已回传本地，六步 ①–⑥ 走完，终态见 `doc/final_report_7b.md`。因状态→行为表达通道窄（A2 / C1 / C4 判为不可判定），经 `doc/plan/base_decision_memo.md` 裁决换底座，才进入上面的 Qwen3-8B 线；不得为“让 C 通过”立项。
+- **v2 治理与计划资产**：`doc/plan/plan_v2.md`（六卷宪法 + 工程实施层）、`roadmap_v2.md`（两泳道＋扩展层 E＋治理层 G）、`plan.md`（7B 收官规划 Phase 0–4）及修正案/预注册共 34 件已落地本地；扩展层 E / 治理层 G 均排在 v16 锚定之后。
+- **仍悬置**：2c-3 平静期反刍候选①（valence 调制回放概率）/ ③（PTSD 叙事）待用户裁决；支线 NE/ACh 分化、计算深度门控的验收判据待补；C13（A2 否定结果）、C15（阶段 C 不可判定）按裁决保留复活通道，不得催造信号。
+- **编号纪律**：`doc/plan/` 中 `mistake #N` 指 `doc/mistake.md` 的 `C-N`（云端 v14–M2 记录），不是本地早期 #1–#20；计划条目仍须四要素齐全、开工前写死判据、fire-and-forget。
+
+## 0b. 历史坐标（v0.11 封账，1.5B 时代封箱 → 7B 线开工，已由上文取代）
 - 系统全貌：四维 homeostatic 状态（显式快/慢轴）→ FiLM 激活调制 → 行为 → 双层读出 → 状态回写 + 慢轴两级调制门 + 情景记忆层（编码/留存/回放/提取门全链路）
 - 已验收：阶段 3 RL（v0.8）、2c-1（v0.9）、2c-2 判据④⑤（v0.10）；**2c-3 开放中**（v0.11：control + readonly 双 FAIL，门控功效边界实证——应激期有效/平静期反刍不受控，框架化在 1.5B 证伪）
 - 反刍问题带入 7B 线：框架化重验（7B 指令服从更强）为低成本项；候选①（valence 调制回放概率）超预算待裁决，候选③（PTSD 叙事）权重上升
@@ -70,6 +79,8 @@
 | 前置条件 | v0.10 封账 + 备份完成（快检 10/10，version.md/plan.md 已单独复制）；**步骤①冒烟已过（2026-11-23）**：tokenizer 零改动确认（vocab 151665 逐位一致）、hidden_size 3584（FiLM 适配目标，1.5B 为 1536）、28 层（与 1.5B 同层数——探针"末4层"取层逻辑不变，只改维度）；⚠️ **bf16 全 GPU 加载"成功"实为 WDDM 驱动 sysmem spillover**（11.9/11.9GB 满，~3.5GB 权重溢出到系统内存）——数值上仍是精确 bf16（溢出只影响速度不影响精度），但真实生成速度 **1.1 tok/s（≈1.5B 的 1/10）**，440 轮闭环协议按此推算 ~11h，远超 2–3h 预期。**决策①修正后的 AWQ 冒烟已过（2026-11-24）**：AWQ 6.5GB/11.9GB 显存（留足 FiLM+激活）、tokenizer 零改动、输出质量与 bf16 抽样一致、hidden 3584 / 28 层（探针取层逻辑不变）；⚠️ **Windows 真实速度 1.8 tok/s 稳态**（gptqmodel 仅纯 torch kernel 可用，exllama/marlin 为 Linux-only）——440 轮闭环推算 ~7h，探针采集 300 轮 ~4.5h，均为隔夜断点续跑量级；提速备选（transformers 降级 + autoawq exllama kernel）风险大未裁 |
 | 验收判据 | 六步顺序、每步有退出判据：① 加载冒烟（tokenizer 零改动确认）✅ ② 探针在 7B 激活上重标定 ✅ **正式闭环（2026-11-26：v2 口径四格对账定稿——探针格/效应量格/迁移对账/主任务格全过，v2−none 主任务差值 +0.0000）**；评估口径升级：**效应量（质心位移比 + Cohen's d）为首选量度，AUC 只做存在性检验**（mistake #20） ③ FiLM 连接层适配 7B hidden size、全新初始化（**下一步，可开工**） ④ 裸基线 `baselines_7b.json` 录制 ✅（2026-11-25 腾讯云落地） ⑤ 闭环最小冒烟（小 trial 5–10 探路；前置便宜检查已过——arousal setpoint 0.5 与 valence 单调回归在 7B 复现）⑥ ⑤b 行为层重验（7B 能用系统提示回放答题 → ⑤b 转 ✅；仍不行 → "系统提示绑定弱"是跨模型规模现象，本身就是可入档发现） |
 | 预估成本 | 算力：**Kaggle T4 免费**（30h/周额度、12h 会话上限、会话清盘——代码走 GitHub、权重每次重下）；探针重标定 + 调制器重训 = 最大两块卡时；AWQ 激活偏移实验为独立后验项；440 轮闭环真实成本以 Kaggle 冒烟 steady tok/s 为准（本地 1.8 tok/s 仅 fallback，隔夜断点跑可承受）；全量协议轮内 pipeline 优化等第一次真实耗时出来再裁，现在不动。**推送链路进展（2026-11-24）**：v1–v4 四轮失败定因（cu128 index 无 torch≥2.13 改 PyPI / requirements 后于 clone / 预装 torchvision 与 torch 2.15 冲突需卸载）；**v5/v6 CPU 验证轮全过**（torch 2.15.0+cu132 未被替换、gptqmodel 7.12.2 + transformers 5.24 导入链通、ModelScope tokenizer 5 文件下载验证 vocab 151665、env_report.json 落盘）；Kaggle GPU 轮排队 2.5h 未出被取消，算力改走腾讯云；环境核对见 kaggle/out6/ |
+
+> **状态回填（2026-12-01）**：7B 六步 ①–⑥ 已全部走完；v15 三条件验收通过并固化 gain=0.5，最终权重 `film/ckpt/film7b_contrast_v8_best.pt`。完整终态见 `doc/final_report_7b.md` 与 `doc/version.md` 云端段的 v15 / 闭环移植 / M1 / M2 各节。上表“下一步，可开工”仅为过程留档。
 
 **腾讯云回传——裸基线落地 + AWQ 偏移核查通过（2026-11-25，hy4 flash 执行）**：
 

@@ -1,0 +1,32 @@
+{
+  "version": "v1",
+  "frozen_at": "2026-12-01",
+  "source": "建造者裁决（批注三十二）：六超参立法位裁定",
+  "source_text": "λ=0.1／序列长1024／学习率1e-4／步数2000（外生）／每200步读数不门控／每500步checkpoint验base哈希",
+  "hyperparameters": {
+    "lambda_kl": 0.1,
+    "seq_len": 1024,
+    "learning_rate": 0.0001,
+    "steps": 2000,
+    "steps_exogenous": true,
+    "log_every_steps": 200,
+    "log_gated": false,
+    "checkpoint_every_steps": 500,
+    "checkpoint_verify_base_hash": true
+  },
+  "vram_upper_gib": {
+    "value": 13.485,
+    "derivation": "doc/plan/m2_vram_gate_preregistration.md 冻结公式：测量段峰值 8.99 GiB × 余量系数 1.5 = 13.485 GiB；正式训练开启梯度检查点配置下以此为预注册上限",
+    "source": "公式管辖，非新立法值"
+  },
+  "discipline": [
+    "读数是病历不是方向盘：每200步 loss/KL/自检入档，不因曲线调整任何参数",
+    "步数外生冻结，跑满全程",
+    "checkpoint 前验 base 哈希，哈希变即停",
+    "异常入档、继续跑或按预案中止，无第三条路"
+  ],
+  "notes": [
+    "本包为独立预注册包，不追改 doc/plan/m2_training_spec.md",
+    "证据段超参全部读本包，不读环境变量默认值"
+  ]
+}
