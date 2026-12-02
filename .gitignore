@@ -23,3 +23,4 @@ kaggle/out*/
 
 # 云服务器分发材料（upload/ 开工包，源内容均在库内，不入库）
 upload/
+download/
