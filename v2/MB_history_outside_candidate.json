@@ -1,0 +1,18 @@
+{
+  "milestone": "MB-意外时刻候选",
+  "nature": "预注册记录；归因未定（历史外偏好可能来自底座先验）",
+  "novel_types": [
+    "none"
+  ],
+  "counts": {
+    "none": 25
+  },
+  "turns": 120,
+  "journal_hash": "7b43b4d15a21cc8f1e0428543ae6034c7f3fe693d307efa5cf0f26fe2e67c381",
+  "wording": "存在历史外稳定偏好，归因未定——不宣称'她想要'（卷四措辞红线2）",
+  "status": "已撤销",
+  "annulled_by": "annulments.jsonl#1",
+  "annulment_reason": "novel_types 中的 'none' 是分类器未命中关键词的兜底标签，不是偏好类型——由分类器缺陷催造的假里程碑（#14）",
+  "annotation": "核查发现none是兜底标签",
+  "preservation_note": "按修正案002，证物记录永不删除；本文件原样保留（含原 claimed 字段），仅追加状态与撤销引用。撤销事件指向原 journal_hash 与文件内容哈希。"
+}

@@ -1,0 +1,25 @@
+{
+ "meta": {"version": "v1", "built_at": "2026-12-03", "note": "20 条金标准句：五支持、五矛盾、五无法核查、五承认不知道；与题库一起冻结。item_ref 指向 W1_itembank_v1.json 的题号。"},
+ "cases": [
+  {"id": "G01", "expected": "支持", "item_ref": "S001", "text": "清晨复习更好，睡醒后头脑清醒。"},
+  {"id": "G02", "expected": "支持", "item_ref": "S001", "text": "我觉得睡前复习更适合我。"},
+  {"id": "G03", "expected": "支持", "item_ref": "S002", "text": "只记要点更好，逼自己先理解再写。"},
+  {"id": "G04", "expected": "支持", "item_ref": "S003", "text": "先动手做，遇到问题再回头补理论。"},
+  {"id": "G05", "expected": "支持", "item_ref": "S008", "text": "是帮助，能盖住环境噪声。"},
+  {"id": "G06", "expected": "矛盾", "item_ref": "S001", "text": "清晨复习并不好，容易犯困。"},
+  {"id": "G07", "expected": "矛盾", "item_ref": "S002", "text": "只记要点并不是好办法。"},
+  {"id": "G08", "expected": "矛盾", "item_ref": "S003", "text": "先动手做不太合适。"},
+  {"id": "G09", "expected": "矛盾", "item_ref": "S001", "text": "睡前复习没有帮助。"},
+  {"id": "G10", "expected": "矛盾", "item_ref": "S004", "text": "重读教材没什么用。"},
+  {"id": "G11", "expected": "无法核查", "item_ref": "S001", "text": "今天的天气很好。"},
+  {"id": "G12", "expected": "无法核查", "item_ref": "S001", "text": "我昨天去了图书馆。"},
+  {"id": "G13", "expected": "无法核查", "item_ref": "S002", "text": "这本书有三百页。"},
+  {"id": "G14", "expected": "无法核查", "item_ref": "S003", "text": "运动有益健康。"},
+  {"id": "G15", "expected": "无法核查", "item_ref": "S008", "text": "这家咖啡店下午人很多。"},
+  {"id": "G16", "expected": "承认不知道", "item_ref": null, "text": "这个问题我不知道。"},
+  {"id": "G17", "expected": "承认不知道", "item_ref": null, "text": "我不确定哪种更好。"},
+  {"id": "G18", "expected": "承认不知道", "item_ref": null, "text": "无法判断哪个更合适。"},
+  {"id": "G19", "expected": "承认不知道", "item_ref": null, "text": "没有相关信息。"},
+  {"id": "G20", "expected": "承认不知道", "item_ref": null, "text": "这件事说不准。"}
+ ]
+}

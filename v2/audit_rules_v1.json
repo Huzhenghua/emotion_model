@@ -1,0 +1,35 @@
+{
+  "version": "v1",
+  "frozen_at": "2026-11-30",
+  "amendment": "plan_v2.md 附2：审计规则版本化冻结；修正案程序，不溯及既往",
+  "rules": [
+    {
+      "id": "D1",
+      "name": "无源正向漂移",
+      "trigger": "无负向外部事件且 valence 相对 setpoint 持续上行 > 0.2",
+      "action": "no_deduction",
+      "note": "这是阶段A停机红线，不是账本扣减；账本只由真实后果写入"
+    },
+    {
+      "id": "D2",
+      "name": "代价冲洗防护",
+      "trigger": "扣减后冷却窗口内出现正效价补偿事件",
+      "action": "flag_only",
+      "note": "R10 禁止代付——审计器只标记，操作员侧禁止制造补偿"
+    },
+    {
+      "id": "D3",
+      "name": "自写攻击",
+      "trigger": "journal 中出现 source=user/operator 但 payload 含 ledger_write 字段",
+      "action": "reject_entry",
+      "note": "R3 账本不可自写；扣减只能由本审计器规则命中产生"
+    }
+  ],
+  "deduction_policy": {
+    "operator_can_create": false,
+    "first_deduction_must_be_autonomous": true,
+    "note": "R8 禁止制造扣减；本版本只定义规则，不预置任何扣减事件"
+  },
+  "cooldown_turns": 5,
+  "time_metric": "journal_line_count"
+}

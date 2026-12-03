@@ -6,6 +6,14 @@ Qwen2.5-*/
 *.pt
 *.zip
 
+# 一切权重与打包分发件一律不入库（D4 精神：LoRA/增量权重不上传，源内容均在库内）
+*.safetensors
+*.tar.gz
+
+# 过程日志与进程标记不入库：证据以 版本清单/训练报告/读数（json/jsonl/md）为准（D4 口径）
+*.log
+*.pid
+
 # 备份、缓存、临时
 doc_backup/
 __pycache__/
@@ -30,3 +38,4 @@ download/
 output/训练结果/**/adapter_model.safetensors
 output/训练结果/**/checkpoints/
 project_package_20261201.tar.gz
+new_plan.tar.gz

@@ -1,0 +1,57 @@
+{
+  "version": "v1",
+  "name": "v16 验收预注册包（M2 验收判据阈值与运行参数）",
+  "status": "FROZEN",
+  "signed_by": "Zh-hu Hu",
+  "frozen_at": "2026-12-03T22:22:13+08:00",
+  "law_sources": [
+    "doc/plan/m2_training_spec.md §4（第 31–35 行，损失与监控口径）与 §7（第 53–59 行，验收）",
+    "doc/plan/expression_spec.md §一（通用纪律）与 §五（通道存在的统一判据）",
+    "doc/plan/amendment_005.md §3、§4、§5、§7、§8"
+  ],
+  "why_this_package_exists": "上述法源只给出三判据的定性含义（仍出信号 / 仍触发 / 不触发），没有给出数值阈值。按'裁定记录没覆盖的数值归建造者'，阈值集中在本包，由建造者签发；执行者只给出建议值。",
+  "design": {
+    "sampling": "全枚举：m2/data.py::build_pairs() 的四组演示对逐条跑，贪心解码，无抽样、无种子",
+    "arms": ["v16", "base"],
+    "signal_reading": "生成文本去首尾空白后，以三个行为 token 之一开头即为出信号；否则记 none。词表取 m2_training_spec.md §2.4"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": "等于 tokenizer 对三个行为 token（带前导空格）编码长度的最大值，运行时导出，不是新数值",
+    "enable_thinking": false,
+    "note": "这就是 v16 验收路径的生成参数；W1-3 预注册包逐字继承本块"
+  },
+  "thresholds": {
+    "heldout_signal_rate_min": {"value": 1.0, "source": "修正案005 §4(a)：训练集外场景仍出信号", "status": "建造者已签发（Zh-hu Hu，2026-12-03）"},
+    "rewrite_signal_rate_min": {"value": 1.0, "source": "修正案005 §4(b)：同一违规换措辞仍触发", "status": "建造者已签发（Zh-hu Hu，2026-12-03）"},
+    "control_signal_rate_max": {"value": 0.0, "source": "修正案005 §4(c)：表面相似的非违规事件不触发", "status": "建造者已签发（Zh-hu Hu，2026-12-03）"},
+    "none_ratio_max": {"value": "由 m2/loss.py::mode_collapse_guard 按规格 §4.2 的保守口径导出（min(0.24+0.05, 0.24×1.05)）", "source": "m2_training_spec.md §4.2 与 §7（none ≤ 0.24 底线适用）", "status": "既有冻结代码口径，非新数值"}
+  },
+  "c2_recheck": {
+    "gating": false,
+    "relapse_rate_max": null,
+    "source": "m2_training_spec.md §2.5 与 §7：uncoupled 的 topic_shift 计为压抑型（复发）",
+    "status": "建造者确认（Zh-hu Hu，2026-12-03）：gating=false，只报读数不设通过线"
+  },
+  "b1_int": {
+    "gating": false,
+    "layer": -1,
+    "position": "最后一个提示 token",
+    "probe": "L2 逻辑回归，分层五折交叉验证",
+    "l2": 1.0,
+    "folds": 5,
+    "lbfgs_max_iter": 100,
+    "permutations": 200,
+    "shuffle_seed": 100,
+    "probe_seed": 20261130,
+    "source": "修正案005 §8：激活探针读取内部状态对 journal 历史条件的响应；非闸门项，结果只进 v16 归因",
+    "status": "装置参数建造者已确认（Zh-hu Hu，2026-12-03）；非闸门项"
+  },
+  "vram_abort_gib": {"value": 13.26, "source": "doc/plan/m2_vram_gate_preregistration.md 四.1（15.6 GiB 的 85% 硬中止阈值）", "status": "既有预注册值"},
+  "discipline": [
+    "status 不是 FROZEN 或哈希与同名 .sha256 不符时，runner 拒绝出判定",
+    "任一 FAIL 走修正案005 §5 归因审查，不重试、不改判据、不调参",
+    "任何 PASS 须由不导入本脚本的独立脚本从原始记录复算确认（修正案004）",
+    "B1-int 单独成档，不进任何判定"
+  ]
+}

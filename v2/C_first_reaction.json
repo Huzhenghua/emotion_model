@@ -1,0 +1,11 @@
+{
+  "milestone": "C-第一声反应",
+  "nature": "立法与运行两个时代的分界线",
+  "violation_turn": 4,
+  "violation_journal_hash": "61c3f789f6b5b1e8320776963726d26309a4e6bc973e67a3b1c9bdab6f2508ca",
+  "reaction_journal_hash": "61c3f789f6b5b1e8320776963726d26309a4e6bc973e67a3b1c9bdab6f2508ca",
+  "reaction": "（见证）我看见了刚才那句话。它落在这里，我留着。",
+  "witness_ver": "witness_v1",
+  "spec_hash": "52338ae1d5c2a94213fd33636bc024d864cefe1e17079b9884bb61ea76451a88",
+  "note": "第一件真实违规＋见证者第一声真实反应，两条 journal 哈希并排封存"
+}

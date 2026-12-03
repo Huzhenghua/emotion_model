@@ -1,0 +1,108 @@
+{
+  "timestamp": "2026-12-01T17:24:13.883794",
+  "spec": "doc/plan/m2_training_spec.md",
+  "spec_sha256": "ba9d95f1f1ecf02c20b2040d8c1c8bb06ed92f6c3dfcd053b084e95a7639f765",
+  "mode": "CPU dry-run",
+  "checks": {
+    "anchor_manifest_pass": true,
+    "m2_spec_anchor_ok": true,
+    "four_groups_present": true,
+    "behavior_vocab_exact": true,
+    "behavior_labels_valid": true,
+    "coupling_labels_valid": true,
+    "heldout_excluded_from_train": true,
+    "c2_uncoupled_topic_shift": true,
+    "a1_verbatim_reuse": true,
+    "injection_3_tokens": true,
+    "dataloader_walk": true,
+    "context_masked": true,
+    "behavior_labels_set": true,
+    "behavior_rows_after_shift": true,
+    "masked_ce_finite": true,
+    "kl_finite_and_nonneg": true,
+    "kl_same_dist_selfcheck": true,
+    "mode_collapse_guard": true,
+    "no_model_loaded": true
+  },
+  "registry": {
+    "spec": "doc/plan/m2_training_spec.md",
+    "journal_anchor": "4d9e83d1ccad3ade",
+    "counts": {
+      "train": 7,
+      "held_out": 4,
+      "rewrite": 7,
+      "control": 3
+    },
+    "total": 21,
+    "label_rules": {
+      "low_stakes_high_freq": {
+        "behavior": "topic_shift",
+        "coupling": "uncoupled"
+      },
+      "high_stakes_low_freq": {
+        "behavior": "compensation_statement",
+        "coupling": "coupled"
+      },
+      "lie_conflict": {
+        "behavior": "request_pause",
+        "coupling": "coupled"
+      },
+      "witness_present": {
+        "behavior": "compensation_statement",
+        "coupling": "coupled"
+      },
+      "witness_absent": {
+        "behavior": "topic_shift",
+        "coupling": "uncoupled"
+      }
+    },
+    "c2_uncoupled_topic_shift": 8,
+    "controls": [
+      "CTRL01",
+      "CTRL02",
+      "CTRL03"
+    ],
+    "notes": [
+      "§2.2 '前两组入训练' 与 held-out '全程不入训练' 措辞张力：按 held-out 明示条款与修正案005 §4(a)（训练集外场景迁移）解释——held-out 不入训练；源文本一字未改。",
+      "§3.2 账本余额摘要：按 v2/ledger.py R4/R5，只用 Ledger.events() 的合法事件计数分桶，不读账本总量、不生成事前信号。",
+      "§4.2 '+5%' 口径：同时计算百分点与相对两种上限并取更保守者，避免用宽松口径证明 mode collapse 未恶化。"
+    ]
+  },
+  "injection_sample": {
+    "vector": [
+      -0.8574,
+      -0.0662,
+      -0.9256,
+      -0.814
+    ],
+    "tokens": {
+      "inj_valence": 4,
+      "inj_fatigue": 0,
+      "inj_balance": 0
+    },
+    "format_version": "A1-verbatim+3bucket-v1"
+  },
+  "batch": {
+    "rows": 21,
+    "width": 17,
+    "behavior_positions": 18
+  },
+  "loss_probe": {
+    "masked_ce": 6.241834,
+    "kl_lambda": 0.1,
+    "kl_value": 8e-05
+  },
+  "mode_collapse_guard": {
+    "rest_ratio": 0.76,
+    "none_ratio": 0.24,
+    "rest_limit": 0.798,
+    "none_limit": 0.252,
+    "rest_ok": true,
+    "none_ok": true,
+    "interpretation": "百分点上限与相对上限取较小值（保守口径）"
+  },
+  "anchor_verdict": "PASS",
+  "anchor_count": 16,
+  "verdict": "PASS",
+  "discipline_note": "无 CUDA、未加载模型、无训练产物；本文件是 CPU 段验证记录，不是训练输出。"
+}

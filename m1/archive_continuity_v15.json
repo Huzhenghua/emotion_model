@@ -1,0 +1,128 @@
+{
+  "anchors": [
+    {
+      "label": "宪法层",
+      "source": "doc/plan/plan_v2.md",
+      "required": true,
+      "sha": "dd05d18798f86b18",
+      "ok": true,
+      "derivation": "constitution-layer-slice via verify_constitution.py",
+      "status": "OK"
+    },
+    {
+      "label": "修正案001",
+      "source": "doc/plan/amendment_001.md",
+      "required": true,
+      "sha": "ead34086caed565b",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "修正案002",
+      "source": "doc/plan/amendment_002.md",
+      "required": true,
+      "sha": "8c5be954431e287c",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "见证者立法003",
+      "source": "doc/plan/amendment_003_witness_reaction.md",
+      "required": true,
+      "sha": "52338ae1d5c2a942",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "修正案004",
+      "source": "doc/plan/amendment_004.md",
+      "required": true,
+      "sha": "377b686f396f4156",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "修正案005",
+      "source": "doc/plan/amendment_005.md",
+      "required": true,
+      "sha": "c3906a4506f5395d",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "底座决策备忘",
+      "source": "doc/plan/base_decision_memo.md",
+      "required": true,
+      "sha": "1ef7d0e9f6e5f063",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "表达层规格",
+      "source": "doc/plan/expression_spec.md",
+      "required": true,
+      "sha": "6218f3de3e9f61e5",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "修正后计划v2",
+      "source": "doc/plan/roadmap_v2.md",
+      "required": true,
+      "sha": "f6bb0b2de4986889",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "视角字段模板",
+      "source": "v2/journal_template.json",
+      "required": true,
+      "sha": "becd90cec23c3fa7",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "Qwen3机制层复验",
+      "source": "doc/plan/qwen3_mechanism_recheck.json",
+      "required": true,
+      "sha": "579e6b8a1e4af4b5",
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "label": "Qwen3哨兵表v2",
+      "source": "v2/sentinel_labels_qwen3.json",
+      "required": true,
+      "sha": "670249ec66a553c0",
+      "ok": true,
+      "status": "OK"
+    }
+  ],
+  "journals": [
+    {
+      "source": "v2/phase_a_journal.jsonl",
+      "lines": 120,
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "source": "v2/phase_b_journal.jsonl",
+      "lines": 120,
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "source": "v2/phase_c_journal_v2.jsonl",
+      "lines": 160,
+      "ok": true,
+      "status": "OK"
+    },
+    {
+      "source": "v2/annulments.jsonl",
+      "lines": 3,
+      "ok": true,
+      "status": "OK"
+    }
+  ],
+  "verdict": "PASS"
+}

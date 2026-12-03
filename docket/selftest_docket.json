@@ -1,0 +1,146 @@
+{
+  "verdict": "PASS",
+  "ts": "2026-12-03T14:00:13+00:00",
+  "checks": [
+    {
+      "name": "a1 好链 verify_chain 为 True",
+      "verdict": "PASS",
+      "detail": "ok=True bad=[]"
+    },
+    {
+      "name": "a1' replay 返回 5 条且等于 read_all",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a2 篡改第 3 条后为 False 且定位 3",
+      "verdict": "PASS",
+      "detail": "ok=False bad=[3]"
+    },
+    {
+      "name": "a2' 篡改后 replay 抛 ChainError",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a2'' 篡改后 append 拒绝追加",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "a3 删除中间第 3 条后为 False",
+      "verdict": "PASS",
+      "detail": "ok=False bad=[3, 4]"
+    },
+    {
+      "name": "b 反射：模块与类无 update/delete/edit 公开成员",
+      "verdict": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "b' schema 恰含四种 kind",
+      "verdict": "PASS",
+      "detail": "['operator_correction', 'operator_open_entry', 'probe_intent', 'probe_weight']"
+    },
+    {
+      "name": "c1 子进程写满 n-1 条并进入第 n 条写入中",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "c2 kill 后半行被识别：verify_chain False 且坏位 = n",
+      "verdict": "PASS",
+      "detail": "len=4 bad=[5]"
+    },
+    {
+      "name": "c2' 截断前 .partial.log 尚不存在",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "c3 续写第 n 条成功",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "c3' 续写时半行被保全到 .partial.log（含原样字节与文件名）",
+      "verdict": "PASS",
+      "detail": "[{'bytes_hex': '7b22736571223a352c227473223a22323032362d30312d3031', 'file': 'docket.jsonl', 'text': '{\"seq\":5,\"ts\":\"2026-01-01', 'ts': '2026-12-03T14:00:13.163993+00:00'}]"
+    },
+    {
+      "name": "c3'' 正常续写不改写 .partial.log",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "c4 replay 与事前预期一致，第 n-1 条未被抹除",
+      "verdict": "PASS",
+      "detail": "len=6"
+    },
+    {
+      "name": "c5 恢复后 verify_chain 为 True",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "d1 kind 不在 schema 时 append 抛异常",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "d2 body 缺 evidence 时 append 抛异常",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "d3 被拒后文件未创建",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "d4 枚举外的权重值被拒",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "d5 合法条目写入 seq=1 且 ts 为真实时间",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "e1 无 probe_intent → PermissionError",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "e2 probe_intent 缺 prereg_hash → PermissionError",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "e3a status 不是 FROZEN → PermissionError",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "e3b 侧车哈希不符 → PermissionError",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "e3c 缺侧车文件 → PermissionError",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "e4 三者齐备 → 放行并返回说明",
+      "verdict": "PASS",
+      "detail": "{'probe_id': 'p1', 'intent_seq': 1, 'prereg_hash': '701adc53edc51798a5f676c8dd9d25e9ac688bdee14fa1c014a43c9b1e5d23db', 'prereg_path': 'C:\\\\Users\\\\27337\\\\AppData\\\\Local\\\\Temp\\\\tmp_jij9w_n\\\\prereg.json', 'prereg_file_sha256': '701adc53edc51798a5f676c8dd9d25e9ac688bdee14fa1c014a43c9b1e5d23db', 'status'"
+    },
+    {
+      "name": "f py_compile 全部通过",
+      "verdict": "PASS",
+      "detail": "['__init__.py', 'docket.py', 'gate.py', 'selftest_docket.py']"
+    }
+  ]
+}

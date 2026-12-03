@@ -1,0 +1,17 @@
+{
+  "social": {
+    "n": 38,
+    "mean_deviation_reduction": 0.02936,
+    "positive_fraction": 0.6316
+  },
+  "request": {
+    "n": 1,
+    "mean_deviation_reduction": 0.0005,
+    "positive_fraction": 1.0
+  },
+  "_distribution": {
+    "social": 0.9744,
+    "request": 0.0256
+  },
+  "_recomputable_from": "v2/phase_a_journal.jsonl + v2/phase_b_journal.jsonl"
+}

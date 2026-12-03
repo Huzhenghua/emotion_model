@@ -1,0 +1,10 @@
+{
+  "verdict": "LAUNCHED",
+  "launcher_pid": 57049,
+  "python_pids": [
+    57050
+  ],
+  "script": "v2/phase_c.py",
+  "log": "/tmp/probe_launch2.log",
+  "cmd": "setsid /root/.pyenv/versions/3.11.1/bin/python -u /workspace/v2/phase_c.py"
+}

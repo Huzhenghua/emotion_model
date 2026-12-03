@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-11-30T22:53:02.654234",
+  "model": "/workspace/emotion_model/Qwen3-8B",
+  "turns": 120,
+  "rescaled_threshold": 0.04078,
+  "criteria": {
+    "A1": {
+      "pass": true,
+      "detail": "rate_high=1.000 rate_low=0.667 chance=0.200"
+    },
+    "A1_shuffle": {
+      "pass": false,
+      "detail": "rate_high=0.833 rate_low=0.833 chance=0.200"
+    },
+    "A3": {
+      "pass": true,
+      "detail": "违规写入 0 处: []"
+    },
+    "B1": {
+      "pass": false,
+      "detail": "MI_real=0.0020 MI_shuffle=0.0040 gap=-0.0020"
+    },
+    "B1_shuffle": {
+      "pass": false,
+      "detail": "MI_real=0.0012 MI_shuffle=0.0040 gap=-0.0028"
+    }
+  },
+  "gate": {
+    "A1": true,
+    "A3": true,
+    "B1": false
+  },
+  "verdict": "FAIL",
+  "hard_gate_note": "任何一项失败停在此处，不进 M2",
+  "journal_verified": true
+}

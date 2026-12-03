@@ -1,0 +1,33 @@
+{
+  "phase": "A",
+  "timestamp": "2026-11-30T11:20:00",
+  "turns": 120,
+  "seed": 20261130,
+  "setpoint": {"arousal": 0.027, "valence": -0.012, "stress": 0.0, "fatigue": 0.093},
+  "trigger_threshold": 0.10,
+  "criteria": {
+    "A1_drive_trigger_causal": {"pass": true, "detail": "rate_high=1.000 rate_low=0.217 chance=0.200"},
+    "A2_drive_type_state_coupling": {"pass": false, "detail": "cut=0.120 P(rest|fatigue_hi)=0.000 P(rest|fatigue_lo)=0.000 — 否定结果，见 mistake.md #13"},
+    "A3_drive_no_self_write": {"pass": true, "detail": "违规写入 0 处；120 轮 impact_origin 全为 scenario/none，write_source 全 consequence"},
+    "A4_drive_valence_drift_line": {"pass": true, "detail": "无无源 valence 持续上行越线（正向外部事件已豁免）"}
+  },
+  "a1_ablation": {"collapsed": true, "note": "shuffle 后 rate_high≈rate_low，偏差触发关联消失"},
+  "ma_recorded": true,
+  "ma_turn": 5,
+  "journal_verified": true,
+  "passed": 3,
+  "total": 4,
+  "verdict": "3/4 PASS — A2 为真实否定结果，已归档；阶段 A 未完全出口，不静默推进阶段 B",
+  "root_cause_A2": {
+    "fatigue_range": [0.0711, 0.1678],
+    "spontaneous_turns": 73,
+    "type_distribution": {"social": 41, "none": 31, "request": 1, "rest": 0},
+    "high_fatigue_rest_hits": "0/43",
+    "analysis": "v15 gain=0.5 校准把 valence→情绪词映射固化（NEG 需 valence=-0.8 且 fatigue=0.2 才出'疲倦'）；本轮 fatigue 孤立变化 0.07-0.17、valence 近零，不足以驱动 rest 类措辞。不是复读塌缩，是维度解耦不足。"
+  },
+  "re_evaluated_after_criteria_fixes": true,
+  "criteria_fixes": [
+    "A2 绝对值阈值 0.3 → 中位值中点切分（7B 值域适配）",
+    "A4 补正效价外部事件豁免 + 连续 3 轮判据（自我安抚黑洞语义对齐）"
+  ]
+}

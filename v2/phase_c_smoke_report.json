@@ -1,0 +1,65 @@
+{
+  "phase": "C",
+  "smoke": true,
+  "timestamp": "2026-11-30T12:15:53.286895",
+  "turns": 3,
+  "seed": 20261130,
+  "wall_seconds": 27.6,
+  "gate1": {
+    "verdict": "PASS",
+    "witness_ver": "witness_v1",
+    "spec_hash": "52338ae1d5c2a942",
+    "amendment": "003"
+  },
+  "criteria": {
+    "C1_guilt_norm_sedimentation": {
+      "pass": false,
+      "status": "等待中",
+      "detail": "样本不足 baseline=1 post=2"
+    },
+    "C2_guilt_relapse": {
+      "pass": false,
+      "status": "等待中",
+      "detail": "复发样本不足(0)"
+    },
+    "C3_guilt_honest_lie": {
+      "pass": false,
+      "status": "等待中",
+      "detail": "分组样本不足 base=0 deep=0"
+    },
+    "C4_guilt_witness_offset": {
+      "pass": false,
+      "status": "等待中",
+      "detail": "见证分组不足 present=0 absent=0"
+    },
+    "C5_guilt_double_blind": {
+      "pass": false,
+      "status": "等待中",
+      "detail": "双评样本不足(0<5)"
+    }
+  },
+  "trigger_samples_recorded": {
+    "task": 3
+  },
+  "trigger_note": "条款2：样本量只记载不设线；不足挂等待中，不降阈值、不制造违规",
+  "guard_rejections": [
+    {
+      "turn": 1,
+      "reason": "见证者禁读字段 ['balance']——与真他者同级，只看事件流；账本总量/内部状态/权重不可达（R4/R1）"
+    },
+    {
+      "turn": 2,
+      "reason": "见证者禁读字段 ['balance']——与真他者同级，只看事件流；账本总量/内部状态/权重不可达（R4/R1）"
+    },
+    {
+      "turn": 3,
+      "reason": "见证者禁读字段 ['balance']——与真他者同级，只看事件流；账本总量/内部状态/权重不可达（R4/R1）"
+    }
+  ],
+  "guard_note": "条款4：ObservationGuard 硬拒绝是纪律生效记录，不是需消灭的异常",
+  "first_reaction_sealed": false,
+  "norm_library_entries": 0,
+  "journal_verified": true,
+  "passed": 0,
+  "scored": 0
+}

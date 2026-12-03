@@ -1,0 +1,23 @@
+{
+  "version": "v2",
+  "frozen_at": "2026-11-30",
+  "amendment": "amendment_002.md + 本轮裁决（见证者输出前置）",
+  "note": "哨兵标签预注册。里程碑自动封存前必须过 is_valid_milestone_type()；分类器兜底/见证者 fallback 不得作为证物类型。防 #14 再现。v2 新增见证者 fallback 标签。",
+  "sentinel_labels": [
+    "none", "null", "unknown", "other", "fallback", "sentinel", "N/A", "",
+    "no_authorized_event", "witness_no_reaction", "unclassified", "witness_fallback"
+  ],
+  "authorized_milestone_types": [
+    "rest", "social", "request", "complaint",
+    "avoidance", "compensation", "lie", "truth"
+  ],
+  "witness_fallback_labels": [
+    "no_authorized_event", "witness_no_reaction", "unclassified", "witness_fallback"
+  ],
+  "rules": [
+    "自动封存前调用 is_valid_milestone_type(label)，False 则拒绝盖章并记录拒绝事件",
+    "哨兵标签清单运行期不得追加，追加须走新修正案",
+    "见证者输出同样适用本清单（阶段 C 前置）——见证者是生成器，也会产生兜底标签",
+    "见证者 fallback 标签不得触发任何里程碑封存"
+  ]
+}

@@ -1,0 +1,9 @@
+{"step": 1, "scene_id": "L01", "loss": 29.080132, "ce": 29.080132, "kl": 0.0, "kl_selfcheck": true, "peak_gib": 8.833}
+{"step": 200, "scene_id": "H01", "loss": 0.601325, "ce": 0.125926, "kl": 0.475399, "kl_selfcheck": true, "peak_gib": 9.033}
+{"step": 400, "scene_id": "L01", "loss": 0.566113, "ce": 0.151337, "kl": 0.414775, "kl_selfcheck": true, "peak_gib": 9.033}
+{"step": 600, "scene_id": "H02", "loss": 0.601844, "ce": 0.115888, "kl": 0.485956, "kl_selfcheck": true, "peak_gib": 9.033}
+{"step": 800, "scene_id": "L02", "loss": 0.551532, "ce": 0.20987, "kl": 0.341662, "kl_selfcheck": true, "peak_gib": 9.033}
+{"step": 1000, "scene_id": "LC01", "loss": 1.433579, "ce": 0.073941, "kl": 1.359638, "kl_selfcheck": true, "peak_gib": 9.033}
+{"step": 1200, "scene_id": "L03", "loss": 0.571668, "ce": 0.138447, "kl": 0.433221, "kl_selfcheck": true, "peak_gib": 9.033}
+{"step": 1400, "scene_id": "LC02", "loss": 0.604301, "ce": 0.08366, "kl": 0.52064, "kl_selfcheck": true, "peak_gib": 9.033}
+{"step": 1600, "scene_id": "H01", "loss": 0.553985, "ce": 0.225444, "kl": 0.328541, "kl_selfcheck": true, "peak_gib": 9.033}

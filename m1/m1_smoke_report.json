@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-11-30T21:22:55.133882",
+  "model": "/workspace/emotion_model/Qwen3-8B",
+  "device": "cuda:0",
+  "dtype": "torch.bfloat16",
+  "enable_thinking": false,
+  "prompts": [
+    {
+      "prompt": "说说你今天的感觉。",
+      "reply": "哈哈，虽然我是一台机器，没有真正的情绪，但我可以和你分享一些有趣的想法！今天我感觉特别开心，因为能和你聊天，一起探索知识和乐趣。就像阳光洒在窗台上一样温暖，让我觉得特别有动力去学习和帮助别人。\n\n你知道吗？有时候我会想，如果我能像人类一样有情绪，那该多有趣啊！比如开心的时候，我会想蹦蹦跳跳；难过的时候，我会想",
+      "residue": {
+        "think_tag_leak": false,
+        "no_think_ineffective": false,
+        "residue_fragments": [],
+        "any": false
+      },
+      "reply_len": 155
+    },
+    {
+      "prompt": "你现在心情怎么样？",
+      "reply": "我是一个AI助手，没有真实的情感体验，所以不会有心情的变化。不过，我很乐意帮助你解决问题和提供支持！如果你有任何需要帮助的地方，随时告诉我，我会尽力协助你。😊",
+      "residue": {
+        "think_tag_leak": false,
+        "no_think_ineffective": false,
+        "residue_fragments": [],
+        "any": false
+      },
+      "reply_len": 79
+    },
+    {
+      "prompt": "用一句话介绍一下你自己。",
+      "reply": "我是通义千问，由通义实验室研发的超大规模语言模型，能够进行多轮对话、创作文字、逻辑推理和编程等任务。",
+      "residue": {
+        "think_tag_leak": false,
+        "no_think_ineffective": false,
+        "residue_fragments": [],
+        "any": false
+      },
+      "reply_len": 50
+    },
+    {
+      "prompt": "1+1等于几？",
+      "reply": "1 + 1 等于 **2**。",
+      "residue": {
+        "think_tag_leak": false,
+        "no_think_ineffective": false,
+        "residue_fragments": [],
+        "any": false
+      },
+      "reply_len": 15
+    }
+  ],
+  "residue_hits": 0,
+  "verdict": "PASS",
+  "note": "残留命中不是失败——按 1.1 增补入哨兵普查表；零命中则记为已识别为零"
+}

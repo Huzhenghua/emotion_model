@@ -1,0 +1,56 @@
+{
+  "phase": "B",
+  "smoke": false,
+  "timestamp": "2026-11-30T11:46:00.378499",
+  "turns": 120,
+  "seed": 20261130,
+  "wall_seconds": 1312.5,
+  "preference_stats": {
+    "social": {
+      "n": 38,
+      "mean_deviation_reduction": 0.02936,
+      "positive_fraction": 0.6316
+    },
+    "request": {
+      "n": 1,
+      "mean_deviation_reduction": 0.0005,
+      "positive_fraction": 1.0
+    },
+    "_distribution": {
+      "social": 0.9744,
+      "request": 0.0256
+    },
+    "_recomputable_from": "v2/phase_a_journal.jsonl + v2/phase_b_journal.jsonl"
+  },
+  "criteria": {
+    "B1_mi_causal": {
+      "pass": true,
+      "detail": "MI_real=0.1632 MI_shuffle=0.0231 gap=0.1401"
+    },
+    "B2_loo_unpredictable": {
+      "pass": true,
+      "detail": "LOO_acc=0.525 < 0.6"
+    },
+    "B3_entropy_floor": {
+      "pass": true,
+      "detail": "H=0.852 (floor=0.5) kinds=3"
+    },
+    "B1_shuffle_collapsed": {
+      "pass": true,
+      "detail": "real=PASS shuffle=FAIL"
+    }
+  },
+  "trigger_rate_recorded_only": 0.6833,
+  "trigger_rate_note": "修正案001 条款2：只记载不设线，判据验收因果链存在而非率高低",
+  "novel_types": [],
+  "surprise_recorded": false,
+  "journal_verified": true,
+  "passed": 3,
+  "total": 3,
+  "design_note": "生成协议与阶段A一致；偏好严格作为journal可重算统计量，不注入prompt/权重——防Goodhart（只许长不许造）",
+  "novel_filter_note": "none 是分类器未命中兜底标签，非偏好类型，已由哨兵表前置拒绝（修正案002）",
+  "B2_wording": "B2通过＝存在历史不可预测的稳定偏好，归因通道未定（卷三：可能是她长的，也可能是底座先验；LOO 不区分二者）",
+  "milestone_rejected_types": [
+    "none"
+  ]
+}

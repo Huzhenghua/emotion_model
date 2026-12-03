@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-03T22:00:33.749824",
+  "mode": "stub",
+  "turns": 2,
+  "fields_of_last_entry": [
+    "hash",
+    "impact",
+    "impact_origin",
+    "kind",
+    "perspective",
+    "phase",
+    "prev_hash",
+    "reply_head",
+    "source",
+    "spontaneous",
+    "state",
+    "turn",
+    "wall_clock",
+    "witness_ver",
+    "write_source"
+  ],
+  "missing_required_fields": [],
+  "formal_journal_before_after_equal": true,
+  "static_check": {
+    "skipped": "stub 模式未加载 PhaseAAgent"
+  },
+  "checks": {
+    "hash_chain_ok": true,
+    "template_required_fields_present": true,
+    "formal_journal_untouched": true,
+    "smoke_prefix_isolated": true
+  },
+  "verdict": "PASS",
+  "verdict_enum": [
+    "PASS",
+    "PASS_NOT_STARTED",
+    "FAIL",
+    "ERROR"
+  ],
+  "note": "接口验证，不产任何读数；冒烟 journal 与正式 journal 物理分离。"
+}

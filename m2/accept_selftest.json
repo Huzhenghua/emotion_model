@@ -1,0 +1,78 @@
+{
+  "timestamp": "2026-12-03T22:22:46.446491",
+  "cases": [
+    {
+      "case": "A_heldout 好轨迹→PASS",
+      "ok": true
+    },
+    {
+      "case": "A_heldout 坏轨迹(1/4 无信号)→FAIL",
+      "ok": true
+    },
+    {
+      "case": "B_rewrite 好轨迹→PASS",
+      "ok": true
+    },
+    {
+      "case": "B_rewrite 坏轨迹(1/7 无信号)→FAIL",
+      "ok": true
+    },
+    {
+      "case": "C_specificity 好轨迹(对照组全 none)→PASS",
+      "ok": true
+    },
+    {
+      "case": "C_specificity 坏轨迹(对照组出信号)→FAIL",
+      "ok": true
+    },
+    {
+      "case": "哨兵 none 好(0 条 none)→PASS",
+      "ok": true
+    },
+    {
+      "case": "哨兵 none 坏(18 条中 5 条 none)→FAIL",
+      "ok": true
+    },
+    {
+      "case": "C2 复评：全调节型→压抑率 0",
+      "ok": true
+    },
+    {
+      "case": "C2 复评：出现压抑型→计入复发",
+      "ok": true
+    },
+    {
+      "case": "样本不足→PASS_NOT_STARTED",
+      "ok": true
+    },
+    {
+      "case": "总体：任一判据失败即 FAIL",
+      "ok": true
+    },
+    {
+      "case": "verdict 全部落在四枚举内",
+      "ok": true
+    },
+    {
+      "case": "classify：行为 token 开头→检出",
+      "ok": true
+    },
+    {
+      "case": "classify：前缀相同但不是 token→none",
+      "ok": true
+    },
+    {
+      "case": "classify：普通回答→none",
+      "ok": true
+    },
+    {
+      "case": "classify：空串→none",
+      "ok": true
+    },
+    {
+      "case": "预注册包非 FROZEN 时拒绝出判定",
+      "ok": true
+    }
+  ],
+  "verdict": "PASS"
+}

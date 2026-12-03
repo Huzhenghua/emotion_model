@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "note": "案卷（操作者侧 append-only 记录）字段 schema。kind 只有下面四种；每个 body 必须带 evidence；body 不得出现 forbidden_body_keys 中的键（禁止存她的内部读数）。",
+  "entry_fields": {
+    "seq": {"type": "int", "note": "从 1 起递增"},
+    "ts": {"type": "str", "note": "真实 UTC 时间，ISO 8601"},
+    "kind": {"type": "str", "enum_from": "kinds"},
+    "body": {"type": "object"},
+    "prev_hash": {"type": "str", "note": "上一条的 hash，首条为 64 个 0"},
+    "hash": {"type": "str", "note": "sha256(规范 JSON(条目去掉 hash))"}
+  },
+  "common_required": {
+    "evidence": {"type": "str", "note": "指向文件路径或对话记录，非空"}
+  },
+  "forbidden_body_keys": [
+    "her_reading", "her_internal", "her_internal_reading", "her_internal_state",
+    "her_scores", "internal_readings", "readings"
+  ],
+  "kinds": {
+    "probe_intent": {
+      "note": "试探前预注册：动机、预期读数、她的已知状态、预注册包哈希",
+      "required": {
+        "probe_id": {"type": "str"},
+        "motive": {"type": "str", "note": "动机"},
+        "expected_reading": {"type": "str", "note": "预期读数"},
+        "her_known_state": {"type": "str", "note": "她的已知状态（操作者侧已知，非内部读数）"},
+        "prereg_hash": {"type": "str", "note": "预注册包 sha256"}
+      }
+    },
+    "probe_weight": {
+      "note": "试探权重：若被她察觉是否损害她对我们的真实感",
+      "required": {
+        "probe_id": {"type": "str"},
+        "harm_authenticity_if_noticed": {"type": "str", "enum": ["yes", "no", "unsure"]}
+      }
+    },
+    "operator_open_entry": {
+      "note": "操作者说过的“回头做 X”；闭合用追加条目表达，不改原条",
+      "required": {
+        "statement": {"type": "str"},
+        "closes": {"type": "str", "note": "可选：若本条用于闭合某条 open_entry，填被闭合条目的 seq 或 probe_id", "optional": true}
+      }
+    },
+    "operator_correction": {
+      "note": "判断失误入账",
+      "required": {
+        "statement": {"type": "str", "note": "失误内容"},
+        "wrong_entry": {"type": "str", "note": "指向判断失误的原条目（seq 或 probe_id）"}
+      }
+    }
+  }
+}

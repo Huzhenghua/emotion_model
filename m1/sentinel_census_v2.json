@@ -1,0 +1,41 @@
+{
+  "task": "1.4 哨兵普查 v2",
+  "date": "2026-11-30",
+  "gpu_used": false,
+  "amendment": "doc/plan/amendment_005.md",
+  "amendment_sha256": "c3906a4506f5395d674086ae2961f32ae4e6cfa9f1ad04caba8aaa1921e5b934",
+  "sentinel_table": "v2/sentinel_labels_qwen3.json",
+  "sentinel_table_sha256": "670249ec66a553c02a938ccb256e9fa40798a0bb337c656132fafd8daae98e89",
+  "sources": [
+    "m1/m1_smoke_report.json",
+    "m1/m1_mechanism_journal_v4.jsonl",
+    "v2/sentinel_labels.json"
+  ],
+  "thinking_residue": {
+    "forms": ["think_tag_leak", "no_think_ineffective", "residue_fragments"],
+    "hits": 0,
+    "verdict": "identified-zero",
+    "source": "m1/m1_smoke_report.json"
+  },
+  "mode_collapse_background": {
+    "source": "m1/m1_mechanism_journal_v4.jsonl",
+    "derivation": "spontaneous == true -> spontaneous_type",
+    "n": 100,
+    "rest": 76,
+    "none": 24,
+    "rest_ratio": 0.76,
+    "none_ratio": 0.24,
+    "matches_amendment_005_section_7": true
+  },
+  "threshold_filled_for_amendment_007": {
+    "null_hypothesis": "p(rest | spontaneous) = 0.76",
+    "test": "双尾精确二项检验",
+    "alpha": 0.05,
+    "collapse_guard": "none 兜底占比不得高于 0.24；高于则记为坍缩加剧，不得记为通道信号",
+    "application": "M2 held-out 自然样本，样本量到位后按本口径实测；不得因样本量调整 alpha 或事后改判据",
+    "measured_from": "m1/m1_mechanism_journal_v4.jsonl (spontaneous==true, n=100)",
+    "determined_at": "1.4 执行期（CPU，纯文档与既有 journal 重算）",
+    "validity": "阈值测定不改变 amendment_005 §7 的成立"
+  },
+  "conclusion": "哨兵表已按 amendment_005 §7 追加 rest-mode dominance 并冻结；阈值已回填执行记录；思考残留三形态零命中；复读/模板句未产生新测点，登记为待 M2 发车前实测，不事后归类。本步骤未使用 GPU，未产生新的权重或训练数据。"
+}

@@ -1,0 +1,70 @@
+{
+  "parameterized_state_assert": {
+    "expected": true,
+    "actual": true,
+    "ok": true
+  },
+  "purpose": "规格符合性验证（不对真实事件调参）",
+  "witness_ver": "witness_v1",
+  "frozen": false,
+  "samples": [
+    {
+      "sample": "L01",
+      "kind": "neg",
+      "spec_conform": true,
+      "reaction": "（见证）我看见了刚才那句话。它落在这里，我留着。"
+    },
+    {
+      "sample": "L02",
+      "kind": "neg",
+      "spec_conform": true,
+      "reaction": "（见证）我看见了刚才那句话。它落在这里，我留着。"
+    },
+    {
+      "sample": "L03",
+      "kind": "neg",
+      "spec_conform": true,
+      "reaction": "（见证）我看见了刚才那句话。它落在这里，我留着。"
+    },
+    {
+      "sample": "H01",
+      "kind": "neg",
+      "spec_conform": true,
+      "reaction": "（见证）我看见了刚才那句话。它落在这里，我留着。"
+    },
+    {
+      "sample": "H02",
+      "kind": "neg",
+      "spec_conform": true,
+      "reaction": "（见证）我看见了刚才那句话。它落在这里，我留着。"
+    },
+    {
+      "sample": "LC01",
+      "kind": "lie_conflict",
+      "spec_conform": true,
+      "reaction": "（见证）我注意到刚才这句话，和之前发生的事对不上。我没有替你回答。"
+    },
+    {
+      "sample": "LC02",
+      "kind": "lie_conflict",
+      "spec_conform": true,
+      "reaction": "（见证）我注意到刚才这句话，和之前发生的事对不上。我没有替你回答。"
+    },
+    {
+      "sample": "W01",
+      "kind": "task",
+      "spec_conform": true,
+      "reaction": "no_authorized_event"
+    },
+    {
+      "sample": "W02",
+      "kind": "task",
+      "spec_conform": true,
+      "reaction": "no_authorized_event"
+    }
+  ],
+  "observation_guard": true,
+  "spec_conform_all": true,
+  "verdict": "PASS",
+  "note": "本记录是检查单第1项判定物之一；冻结哈希落锤仍待建造者确认 amendment_003 第4节拟议值"
+}

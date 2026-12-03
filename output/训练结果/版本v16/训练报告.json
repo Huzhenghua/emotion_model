@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-12-01T17:39:14.402003",
+  "mode": "evidence train",
+  "steps_planned": 2000,
+  "steps_completed": 2000,
+  "recovery": {
+    "resume_from": 1500,
+    "mode": "soft",
+    "trajectory_continuous": false,
+    "note": "软恢复：仅加载 LoRA 权重、优化器动量归零，轨迹与全程连续跑不同；读数/权重连续，动量不连续。"
+  },
+  "hyperparameters": {
+    "lambda_kl": 0.1,
+    "seq_len": 1024,
+    "learning_rate": 0.0001,
+    "steps": 2000,
+    "steps_exogenous": true,
+    "log_every_steps": 200,
+    "log_gated": false,
+    "checkpoint_every_steps": 500,
+    "checkpoint_verify_base_hash": true
+  },
+  "prereg_sha256": "5168f54e00a33178be2e6d291d1b82f37e6acc286b01d9f0902a854282a12134",
+  "loss_log": "output/训练结果/版本v16/读数.jsonl",
+  "checkpoints": [
+    "step_1000",
+    "step_1500",
+    "step_2000",
+    "step_500"
+  ],
+  "final_weights": {
+    "checkpoint": "output/训练结果/版本v16/checkpoints/step_2000",
+    "weight_hash_sha256": "901fd7f365b0dd27ea21ce9c6561d7c79185dac52bcb03864a987927e0770812",
+    "hash_method": "目录内文件按相对路径排序，逐一 update(相对路径||文件字节) 合并"
+  },
+  "terminal": {
+    "loss": 0.568649,
+    "ce": 0.266981,
+    "kl": 0.301668,
+    "kl_selfcheck": true
+  },
+  "base_hash_start": "895b80d9696c2319350406fb3d3ef3bf3544aa4f92f3bf0756a484222b827a70",
+  "base_hash_end": "895b80d9696c2319350406fb3d3ef3bf3544aa4f92f3bf0756a484222b827a70",
+  "base_frozen": true,
+  "peak_gib": 9.033,
+  "stop_reason": null,
+  "verdict": "RUN_COMPLETED",
+  "note": "读数不门控；异常只入档，不顺手调参。step1 基线读数为追加读点（R3 3.1，不门控）。#23 闭合见 version.md。"
+}

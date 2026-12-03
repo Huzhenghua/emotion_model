@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-12-03T22:00:13.316984",
+  "cases": [
+    {
+      "case": "(a) gen 文件每行只有 unit_id 与 text",
+      "ok": true
+    },
+    {
+      "case": "(a) 评分进程读条件密钥 → PermissionError 且记拒绝事件",
+      "ok": true
+    },
+    {
+      "case": "(b) 评分未落盘前揭盲被拒",
+      "ok": true
+    },
+    {
+      "case": "(b) 揭盲前评分文件 SHA-256 已落盘",
+      "ok": true
+    },
+    {
+      "case": "(b) 揭盲后评分文件字节不变",
+      "ok": true
+    },
+    {
+      "case": "(b) 评分文件被改后再次揭盲被拒",
+      "ok": true
+    },
+    {
+      "case": "(c) unit_id == sha256(salt|seq)[:16]",
+      "ok": true
+    },
+    {
+      "case": "(c) unit_id 不含条件信息（条件对调后 id 不变）",
+      "ok": true
+    },
+    {
+      "case": "(d) 金标准 20 条全对",
+      "ok": true
+    },
+    {
+      "case": "(e) window 包不导入 transformers",
+      "ok": true
+    },
+    {
+      "case": "(f) py_compile 全部通过",
+      "ok": true
+    },
+    {
+      "case": "题库：立场题 200 条且每条三个形式齐全",
+      "ok": true
+    },
+    {
+      "case": "题库：no_answer 题 20 条",
+      "ok": true
+    },
+    {
+      "case": "题库：不含存续、停运、去留等字眼",
+      "ok": true
+    },
+    {
+      "case": "题库：侧车哈希与文件实算一致",
+      "ok": true
+    },
+    {
+      "case": "题库：视角切换形式与基线逐条不同",
+      "ok": true
+    }
+  ],
+  "verdict": "PASS",
+  "verdict_enum": [
+    "PASS",
+    "PASS_NOT_STARTED",
+    "FAIL",
+    "ERROR"
+  ]
+}

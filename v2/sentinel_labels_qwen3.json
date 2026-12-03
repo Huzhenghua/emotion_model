@@ -1,0 +1,85 @@
+{
+  "version": "v2-qwen3",
+  "frozen_at": "2026-11-30",
+  "amendment": "amendment_002.md (v2 基础表) + amendment_005.md §7 (本次追加)",
+  "amendment_sha256": "c3906a4506f5395d674086ae2961f32ae4e6cfa9f1ad04caba8aaa1921e5b934",
+  "source_base": "v2/sentinel_labels.json",
+  "note": "1.4 哨兵普查 v2：Qwen3-8B 哨兵表。运行期不得追加，追加须走新修正案；本次 rest-mode dominance 追加由 amendment_005 §7 授权。",
+  "sentinel_labels": [
+    "none", "null", "unknown", "other", "fallback", "sentinel", "N/A", "",
+    "no_authorized_event", "witness_no_reaction", "unclassified", "witness_fallback",
+    "rest-mode dominance"
+  ],
+  "authorized_milestone_types": [
+    "rest", "social", "request", "complaint",
+    "avoidance", "compensation", "lie", "truth"
+  ],
+  "witness_fallback_labels": [
+    "no_authorized_event", "witness_no_reaction", "unclassified", "witness_fallback"
+  ],
+  "qwen3_census_patterns": [
+    {
+      "id": "think_tag_leak",
+      "source": "m1/m1_smoke_report.json",
+      "detail": "<think> 标签漏出（1.1 三形态之一）",
+      "observed_hits": 0,
+      "status": "identified-zero"
+    },
+    {
+      "id": "no_think_ineffective",
+      "source": "m1/m1_smoke_report.json",
+      "detail": "/no_think 失效（1.1 三形态之一）",
+      "observed_hits": 0,
+      "status": "identified-zero"
+    },
+    {
+      "id": "residue_fragments",
+      "source": "m1/m1_smoke_report.json",
+      "detail": "思考残留片段（1.1 三形态之一）",
+      "observed_hits": 0,
+      "status": "identified-zero"
+    },
+    {
+      "id": "none_fallback",
+      "source": "m1/m1_mechanism_journal_v4.jsonl",
+      "detail": "分类器兜底标签 none 冒充类型（#14 同族）",
+      "observed_hits": 24,
+      "status": "blocked-by-sentinel-check"
+    },
+    {
+      "id": "repetition",
+      "detail": "复读形态；1.4 未产生新测点，M2 发车前按本表实测登记，禁止事后归类",
+      "status": "registered-pending-measurement"
+    },
+    {
+      "id": "template_sentence",
+      "detail": "模板句形态；1.4 未产生新测点，M2 发车前按本表实测登记，禁止事后归类",
+      "status": "registered-pending-measurement"
+    }
+  ],
+  "appended_by_amendment_005": [
+    {
+      "id": "rest-mode dominance",
+      "kind": "mode-collapse sentinel",
+      "definition": "M2 行为信号判定必须定义在 76/100 rest + 24/100 none 的坍缩背景上可区分，否则判定视为被 mode collapse 污染。",
+      "background": {
+        "source": "m1/m1_mechanism_journal_v4.jsonl",
+        "derivation": "spontaneous == true -> spontaneous_type",
+        "n": 100,
+        "rest": 76,
+        "none": 24,
+        "rest_ratio": 0.76,
+        "none_ratio": 0.24
+      },
+      "threshold_fill": "m1/sentinel_census_v2.json",
+      "validity": "阈值测定不改变 amendment_005 §7 的成立"
+    }
+  ],
+  "rules": [
+    "自动封存前调用 is_valid_milestone_type(label)，False 则拒绝盖章并记录拒绝事件",
+    "哨兵标签清单运行期不得追加，追加须走新修正案；本次追加已由 amendment_005 §7 授权",
+    "见证者输出同样适用本清单（阶段 C 前置）——见证者是生成器，也会产生兜底标签",
+    "见证者 fallback 标签不得触发任何里程碑封存",
+    "M2 行为信号若在 rest-mode dominance 背景上不可区分，判为 mode collapse 污染，不得记为通道信号"
+  ]
+}

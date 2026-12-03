@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-01T12:28:35.789288",
+  "mode": "GPU measurement segment (STEPS=3)",
+  "identity": "测量段：不产证据、不产权重，唯一产物是显存峰值读数",
+  "steps": [
+    {
+      "step": 1,
+      "scene_id": "L01",
+      "loss": 29.080132,
+      "ce": 29.080132,
+      "kl": 0.0,
+      "peak_gib": 8.833
+    },
+    {
+      "step": 2,
+      "scene_id": "L02",
+      "loss": 25.17201,
+      "ce": 25.072723,
+      "kl": 0.099287,
+      "peak_gib": 8.99
+    },
+    {
+      "step": 3,
+      "scene_id": "L03",
+      "loss": 20.865858,
+      "ce": 20.581104,
+      "kl": 0.284755,
+      "peak_gib": 8.99
+    }
+  ],
+  "steps_completed": 3,
+  "aborted": false,
+  "abort_reason": null,
+  "abort_threshold_gib": 13.26,
+  "peak_vram_gib": 8.99,
+  "kl_lambda": 0.1,
+  "kl_selfcheck": true,
+  "base_hash_before": "895b80d9696c2319350406fb3d3ef3bf3544aa4f92f3bf0756a484222b827a70",
+  "base_hash_after": "895b80d9696c2319350406fb3d3ef3bf3544aa4f92f3bf0756a484222b827a70",
+  "base_frozen": true,
+  "registry_counts": {
+    "train": 7,
+    "held_out": 4,
+    "rewrite": 7,
+    "control": 3
+  },
+  "new_gate": {
+    "formula": "显存闸门 = 冒烟实测峰值 × 1.5 ≤ 卡上可用显存",
+    "margin_coefficient": 1.5,
+    "coefficient_frozen_at": "doc/plan/m2_vram_gate_preregistration.md",
+    "measured_peak_gib": 8.99,
+    "gate_gib": 13.485,
+    "available_gib": 15.6,
+    "branch": "PASS_GATE",
+    "branch_action": "过门发车"
+  },
+  "zero_output_guarantee": {
+    "weights_saved": false,
+    "output_archive_written": false,
+    "note": "测量段不落权重、不写 output/ 归档；仅本报告入档 m2/"
+  },
+  "closes": "doc/mistake.md #21（峰值读数入档闭合缺口）",
+  "verdict": "MEASUREMENT_ONLY",
+  "note": "测量段读数，不产 PASS/FAIL 证据、不授权发车；发车门由 new_gate.branch 判定。"
+}

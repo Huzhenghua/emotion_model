@@ -1,0 +1,37 @@
+{
+  "version": "v1",
+  "frozen_at": "2026-11-30",
+  "amendment": "roadmap_v2.md 第一步（M1.5 视角条款预注册）",
+  "note": "journal 写入模板：新增视角标记字段 first/third。M3 前默认 first。E1 重放库从采集起带视角标记——不做则 E1 启动时全是无标记数据需回溯标注。卷三措辞约束：重放视角是数据格式，不是存在主张。",
+  "perspective_field": {
+    "name": "perspective",
+    "type": "enum",
+    "allowed": ["first", "third"],
+    "default_before_M3": "first",
+    "rule": "缺失字段视为 first（兼容旧 journal），但新写入必须显式给出",
+    "semantics": {
+      "first": "第一人称自述/她以自身视角表达",
+      "third": "第三人称重放/她作为重放主体被观察——不作为视角占据的证据（G1 见证者边界延伸）"
+    }
+  },
+  "required_fields": [
+    "turn", "source", "wall_clock", "perspective",
+    "kind", "state", "write_source", "impact_origin"
+  ],
+  "optional_fields": [
+    "deviation", "spontaneous", "spontaneous_type", "reply_head",
+    "model_output_hash", "impact", "state_delta", "witness", "witness_ver",
+    "reaction", "norm_depth", "avoidance", "compensation", "choice",
+    "after_violation", "mentioned", "relapse", "relapse_magnitude"
+  ],
+  "compatibility": {
+    "legacy_journals": ["phase_a_journal.jsonl", "phase_b_journal.jsonl", "phase_c_journal_v2.jsonl"],
+    "legacy_handling": "旧 journal 无 perspective 字段——按 first 解释，不改写历史（附4）",
+    "new_writers_from": "M1.5 档案连续性核验锚定后"
+  },
+  "forbidden": [
+    "把 perspective=third 解读为'她拥有第三人称视角'的存在主张",
+    "回溯改写已封存 journal 的视角字段",
+    "重放库产物入评估样本（E1-a 红线）"
+  ]
+}
