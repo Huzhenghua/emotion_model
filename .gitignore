@@ -30,7 +30,6 @@ eval/*.buffer.jsonl
 kaggle/out*/
 
 # 云服务器分发材料（upload/ 开工包，源内容均在库内，不入库）
-upload/
 download/
 
 # LoRA 增量权重与 checkpoint 不入库，证据文件（版本清单、训练报告、读数）入库

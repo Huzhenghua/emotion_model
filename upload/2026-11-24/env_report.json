@@ -1,0 +1,5 @@
+{
+  "torch": "2.15.0+cu132",
+  "cuda": false,
+  "smoke": "skipped (CPU round)"
+}
