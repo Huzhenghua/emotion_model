@@ -12,7 +12,7 @@
   3. base 哈希前后均 == 895b80d9…（与 v16 同一底座，base 权重不在本地，不重算）
   4. 版本清单.json / 训练报告 prereg 哈希 == m2_evidence 预注册文件实算且在锚点内
   5. spec 文件实算 == 锚定哈希 ba9d95f1…
-  6. scenario_library == v2/scenarios_v2.json；registry 四组规模 == 24/8/24/8
+  6. scenario_library == v2/scenarios_v2.json；registry 四组规模 == 24/16/24/8（从冻结库独立重算）
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from v2.doc_paths import ROOT, resolve  # noqa: E402
+from m2.data import build_pairs  # noqa: E402
 
 VERSION_DIR = ROOT / "output/训练结果/版本v17"
 SPEC = resolve("doc/plan/m2_training_spec.md")
@@ -64,6 +65,7 @@ def check() -> dict:
     ckpt = VERSION_DIR / "checkpoints/step_2000"
     recomputed = dir_hash(ckpt) if ckpt.exists() else None
     prereg_file_hash = _sha(PREREG)
+    registry_counts = build_pairs("v2")[1]["counts"]
     rows = {
         "terminal_verdict": (rep["verdict"] == EXPECTED["verdict"], rep["verdict"]),
         "steps_planned": (rep["steps_planned"] == EXPECTED["steps"], rep["steps_planned"]),
@@ -87,8 +89,7 @@ def check() -> dict:
         "spec_file_hash_matches_anchor": (_sha(SPEC) == EXPECTED["spec_sha256"], "spec 文件实算"),
         "scenario_library": (rep.get("scenario_library") == EXPECTED["scenario_library"],
                              rep.get("scenario_library")),
-        "registry_counts": (rep["registry_counts"] == EXPECTED["counts"],
-                            rep["registry_counts"]),
+        "registry_counts": (registry_counts == EXPECTED["counts"], registry_counts),
     }
     ok = all(v[0] for v in rows.values())
     return {

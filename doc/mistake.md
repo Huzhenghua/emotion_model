@@ -42,6 +42,8 @@
 | 25 | 2026-12-03 | `v2/unit_test_v2.py` 在 Windows 本地报 `ModuleNotFoundError: No module named 'run_eval_v2'`；另有 `/workspace`、`/tmp` 硬编码 | ⚠️ 按规不改测试：`run_eval_v2.py` 在包内根目录、属 D4 四前缀之外，未提取；该测试在云端 `/workspace` 执行。其余各项（journal/ledger/auditor/宪法/撤销链/数据构造）已在本地逐项复验通过 |
 | 26 | 2026-12-03 | `m2/accept_v16.py` 首版把判据字典的键写成了预注册阈值名，自检报 `KeyError: 'A_heldout_transfer'`；同文件前两次落盘时后半段出现损坏内容（写入调用缺参数被拒一次、整体重写两次） | ✅ 自检抓出后改为“判据名 + 阈值名”两参数；损坏版本从未通过编译，终版 py_compile 通过、自检 18/18 |
 | 27 | 2026-12-03 | `exec_plan.md` 第三版记“目标包不在仓库内任何位置”，实为只查了 `download/`；包一直在仓库根目录，导致 S0-3 及其下游 S2-1/S2-3/W2-1 被误记为等待 | ✅ 第四版更正；S0-3 已执行（122 文件、零冲突、SHA-256 入 `extract_manifest.json`） |
+| 36 | 2026-12-04 | `m2/check_v17_product.py` 从 `训练报告.json::registry_counts` 取值，但 `m2/train.py::train()` 报告从未写该字段，产物核对首跑 `KeyError: 'registry_counts'` | ✅ 改为从冻结 `v2/scenarios_v2.json` 经 `build_pairs('v2')` 独立重算 24/16/24/8，14/14 PASS；训练报告/判据/预注册未动 |
+| 37 | 2026-12-04 | v17 验收 runner 从 v16 移植时漏掉 base 臂的 `model.disable_adapter()`，base 读数与 v17 臂逐位相同，“裸底座对照”无效 | ⚠️ 已定性：非闸门项，A/B/C 判定只用 v17 臂不受影响；base 读数标注无效，是否补测待裁决，未重跑 |
 
 ---
 
@@ -540,6 +542,30 @@
 - **现象**：v17 selftest 首跑 20/21 FAIL——①数据层对账：预注册包写 held_out=8，实际 `build_pairs('v2')` 两类目各 8 条合计 16；②哨兵夹具：沿用 v16 思路写 15/56，但 v17 违规行是 64 条（24+16+24），15/64=0.234 未越 0.252 上限，夹具自身构不出 FAIL。
 - **修正**：预注册包 expected_counts held_out 8→16（重算冻结哈希 `4f3959cc…`）、runner 断言与产物核对期望值同步；哨兵夹具改 17/64=0.266。修正后 v17 selftest 21/21、v16 回归 20/20。
 - **教训**：自检夹具的期望数值要从**当前规模重算**，不能沿用上一版本的直觉数字；规模一变，所有派生常数（none 上限、组内计数）都要过一遍。两处均在分发前被 selftest 拦截，未进入任何下游。
+
+## 35. S2-4 云端工序遇 GPU 环境缺失（⛔ 按红线停喊，2026-12-04）
+
+- **前置**：`git pull --ff-only origin main` 到 `ff1ce84f`；解包 `upload/2026-12-04/emotion_model_delta_20261204.tar.gz` 后 `sha256sum -c SHA256SUMS` 91/91 全 PASS。
+- **零算力复验前三条 PASS**：`v2/anchor_manifest.py` 19 锚点 + 4 journal `verdict=PASS`；`m2/check_v16_product.py` `verdict=PASS`（15/15）；`v2/unit_test_v2.py` `V2_UNIT_TEST: PASS`。
+- **第 4 条原文**：`python -u v2/smoke_runtime_interface.py` 退出码 `137`，未出现 `verdict=PASS`。
+- **环境读数**：`nvidia-smi -L` 无输出；`torch.cuda.is_available()=False`、`torch.cuda.device_count()=0`。与 2026-12-03 曾检到的 Tesla T4 不同，当前实例无 GPU。
+- **处置**：按红线停止；未补跑 v16 `b1-int`，未执行 v17 dry-run/smoke/版本清单/2000 步训练，未执行 v17 验收四步，未生成任何 v17 回传读数。未修代码、未补算哈希、未自行恢复；等 GPU 环境恢复后从工序第 2 步继续。
+
+## 36. v17 产物核对读了一个训练报告中不存在的字段（✅ 已修，2026-12-04）
+
+- **报错原文**：`python -u m2/check_v17_product.py` 首跑 `KeyError: 'registry_counts'`（`m2/check_v17_product.py:90`）。
+- **根因**：v0.26 备料时把 smoke 报告的字段结构误套到训练报告——`registry_counts` 只在 `m2/train.py::smoke()`（L313）与验收 runner 的 `common` 段（L173）写入；`train()` 的 report 字典只有 `scenario_library`，从无 `registry_counts`。产物核对脚本按报告自述取值，真实产物上该键不存在。
+- **处置**：核对脚本改从冻结场景库独立重算——`build_pairs("v2")[1]["counts"]` 实算 24/16/24/8，与预注册 `EXPECTED` 对账；不改 `训练报告.json`（证据不可追改）、不改任何阈值与判据。`py_compile` 通过，重跑 14/14 PASS。
+- **教训**：装置读取的字段名必须在真实产物上核一遍，不能从同族报告的结构类推；能从冻结源独立重算的，优先于读报告自述（同修正案004 复算义务）。
+
+## 37. v17 验收 base 臂未关适配器（⚠️ 已定性，2026-12-04）
+
+- **现象**：`accept_v17_report.json::readings.signal_rate_base` 与 `signal_rate_v17` 四组逐位相同（train 1.0 / held_out 0.6875 / rewrite 0.958333 / control 0.25）；`accept_v17_records.jsonl` 的 `base` 臂 72 行并非裸底座输出。
+- **根因**：`m2/accept_v17.py::run()` 设 `arms=("v17", "base")`，`_load_model()` 挂了 v17 LoRA，但 `_generate()` 外没有 `with model.disable_adapter()`；对照 `m2/accept_v16.py:247` 有该上下文管理器。移植时漏掉，臂标签存在但被测对象没有切换。
+- **影响边界**：判据 `judge(..., arm="v17")` 只取 v17 臂，A/B/C 与哨兵判定有效；base 臂非闸门项。v16 的 base 21/21 none 结论不受影响（v16 脚本正确）。
+- **处置**：按预注册 `branch_fail` 的“不重试、不改判据、不调参”纪律未重跑；base 读数在回传中标注无效，是否补测待建造者裁决。
+- **教训**：多臂装置移植时要逐臂核对“臂切换是否真的改变了被测对象”——与 #13“声明单变量前先盘点完整变更清单”同族，臂名不是臂生效的证明。
+- **解决**（2026-12-04，建造者全权授权内，装置修复非重试）：`m2/accept_v17.py::run()` 补 `ctx = model.disable_adapter() if arm == "base" else contextlib.nullcontext()`（对齐 `accept_v16.py:247`），并在 selftest 加静态回归守护“run() base 臂带 disable_adapter”。修复后 v17 selftest **22/22**、v16 回归 20/20。**base 臂补测合法**：v17 臂 72 行经查盘跳过原样保留（预注册断点续跑条款），只重跑 72 行 base 对照读数——这不是对 FAIL 判据的重试（判定只读 v17 臂），是把无效对照读数换有效的装置闭合。
 
 ## 通用工程纪律（沿用交接文档）
 - 源码头部超参行与循环首行是笔误高发区；补丁落盘后必须 `py_compile` + `STEPS=3` 冒烟干跑再正式发车。

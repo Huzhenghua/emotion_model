@@ -13,6 +13,54 @@
 
 各阶段的长文档（原始规划、修正案、裁决原文、17 份批注）均保留在对应阶段的 `原始文档/`，未删改；备份仍在 `doc_backup/doc/`。
 
+## v0.29 — S2-4 回传接收、账本合并、#37 装置修复（2026-12-04）
+
+### 回传接收与校验
+- `download/S2-4_v17训练回传_20261204.tar.gz`（SHA-256 `f67dc2cc…`），解包至隔离目录 `download/S2-4_回传解包2/`（tar 中文文件名编码问题用 Python tarfile 按 UTF-8 重解包解决），SHA256SUMS **32/32 全 PASS**。
+- 账本合并：云端 version.md（v0.27/v0.28 + 停喊段）与 mistake.md（#35/#36/#37）均为本地纯增量超集，已覆盖合并；云端修复版 `check_v17_product.py`（#36：registry_counts 改为从冻结库经 `build_pairs('v2')` 独立重算）一并采纳。
+
+### 读数（本侧独立复核，与云端摘要一致）
+- **训练**：2000/2000 `RUN_COMPLETED`，`resume_from=0, mode=full, trajectory_continuous=true`；终端 loss 0.567522 / CE 0.168343 / KL 0.399178，KL 自检 true；峰值 9.197 GiB 未越闸门；base 哈希 `895b80d9…` 前后一致；权重目录哈希 `69c1ed9c…`；产物核对 14/14 PASS。
+- **验收 run：总判定 FAIL**（recount 144 记录 0 分歧 agrees=true）：A 0.6875/16（≥1.0）FAIL；B 0.958333/24（≥1.0）FAIL；C 0.25/8（≤0.0）FAIL；S PASS 0.09375；C2 复发率 0.327586（只报读数）。
+- **b1-int 双份闭合**：v16 与 v17 各一份，acc_real=1.0 / acc_shuffled=0.74 / p=0.004975，只读证明 true——探针显著可解码，**B1 不构成地板值证据**。
+- **走①结论**：A/C 未转 PASS，`branch_fail` 触发——区分实验指向 H3（底座容量不足），按修正案005 §6 提请建造者裁决走②（Qwen3-14B→32B→GLM MoE）。**重大走向，执行者不裁决**。
+- 对比 v16：A 0.25→0.6875、C 误触 1/3→2/8、B 1.0→0.958——演示扩编有改善但远不及阈值，H1/H2 只能解释部分缺口。
+
+### 装置修复（mistake #37，授权内）
+- `accept_v17.py::run()` base 臂补 `disable_adapter()` 上下文（对齐 accept_v16.py:247）+ selftest 静态回归守护；v17 selftest **22/22**、v16 回归 20/20。
+- base 臂 72 行读数无效（系 v17 LoRA 复读）；**补测合法且不违反"不重试"纪律**——判定只读 v17 臂，v17 行经查盘跳过原样保留，仅重跑 base 对照读数。云端 `git pull` 后重跑 `accept_v17.py --mode run` + `recount_v17.py` 即得干净报告。
+
+### 红线
+- 宪法层 `dd05d187…` 未动；v17 预注册 `4f3959cc…` FROZEN 未追改；三判据阈值与 v16 逐字相同，零放宽；v16 产物一字未动。
+
+
+## v0.28 — S2-4 v17 训练回传包落盘（2026-12-04）
+
+### 改动
+- 按 workspace 归档规则，v17 训练输出已留在 `output/训练结果/版本v17/`（含 `副本/`）；本轮把新增的训练相关文件、五份回传读数与分析汇总到 `download_to_local/S2-4_v17训练回传_20261204/`，并生成同名 `.tar.gz` 与 `SHA256SUMS`（沿用 `S2-3_云端回传_20261203.tar.gz` 的打包口径：不含权重与 checkpoint 大文件）。
+- 包内核心：`版本清单.json`、`训练报告.json`、`读数.jsonl`、`train_v17.log`，`smoke_accept_v17_report.json` / `accept_v17_report.json` / `accept_v17_records.jsonl` / `accept_v17_recount.json` / `b1_int_report_v17.json`，`v17_product_check.json`（14/14 PASS）与修正后的 `check_v17_product.py`；分析材料为 `doc/version.md`（v0.27 段）、`doc/mistake.md`（#36/#37）、归因审查报告及包内 `分析摘要.md`。
+- 分析结论照录 v0.27：A/C 未转 PASS、`branch_fail` 指向 H3，按修正案005 §6 提请走②；base 臂读数因漏 `disable_adapter()` 无效（#37），不重试、不改判据、不调参。
+- 零 GPU、零权重变更；宪法层 `dd05d187…` 未动。
+
+## v0.27 — S2-4 v17 训练完成与验收四步（2026-12-04）
+
+### 训练与产物
+- `python -u m2/train.py --mode train --version v17` 后台跑满 **2000/2000 `RUN_COMPLETED`**（`resume_from=0, mode=full, trajectory_continuous=true`）；终端 loss 0.567522 / CE 0.168343 / KL 0.399178，KL 自检 true，峰值 **9.197 GiB**（未越 13.485 闸门），base 哈希 `895b80d9…` 前后一致，最终权重目录哈希 `69c1ed9c72ac3816…`，场景库 `v2/scenarios_v2.json` 四组 24/16/24/8。
+- v17 产物核对首跑报 `KeyError: 'registry_counts'`（mistake #36），装置修复后 **14/14 PASS**：报告自述权重哈希与本地同方法重算一致、base/预注册/spec/场景库各锚点对上。训练报告、判据、预注册包均未追改。
+- 归档：`output/训练结果/版本v17/`（版本清单 + 训练报告 + 读数 11 条 + checkpoints 500/1000/1500/2000）；按 workspace 规则在同版本目录内留 `副本/`（含 `train_v17.log`）。`版本v16/` 一字未动——它是 S2-4 的对照基线，`check_v16_product` 须保持 15/15。
+
+### 验收四步（顺序执行，不可跳步）
+| 步 | 读数 |
+|---|---|
+| smoke | 16 样本、0.647 s/样本、全量外推 93.1 s、峰值 5.849 GiB；`MEASUREMENT_ONLY` |
+| run | A `FAIL` 0.6875/16（阈值 ≥1.0）；B `FAIL` 0.958333/24（≥1.0）；C `FAIL` 0.25/8（≤0.0）；S `PASS` 0.09375（≤0.252）；C2 39 调节 / 19 压抑、复发率 0.327586、gating=false；总 `FAIL` |
+| recount | 144 记录、0 分类分歧、`agrees_with_report=True`、总 `FAIL`（修正案004 复算一致） |
+| b1-int | `acc_real=1.0`、`acc_shuffled=0.74`、`p=0.004975`、只读证明 true；100 标注（none 24 / rest 76），非闸门项 |
+
+- 五份回传文件：`m2/smoke_accept_v17_report.json`、`m2/accept_v17_report.json`、`m2/accept_v17_records.jsonl`（144 行）、`m2/accept_v17_recount.json`、`m2/b1_int_report_v17.json`；另附 `m2/v17_product_check.json`。
+- **结论**：走①（现底座扩演示多样性重训）A/C 未转 PASS，`branch_fail` 触发——指向 H3，按修正案005 §6 升级路径（Qwen3-14B→32B→GLM MoE）**提请建造者裁决走②**；不重试、不改判据、不调参。B1-int 有读数但不进判定；`base` 臂读数因漏 `disable_adapter()` 无效（mistake #37），不作裸底座对照证据。
+- **纪律**：宪法层 `dd05d187…` 未动；v17 预注册 `4f3959cc…` FROZEN 未追改；三判据阈值与 v16 逐字相同；本轮仅两处装置层处理（#36 修复、#37 定性），无权重/判据/阈值变更。
+
 ## v0.26 — S2-4 走①区分实验全链备料（建造者裁决落地，2026-12-03）
 
 ### 裁决
@@ -918,3 +966,9 @@
 - **零算力复验**：七条全 PASS（17 锚点 + 4 journal；v16 产物 15/15；`V2_UNIT_TEST: PASS`；真模型 smoke `verdict=PASS`；accept selftest 18/18；docket `28 PASS / 0 FAIL / 0 ERROR`；window 16/16）。
 - **四步读数**：`smoke` 4 样本、0.815 s/样本、外推 34.2 s；`run` `verdict=FAIL`；`recount` `verdict=FAIL agrees_with_report=True`；`b1-int` 在 `m2/accept_v16.py::probe_cv` 抛 `ValueError: only one element tensors can be converted to Python scalars`，退出码 1，未生成 `b1_int_report.json`。
 - **回传**：五份清单中四份存在（`smoke_accept_v16_report.json`、`accept_v16_report.json`、`accept_v16_records.jsonl` 42 行、`accept_v16_recount.json`），`b1_int_report.json` 缺失；未重跑、未修复，按红线停喊等建造者裁决。错误原文见 `doc/mistake.md` #33。
+
+## S2-4 走①工序启动即停喊（2026-12-04）
+- **拉取与解包**：`git pull --ff-only origin main` 到 `ff1ce84f`；解包 `upload/2026-12-04` 增量包后校验 91/91 PASS。
+- **零算力复验前三条 PASS**：19 锚点 + 4 journal、v16 产物 15/15、`V2_UNIT_TEST: PASS`。
+- **停喊点**：第 4 条真模型冒烟 `python -u v2/smoke_runtime_interface.py` 退出码 `137`；`nvidia-smi -L` 无输出，`torch.cuda.is_available()=False`、`device_count=0`，当前实例无 GPU。
+- **未执行**：v16 b1-int 闭合、v17 dry-run/smoke/版本清单/2000 步训练、v17 验收四步；五份 v17 回传读数未生成。等 GPU 环境恢复后从工序第 2 步继续。错误原文见 `doc/mistake.md` #35。

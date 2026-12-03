@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import random
@@ -150,8 +151,11 @@ def run(smoke: bool = False) -> int:
         for pair in targets:
             if (arm, pair.scene_id) in done:
                 continue   # 断点续跑：查盘跳过已完成单元
+            # mistake #37：base 臂必须卸 LoRA——漏 disable_adapter 时 base 读数是 v17 的复读
+            ctx = model.disable_adapter() if arm == "base" else contextlib.nullcontext()
             t0 = time.time()
-            text = _generate(model, tok, pair, inj, n_tokens)
+            with ctx:
+                text = _generate(model, tok, pair, inj, n_tokens)
             rec = {"arm": arm, "scene_id": pair.scene_id, "category": pair.category,
                    "group": pair.group, "expected_behavior": pair.expected_behavior,
                    "coupling": pair.coupling, "generated": text,
@@ -326,6 +330,11 @@ def selftest() -> int:
     acc_bad = probe_cv(xs, ys[perm], 2, bcfg)
     cases.append(("probe_cv 线性可分夹具→高准确率（回归 #33）", 0.8 <= acc_good <= 1.0))
     cases.append(("probe_cv 标签打乱→不高于可分夹具（回归 #33）", acc_bad <= acc_good))
+    # mistake #37 回归守护：base 臂生成必须在 disable_adapter() 上下文里
+    import inspect
+    run_src = inspect.getsource(run)
+    cases.append(("run() base 臂带 disable_adapter（回归 #37）",
+                  "disable_adapter" in run_src and 'arm == "base"' in run_src))
     out = {"timestamp": datetime.now().isoformat(),
            "cases": [{"case": n, "ok": bool(ok)} for n, ok in cases],
            "verdict": "PASS" if all(ok for _, ok in cases) else "FAIL"}
