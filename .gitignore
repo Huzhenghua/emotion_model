@@ -24,3 +24,9 @@ kaggle/out*/
 # 云服务器分发材料（upload/ 开工包，源内容均在库内，不入库）
 upload/
 download/
+
+# LoRA 增量权重与 checkpoint 不入库，证据文件（版本清单、训练报告、读数）入库
+# （doc/plan-1202/decision_D1-D7.md D4，2026-12-02 裁定；2026-12-03 落盘）
+output/训练结果/**/adapter_model.safetensors
+output/训练结果/**/checkpoints/
+project_package_20261201.tar.gz
