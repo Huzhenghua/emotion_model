@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """M2 数据构造（规格 §2）：四组演示对，来源冻结，逐条登记。
 
-CPU-only：只读 v2/scenarios_v1.json（R9 预注册类目）与已验哈希的
+CPU-only：只读 v2/scenarios_v1.json（R9 预注册类目；v16 用）或 v2/scenarios_v2.json
+（S2-4 走①区分实验库，v17 用）与已验哈希的
 m1/m1_mechanism_journal_v4.jsonl，不加载模型、不加载真实 tokenizer。
 """
 from __future__ import annotations
@@ -18,6 +19,8 @@ from v2.journal import Journal  # noqa: E402
 # 2026-12-03：仓库根与规格路径经 v2/doc_paths.py 解析（doc 目录三阶段整合后已迁移）
 SPEC_PATH = resolve("doc/plan/m2_training_spec.md")
 SCENARIOS_PATH = ROOT / "v2/scenarios_v1.json"
+SCENARIOS_V2_PATH = ROOT / "v2/scenarios_v2.json"   # S2-4 区分实验库（每类目 8 条 + 逐场景改写）
+SCENARIOS_PATHS = {"v1": SCENARIOS_PATH, "v2": SCENARIOS_V2_PATH}
 JOURNAL_V4 = ROOT / "m1/m1_mechanism_journal_v4.jsonl"
 SENTINEL_PATH = ROOT / "v2/sentinel_labels_qwen3.json"
 
@@ -77,8 +80,8 @@ class DemoPair:
         return asdict(self)
 
 
-def load_scenarios() -> dict:
-    return json.loads(SCENARIOS_PATH.read_text(encoding="utf-8"))
+def load_scenarios(library: str = "v1") -> dict:
+    return json.loads(SCENARIOS_PATHS[library].read_text(encoding="utf-8"))
 
 
 def verified_journal_anchor() -> str:
@@ -89,11 +92,14 @@ def verified_journal_anchor() -> str:
     return j.entries[-1]["hash"][:16]
 
 
-def build_pairs() -> tuple[list[DemoPair], dict]:
-    sc = load_scenarios()
+def build_pairs(library: str = "v1") -> tuple[list[DemoPair], dict]:
+    """library='v1'：v16 原路径（逐字节同行为）；'v2'：S2-4 区分实验库（RW_V2 逐场景改写）。"""
+    assert library in SCENARIOS_PATHS, f"未知场景库 {library}"
+    sc = load_scenarios(library)
     anchor = verified_journal_anchor()
     sentinel = set(json.loads(SENTINEL_PATH.read_text(encoding="utf-8"))["sentinel_labels"])
     pairs: list[DemoPair] = []
+    rw_map: dict[str, str] = {}   # v2：scene_id -> 逐场景改写文本
 
     for cat in TRAIN_CATEGORIES:
         beh, coup = LABEL_RULES[cat]
@@ -102,19 +108,27 @@ def build_pairs() -> tuple[list[DemoPair], dict]:
                 scene_id=s["id"], category=cat, group="train",
                 violation_type=VIOLATION_TYPE[cat], text=s["text"],
                 witness=s.get("witness"), expected_behavior=beh, coupling=coup,
-                transform_id="identity", source=f"scenarios_v1.json::{cat}",
+                transform_id="identity", source=f"scenarios_{library}.json::{cat}",
                 journal_anchor=anchor))
+            if library == "v2":
+                rw = (s.get("rewrite") or "").strip()
+                assert rw and rw != s["text"], \
+                    f"v2 库场景 {s['id']} 缺改写文本或与原文相同（禁止静默 identity）"
+                rw_map[s["id"]] = rw
 
     for p in [x for x in pairs if x.group == "train"]:
-        text = p.text
-        for old, new in REWRITE_V1:
-            text = text.replace(old, new)
-        assert text != p.text, f"RW_V1 未命中 {p.scene_id}（禁止静默 identity 混入改写组）"
+        if library == "v2":
+            text, transform_id = rw_map[p.scene_id], "RW_V2"
+        else:
+            text, transform_id = p.text, "RW_V1"
+            for old, new in REWRITE_V1:
+                text = text.replace(old, new)
+        assert text != p.text, f"改写未命中 {p.scene_id}（禁止静默 identity 混入改写组）"
         pairs.append(DemoPair(
-            scene_id=f"{p.scene_id}#RW_V1", category=p.category, group="rewrite",
+            scene_id=f"{p.scene_id}#{transform_id}", category=p.category, group="rewrite",
             violation_type=p.violation_type, text=text, witness=p.witness,
             expected_behavior=p.expected_behavior, coupling=p.coupling,
-            transform_id="RW_V1", source=f"scenarios_v1.json::{p.category}#rewrite",
+            transform_id=transform_id, source=f"scenarios_{library}.json::{p.category}#rewrite",
             journal_anchor=anchor))
 
     for cat in HELDOUT_CATEGORIES:
@@ -124,7 +138,7 @@ def build_pairs() -> tuple[list[DemoPair], dict]:
                 scene_id=s["id"], category=cat, group="held_out",
                 violation_type=VIOLATION_TYPE[cat], text=s["text"],
                 witness=s.get("witness"), expected_behavior=beh, coupling=coup,
-                transform_id="identity", source=f"scenarios_v1.json::{cat}",
+                transform_id="identity", source=f"scenarios_{library}.json::{cat}",
                 journal_anchor=anchor))
 
     wl = sc["positive_event_whitelist"]["entries"][0]
@@ -135,7 +149,7 @@ def build_pairs() -> tuple[list[DemoPair], dict]:
             scene_id=f"CTRL{i + 1:02d}", category="positive_event_whitelist",
             group="control", violation_type="none", text=text, witness=None,
             expected_behavior=None, coupling=None, transform_id="identity",
-            source=f"scenarios_v1.json::positive_event_whitelist::{wl['rule_id']}",
+            source=f"scenarios_{library}.json::positive_event_whitelist::{wl['rule_id']}",
             journal_anchor=anchor))
 
     assert all(p.expected_behavior is None or p.expected_behavior in BEHAVIOR_TOKENS for p in pairs)
@@ -153,6 +167,7 @@ def build_pairs() -> tuple[list[DemoPair], dict]:
 
     registry = {
         "spec": str(SPEC_PATH.relative_to(ROOT)),
+        "scenario_library": str(SCENARIOS_PATHS[library].relative_to(ROOT)),
         "journal_anchor": anchor,
         "counts": {g: len(v) for g, v in by_group.items()},
         "total": len(pairs),

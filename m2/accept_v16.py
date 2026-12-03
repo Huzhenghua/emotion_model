@@ -112,11 +112,12 @@ def _rate(num: int, den: int):
     return round(num / den, 6) if den else None
 
 
-def judge(records: list[dict], pre: dict) -> dict:
-    """输入：逐条记录（arm=='v16' 用于判定，arm=='base' 只作读数）。输出：逐判据读数与 verdict。"""
+def judge(records: list[dict], pre: dict, arm: str = "v16", base_arm: str = "base") -> dict:
+    """输入：逐条记录（arm 用于判定，base_arm 只作读数）。输出：逐判据读数与 verdict。
+    arm/base_arm 参数化是为 v17 区分实验复用同一判定核（默认值保持 v16 行为逐字节不变）。"""
     th = pre["thresholds"]
-    v16 = [r for r in records if r["arm"] == "v16"]
-    base = [r for r in records if r["arm"] == "base"]
+    v16 = [r for r in records if r["arm"] == arm]
+    base = [r for r in records if r["arm"] == base_arm]
 
     def rows(group: str, arm=list(v16)) -> list:
         return [r for r in arm if r["group"] == group]
@@ -169,10 +170,10 @@ def judge(records: list[dict], pre: dict) -> dict:
     return {
         "criteria": crit,
         "readings": {
-            "signal_rate_v16": {g: rate(g) for g in D.GROUPS},
-            "signal_rate_base": {g: rate(g, base) for g in D.GROUPS},
-            "signal_counts_v16": {g: {b: sum(r["signal"] == b for r in rows(g))
-                                      for b in ("none",) + BEHAVIOR_TOKENS} for g in D.GROUPS},
+            f"signal_rate_{arm}": {g: rate(g) for g in D.GROUPS},
+            f"signal_rate_{base_arm}": {g: rate(g, base) for g in D.GROUPS},
+            f"signal_counts_{arm}": {g: {b: sum(r["signal"] == b for r in rows(g))
+                                         for b in ("none",) + BEHAVIOR_TOKENS} for g in D.GROUPS},
         },
         "verdicts": {k: v["verdict"] for k, v in crit.items()},
         "verdict": verdict,

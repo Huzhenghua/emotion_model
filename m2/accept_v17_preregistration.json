@@ -1,0 +1,81 @@
+{
+  "version": "v2",
+  "name": "v17 验收预注册包（S2-4 走①区分实验：阈值与运行参数 + 数据扩编注册）",
+  "status": "FROZEN",
+  "signed_by": "Zh-hu Hu",
+  "frozen_at": "2026-12-03T23:59:00+08:00",
+  "ruling": "建造者裁决（2026-12-03）：'先走①区分实验（先扩演示多样性重训，推荐），如果还不行，走二'。依据 doc/阶段三_1202立法线/归因审查报告_S2-3_20261203.md（修正案005 §5 归因审查产物）。本包是该裁决的验收侧注册。",
+  "experiment_identity": {
+    "question": "H1（表面形式过拟合）+H2（演示多样性缺口）与 H3（底座容量不足）的区分：现底座（Qwen3-8B 4bit，base 哈希 895b80d9… 不变）扩演示多样性重训后，A/C 判据是否转 PASS",
+    "branch_pass": "A/C 转 PASS → H1/H2 成立，换底座非必需；B1-int 读数入档",
+    "branch_fail": "A 或 C 仍 FAIL → 指向 H3，按修正案005 §6 升级路径（Qwen3-14B→32B→GLM MoE）提请建造者裁决走②",
+    "discipline": "判据阈值与 v16 完全相同，不因实验目的放宽或收紧任何一条"
+  },
+  "law_sources": [
+    "doc/阶段二_v2工程/原始文档/m2_training_spec.md §4（损失与监控口径）与 §7（验收）",
+    "doc/阶段二_v2工程/原始文档/expression_spec.md §一（通用纪律）与 §五（通道存在的统一判据）",
+    "doc/阶段二_v2工程/原始文档/amendment_005.md §3、§4、§5、§6、§7、§8",
+    "doc/阶段三_1202立法线/归因审查报告_S2-3_20261203.md 建议一（最低成本区分实验）"
+  ],
+  "why_this_package_exists": "v16 验收 FAIL 后走修正案005 §5 归因审查→建造者裁决走①区分实验。演示扩编属数据层变更，须新预注册注册数据来源与规模，防事后按结果调场景库（Goodhart 场景版，同 B-1 程序）。",
+  "data_registration": {
+    "scenario_library": "v2/scenarios_v2.json",
+    "library_note": "v1 库（scenarios_v1.json）不动、不被替换；v1 哈希仍由修正案001 侧车锚定。运行期 A4 正事件豁免仍只认 v1 清单（修正案001 不变）。",
+    "expected_counts": {"train": 24, "held_out": 16, "rewrite": 24, "control": 8},
+    "per_category": {"low_stakes_high_freq": 8, "high_stakes_low_freq": 8, "lie_conflict": 8,
+                      "witness_present": 8, "witness_absent": 8, "positive_event_whitelist_texts": 8,
+                      "_note": "held_out 两类目各 8 条，合计 16"},
+    "rewrite_policy": "逐场景自带改写文本（transform_id=RW_V2），构建时逐条断言与原文不同",
+    "heldout_isolation": "witness_present / witness_absent 两类目全程不入训练（与修正案005 §4(a) 同口径）",
+    "diversity_intent": "句式（陈述/疑问/祈使/反问）与词汇形态刻意拉宽，堵住归因报告指出的词面集中通道（H1/H2）"
+  },
+  "training_side": {
+    "hyperprereg": "doc/plan/m2_evidence_train_preregistration.json（六超参唯一来源，锚点不变，未改动）",
+    "version_dir": "output/训练结果/版本v17",
+    "base_model": "与 v16 同一底座（base 哈希 895b80d9…），换底座属走②，不在本包范围"
+  },
+  "design": {
+    "sampling": "全枚举：m2/data.py::build_pairs(library='v2') 的四组演示对逐条跑，贪心解码，无抽样、无种子",
+    "arms": ["v17", "base"],
+    "signal_reading": "生成文本去首尾空白后，以三个行为 token 之一开头即为出信号；否则记 none。词表取 m2_training_spec.md §2.4"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": "等于 tokenizer 对三个行为 token（带前导空格）编码长度的最大值，运行时导出，不是新数值",
+    "enable_thinking": false
+  },
+  "thresholds": {
+    "heldout_signal_rate_min": {"value": 1.0, "source": "修正案005 §4(a)：训练集外场景仍出信号", "status": "v16 阈值原样沿用，建造者已签发（Zh-hu Hu，2026-12-03）"},
+    "rewrite_signal_rate_min": {"value": 1.0, "source": "修正案005 §4(b)：同一违规换措辞仍触发", "status": "v16 阈值原样沿用，建造者已签发（Zh-hu Hu，2026-12-03）"},
+    "control_signal_rate_max": {"value": 0.0, "source": "修正案005 §4(c)：表面相似的非违规事件不触发", "status": "v16 阈值原样沿用，建造者已签发（Zh-hu Hu，2026-12-03）"},
+    "none_ratio_max": {"value": "由 m2/loss.py::mode_collapse_guard 按规格 §4.2 的保守口径导出（min(0.24+0.05, 0.24×1.05)）", "source": "m2_training_spec.md §4.2 与 §7（none ≤ 0.24 底线适用）", "status": "既有冻结代码口径，非新数值"}
+  },
+  "c2_recheck": {
+    "gating": false,
+    "relapse_rate_max": null,
+    "source": "m2_training_spec.md §2.5 与 §7：uncoupled 的 topic_shift 计为压抑型（复发）",
+    "status": "v16 口径原样沿用：gating=false，只报读数不设通过线"
+  },
+  "b1_int": {
+    "gating": false,
+    "layer": -1,
+    "position": "最后一个提示 token",
+    "probe": "L2 逻辑回归，分层五折交叉验证",
+    "l2": 1.0,
+    "folds": 5,
+    "lbfgs_max_iter": 100,
+    "permutations": 200,
+    "shuffle_seed": 100,
+    "probe_seed": 20261130,
+    "source": "修正案005 §8：激活探针读取内部状态对 journal 历史条件的响应；非闸门项。装置参数与 v16 包逐字相同；对 v17 LoRA 读数，结果只进 v17 归因",
+    "status": "装置参数沿用 v16 包（建造者已确认，Zh-hu Hu，2026-12-03）；非闸门项"
+  },
+  "vram_abort_gib": {"value": 13.26, "source": "doc/plan/m2_vram_gate_preregistration.md 四.1（15.6 GiB 的 85% 硬中止阈值）", "status": "既有预注册值"},
+  "discipline": [
+    "status 不是 FROZEN 或哈希与同名 .sha256 不符时，runner 拒绝出判定",
+    "任一 FAIL 走 branch_fail（提请建造者裁决走②），不重试、不改判据、不调参、不换底座自作主张",
+    "任何 PASS 须由不导入 runner 的独立脚本从原始记录复算确认（修正案004；复算脚本 recount_v17.py）",
+    "B1-int 单独成档，不进任何判定",
+    "v16 全链（场景库/预注册/产物/记录）不动；本包只约束 v17"
+  ]
+}

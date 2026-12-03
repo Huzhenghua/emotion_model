@@ -42,6 +42,9 @@ ANCHORS = [
     # 修正案007（2026-12-03 建造者签字后由执行者登记，裁定 D3/D8-1）
     ("修正案007操作者侧纪律", "doc/阶段三_1202立法线/amendment_007_operator_discipline.DRAFT.md",
      "doc/阶段三_1202立法线/amendment_007_operator_discipline.DRAFT.md.sha256", True),
+    # S2-4 走①区分实验（2026-12-03 建造者裁决'先走①'后由执行者登记）：v17 数据与验收
+    ("S2-4区分实验场景库", "v2/scenarios_v2.json", "v2/scenarios_v2.json.sha256", True),
+    ("S2-4区分实验验收预注册", "m2/accept_v17_preregistration.json", "m2/accept_v17_preregistration.sha256", True),
 ]
 
 JOURNALS = [

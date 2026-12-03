@@ -9,6 +9,12 @@ train（GPU 证据段，六超参只读预注册包）、resume（断点续跑�
   STEPS=3 python -u m2/train.py --mode smoke
   python -u m2/train.py --mode train
   python -u m2/train.py --mode resume --from-step 1500 --recovery soft
+  # S2-4 区分实验（v17，scenarios_v2 库）：
+  python -u m2/train.py --mode dry-run --version v17
+  python -u m2/train.py --mode train --version v17
+  python -u m2/train.py --mode resume --version v17 --from-step 1500 --recovery soft
+约束：--version v16（默认）只许配 --library v1；--version v17 必须配 --library v2。
+v16 全链（场景库/产物/目录）不动，v17 全套并行。
 """
 from __future__ import annotations
 
@@ -46,7 +52,7 @@ DRYRUN_OUT = ROOT / "m2" / "m2_cpu_dryrun.json"
 SMOKE_OUT = ROOT / "m2" / "m2_smoke_report.json"
 PREREG_PATH = ROOT / "doc/plan/m2_evidence_train_preregistration.json"
 PREREG_ANCHOR = ROOT / "doc/plan/m2_evidence_train_preregistration.sha256"
-VERSION_DIR = ROOT / "output/训练结果/版本v16"
+# 版本目录由 train(version=...) 现算：v16=版本v16（默认），v17=版本v17（S2-4 区分实验）
 KL_LAMBDA = float(os.environ.get("KL_LAMBDA", "0.1"))  # 仅 dry-run/smoke 用；train 只读预注册包
 
 
@@ -106,9 +112,10 @@ def make_dummy_batch(pairs, inj, anchor: str) -> dict:
     return batch
 
 
-def dry_run() -> int:
+def dry_run(library: str = "v1") -> int:
     from v2.anchor_manifest import verify as verify_anchors
 
+    out_path = DRYRUN_OUT if library == "v1" else ROOT / "m2/m2_cpu_dryrun_v2.json"
     checks: dict[str, bool] = {}
     anchors = verify_anchors()
     checks["anchor_manifest_pass"] = anchors["verdict"] == "PASS"
@@ -116,7 +123,7 @@ def dry_run() -> int:
     checks["m2_spec_anchor_ok"] = bool(
         m2_anchor and m2_anchor["ok"] and m2_anchor["required"])
 
-    pairs, registry = D.build_pairs()
+    pairs, registry = D.build_pairs(library)
     spec_text = D.SPEC_PATH.read_text(encoding="utf-8")
     checks["four_groups_present"] = all(registry["counts"][g] > 0 for g in D.GROUPS)
     checks["behavior_vocab_exact"] = all(t in spec_text for t in D.BEHAVIOR_TOKENS)
@@ -179,11 +186,11 @@ def dry_run() -> int:
         "discipline_note": (
             "无 CUDA、未加载模型、无训练产物；本文件是 CPU 段验证记录，不是训练输出。"),
     }
-    DRYRUN_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print("[m2 dry-run] checks:")
     for k, v in checks.items():
         print(f"  {'PASS' if v else 'FAIL'}  {k}")
-    print(f"[m2 dry-run] verdict={report['verdict']} groups={registry['counts']} -> {DRYRUN_OUT}")
+    print(f"[m2 dry-run] verdict={report['verdict']} groups={registry['counts']} -> {out_path}")
     return 0 if report["verdict"] == "PASS" else 1
 
 
@@ -211,7 +218,8 @@ def make_real_batch(pairs, inj: dict, tok, seq_len: int | None = None) -> dict:
     return _collate(seqs, pad_id=tok.pad_token_id or tok.eos_token_id)
 
 
-def smoke() -> int:
+def smoke(library: str = "v1") -> int:
+    out_path = SMOKE_OUT if library == "v1" else ROOT / "m2" / "m2_smoke_report_v2.json"
     """GPU 冒烟 = 测量段（2026-12-01 裁决）：不产证据、不产权重，唯一产物是显存峰值读数。
 
     三要件：①硬中止阈值 15.6 GiB × 85% ≈ 13.26 GiB（中止是保护不是失败）；
@@ -226,7 +234,7 @@ def smoke() -> int:
     available_gib = 15.6
     abort_gib = round(available_gib * 0.85, 2)  # 13.26 GiB 预注册硬中止阈值
     abort_bytes = int(abort_gib * 1024 ** 3)
-    pairs, registry = D.build_pairs()
+    pairs, registry = D.build_pairs(library)
     inj = injection_from_state(state_from_journal(), balance_summary_bucket())
     model, tok = load_base_4bit()
     from peft import get_peft_model, prepare_model_for_kbit_training
@@ -323,8 +331,8 @@ def smoke() -> int:
         "verdict": "MEASUREMENT_ONLY",
         "note": "测量段读数，不产 PASS/FAIL 证据、不授权发车；发车门由 new_gate.branch 判定。",
     }
-    SMOKE_OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[m2 measure] peak={peak_gib}GiB gate={gate_gib}GiB branch={branch} -> {SMOKE_OUT}")
+    out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[m2 measure] peak={peak_gib}GiB gate={gate_gib}GiB branch={branch} -> {out_path}")
     print("[m2 measure] 测量段读数不授权发车；按新门公式分支处置。")
     return 0
 
@@ -340,13 +348,18 @@ def _save_checkpoint_state(sd: Path, step: int, opt, prereg_hash: str) -> None:
     }, sd / "resume_state.pt")
 
 
-def train(resume_from: int = 0, recovery: str = "full") -> int:
+def train(resume_from: int = 0, recovery: str = "full", version: str = "v16",
+          library: str = "v1") -> int:
     """证据段训练：2000 步，超参只读预注册包；读数不门控，checkpoint 先验 base 哈希。
 
     resume_from>0 为断点续跑；recovery='soft' 表示仅加载 LoRA 权重、优化器动量归零
     （轨迹不连续，报告标注），'hard' 表示加载完整状态，'full' 表示从头。
     停喊清单（唯一）：①前置自检不过；②checkpoint 时 base 哈希不一致；③显存越预注册上限。
+    version/library：v16+v1（默认，历史路径不动）或 v17+v2（S2-4 区分实验）。
     """
+    assert (version == "v16") == (library == "v1"), \
+        "version 与 library 必须成对：v16↔v1，v17↔v2"
+    vdir = ROOT / "output/训练结果" / f"版本{version}"
     from m2.model import assert_cuda, base_sha256, build_lora_config, load_base_4bit
     from peft import get_peft_model, prepare_model_for_kbit_training, PeftModel
 
@@ -363,7 +376,7 @@ def train(resume_from: int = 0, recovery: str = "full") -> int:
 
     assert_cuda()
     # 前置验收2：版本清单先行（由 ⑥ 落盘）
-    manifest = VERSION_DIR / "版本清单.json"
+    manifest = vdir / "版本清单.json"
     assert manifest.exists(), "版本清单缺失——前置验收2未过，拒绝发车"
     mf = json.loads(manifest.read_text(encoding="utf-8"))
     assert mf["prereg_sha256"] in PREREG_ANCHOR.read_text(encoding="utf-8")
@@ -372,11 +385,11 @@ def train(resume_from: int = 0, recovery: str = "full") -> int:
     base_now = base_sha256()
     assert base_now == manifest_base, "版本清单 base 哈希与实机不符，拒绝发车"
 
-    pairs, registry = D.build_pairs()
+    pairs, registry = D.build_pairs(library)
     inj = injection_from_state(state_from_journal(), balance_summary_bucket())
     train_pairs = [p for p in pairs if p.group == "train"]
-    read_path = VERSION_DIR / "读数.jsonl"
-    ckpt_dir = VERSION_DIR / "checkpoints"
+    read_path = vdir / "读数.jsonl"
+    ckpt_dir = vdir / "checkpoints"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
     model, tok = load_base_4bit()
@@ -484,6 +497,8 @@ def train(resume_from: int = 0, recovery: str = "full") -> int:
                      "完整/从头训练：优化器与 RNG 状态连续。"),
         },
         "hyperparameters": h,
+        "version": version,
+        "scenario_library": registry.get("scenario_library"),
         "prereg_sha256": hashlib.sha256(PREREG_PATH.read_bytes()).hexdigest(),
         "loss_log": str(read_path.relative_to(ROOT)),
         "checkpoints": sorted(p.name for p in ckpt_dir.iterdir()),
@@ -506,10 +521,10 @@ def train(resume_from: int = 0, recovery: str = "full") -> int:
         "verdict": "RUN_COMPLETED" if stop_reason is None else "CONDITIONAL_STOP",
         "note": "读数不门控；异常只入档，不顺手调参。step1 基线读数为追加读点（R3 3.1，不门控）。#23 闭合见 version.md。",
     }
-    (VERSION_DIR / "训练报告.json").write_text(
+    (vdir / "训练报告.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[m2 train] verdict={report['verdict']} completed={completed}/{steps} "
-          f"-> {VERSION_DIR}")
+          f"-> {vdir}")
     return 0 if stop_reason is None else 2
 
 
@@ -519,15 +534,23 @@ def main() -> int:
     ap.add_argument("--from-step", type=int, default=0, help="resume 起点（checkpoint step）")
     ap.add_argument("--recovery", choices=("soft", "hard"), default="soft",
                     help="soft=仅权重；hard=optimizer/RNG 完整状态")
+    ap.add_argument("--version", choices=("v16", "v17"), default="v16",
+                    help="v16=历史路径（默认）；v17=S2-4 区分实验输出目录")
+    ap.add_argument("--library", choices=("v1", "v2"), default=None,
+                    help="场景库；缺省按 version 推定（v16→v1，v17→v2）")
     args = ap.parse_args()
+    library = args.library or ("v1" if args.version == "v16" else "v2")
+    assert (args.version == "v16") == (library == "v1"), \
+        "version 与 library 必须成对：v16↔v1，v17↔v2"
     if args.mode == "dry-run":
-        return dry_run()
+        return dry_run(library)
     if args.mode == "smoke":
-        return smoke()
+        return smoke(library)
     if args.mode == "resume":
         assert args.from_step > 0, "resume 需要 --from-step"
-        return train(resume_from=args.from_step, recovery=args.recovery)
-    return train()
+        return train(resume_from=args.from_step, recovery=args.recovery,
+                     version=args.version, library=library)
+    return train(version=args.version, library=library)
 
 
 if __name__ == "__main__":

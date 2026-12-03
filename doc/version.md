@@ -13,6 +13,30 @@
 
 各阶段的长文档（原始规划、修正案、裁决原文、17 份批注）均保留在对应阶段的 `原始文档/`，未删改；备份仍在 `doc_backup/doc/`。
 
+## v0.26 — S2-4 走①区分实验全链备料（建造者裁决落地，2026-12-03）
+
+### 裁决
+- 建造者（2026-12-03）："先走①区分实验（先扩演示多样性重训，推荐），如果还不行，走二。"——归因审查报告建议一获签发，①败则按 §6 升级路径提请走②裁决。
+
+### 改动（v16 全链不动，v17 全套并行）
+1. **场景库 v2**：`v2/scenarios_v2.json`（冻结哈希 `84321e55…`，入锚点清单）——每类目 3→8 条、句式与词汇形态拉宽（陈述/疑问/祈使/反问）；train 三类目 24 场景逐场景自带改写文本（RW_V2，构建时逐条断言与原文不同）；held_out 两类目各 8 条（合计 16，保持全程不入训练）；对照组正事件 3→8 条（rule_id 与豁免规则不变，运行期 A4 豁免仍只认 v1 清单）。v1 库不动、仍由修正案001 侧车锚定。
+2. **v17 验收预注册包**：`m2/accept_v17_preregistration.json`（FROZEN，`4f3959cc…`，入锚点清单）——三判据阈值与 v16 逐字相同（1.0/1.0/0.0），C2 gating=false、B1-int 装置参数逐字沿用；新增数据注册段（scenario_library + expected_counts 24/16/24/8）与实验身份段（branch_pass/branch_fail：A/C 转 PASS→H1/H2 成立；仍 FAIL→提请走②）。
+3. **数据层**：`m2/data.py::build_pairs(library="v1")` 参数化——默认 v1 逐字节保留 v16 行为；v2 路径走逐场景改写。`m2/train.py` 加 `--version v16|v17`（v17 输出目录 版本v17，版本清单前置验收同 v16 程序）与 `--library v1|v2`（强制成对 v16↔v1 / v17↔v2），dry-run/smoke 输出加 `_v2` 后缀不覆盖 v16 档案。
+4. **v17 装置**：`m2/check_v17_product.py`（产物核对：权重哈希改为报告自述 vs 本地同方法重算强对账，其余期望值全为锚点字面值）；`m2/accept_v17.py`（runner：判据核复用 `judge()` 已参数化 arm，默认值保持 v16 行为不变；selftest 21 条含数据层对账与 probe_cv 回归）；`m2/recount_v17.py`（独立复算，修正案004 同程序）。
+5. **锚点清单**：17→19（+场景库 v2 +v17 验收预注册），`anchor_manifest.py verify=PASS`。打包清单补 scenarios_v2 两个文件。
+
+### 自检
+- py_compile 全过；`accept_v16.py selftest` 20/20（judge 参数化回归无损）；`accept_v17.py selftest` 21/21；锚点 19 项全 PASS。两处夹具数值算错（held_out 16、哨兵 17/64）被 selftest 当场拦截，分发前修正（mistake #34）。
+- 零 GPU；宪法层 `dd05d187…` 未动；v16 预注册包/产物/记录未动。
+
+### 下一步（云端 GPU，工序同 S2-3 移交单程序）
+1. `git pull` → 零算力复验（锚点 19 + v16 产物 15/15 + unit test + smoke）。
+2. 先补跑 v16 `b1-int` 一条闭合 #33 装置项（修复已入库）。
+3. `python -u m2/train.py --mode dry-run --version v17` → `--mode smoke --version v17` → 版本清单落盘 → `--mode train --version v17`（2000 步，断点续跑同 v16 程序）。
+4. `python -u m2/accept_v17.py --mode run` → `recount_v17.py` → `--mode b1-int`；五份读数回传。
+5. FAIL → branch_fail 提请建造者裁决走②；PASS → H1/H2 成立，换底座非必需。
+
+
 ## v0.25 — 归因审查 + b1-int 装置修复（建造者全权授权，2026-12-03）
 
 ### 授权与边界

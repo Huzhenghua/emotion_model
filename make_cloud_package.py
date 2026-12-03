@@ -28,6 +28,8 @@ INCLUDE = [
     ("v2/witness.py", False),
     ("v2/annulment.py", False),
     ("v2/smoke_runtime_interface.py", False),
+    ("v2/scenarios_v2.json", False),
+    ("v2/scenarios_v2.json.sha256", False),
     ("m2", True),
     ("docket", True),
     ("window", True),
