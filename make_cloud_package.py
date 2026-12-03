@@ -39,7 +39,7 @@ INCLUDE = [
     ("doc/version.md", False),
     ("doc/mistake.md", False),
 ]
-EXCLUDE_SUFFIX = (".pyc", ".pyo")
+EXCLUDE_SUFFIX = (".pyc", ".pyo", ".pid", ".log")
 EXCLUDE_NAMES = {"__pycache__", "doc_backup", ".unpack_tmp"}
 
 

@@ -7,8 +7,10 @@ Qwen2.5-*/
 *.zip
 
 # 一切权重与打包分发件一律不入库（D4 精神：LoRA/增量权重不上传，源内容均在库内）
+# 例外：upload/ 是开工包分发渠道，其内 tar.gz 需随库分发（校验体系要求字节一致）
 *.safetensors
 *.tar.gz
+!upload/**/*.tar.gz
 
 # 过程日志与进程标记不入库：证据以 版本清单/训练报告/读数（json/jsonl/md）为准（D4 口径）
 *.log
