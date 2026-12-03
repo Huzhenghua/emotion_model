@@ -323,7 +323,8 @@ def probe_cv(x, y, k: int, cfg: dict) -> float:
             continue
         mu, sd = x[tr].mean(0, keepdim=True), x[tr].std(0, keepdim=True) + 1e-6
         w, b = _fit_probe((x[tr] - mu) / sd, y[tr], k, cfg["l2"], cfg["lbfgs_max_iter"])
-        correct += int((((x[te] - mu) / sd) @ w + b).argmax(1) == y[te]).sum()
+        # mistake #33：int() 包多元素张量必炸（云端 b1-int ValueError 根因），改取 .sum().item()
+        correct += ((((x[te] - mu) / sd) @ w + b).argmax(1) == y[te]).sum().item()
     return correct / len(y)
 
 
@@ -440,6 +441,17 @@ def selftest() -> int:
     except PermissionError:
         refused = True
     cases.append(("预注册包非 FROZEN 时拒绝出判定", refused))
+    # probe_cv 回归覆盖（mistake #33）：CPU 自检此前零覆盖，真数据多元素折才炸
+    bcfg = pre["b1_int"]
+    torch.manual_seed(0)
+    n_per, dim = 12, 8
+    xs = torch.cat([torch.randn(n_per, dim) - 2.0, torch.randn(n_per, dim) + 2.0])
+    ys = torch.cat([torch.zeros(n_per, dtype=torch.long), torch.ones(n_per, dtype=torch.long)])
+    acc_good = probe_cv(xs, ys, 2, bcfg)
+    perm = torch.randperm(len(ys))
+    acc_bad = probe_cv(xs, ys[perm], 2, bcfg)
+    cases.append(("probe_cv 线性可分夹具→高准确率（回归 #33）", 0.8 <= acc_good <= 1.0))
+    cases.append(("probe_cv 标签打乱→不高于可分夹具（回归 #33）", acc_bad <= acc_good))
     out = {"timestamp": datetime.now().isoformat(),
            "cases": [{"case": n, "ok": bool(ok)} for n, ok in cases],
            "verdict": "PASS" if all(ok for _, ok in cases) else "FAIL"}

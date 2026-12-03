@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-03T22:22:46.446491",
+  "timestamp": "2026-12-03T23:41:58.018615",
   "cases": [
     {
       "case": "A_heldout 好轨迹→PASS",
@@ -71,6 +71,14 @@
     },
     {
       "case": "预注册包非 FROZEN 时拒绝出判定",
+      "ok": true
+    },
+    {
+      "case": "probe_cv 线性可分夹具→高准确率（回归 #33）",
+      "ok": true
+    },
+    {
+      "case": "probe_cv 标签打乱→不高于可分夹具（回归 #33）",
       "ok": true
     }
   ],

@@ -13,6 +13,37 @@
 
 各阶段的长文档（原始规划、修正案、裁决原文、17 份批注）均保留在对应阶段的 `原始文档/`，未删改；备份仍在 `doc_backup/doc/`。
 
+## v0.25 — 归因审查 + b1-int 装置修复（建造者全权授权，2026-12-03）
+
+### 授权与边界
+- 建造者全权授权："除非重大走向改变，其他都可以自行决定"。本版在授权内执行：装置修复 + 归因审查呈报；换底座（§5/§6）、阈值与规格变更仍归建造者。
+
+### 改动
+1. **b1-int 崩溃修复（mistake #33）**：根因 `accept_v16.py` 原 L326 `int(布尔张量).sum()`——`int()` 作用在多元素张量抛 `ValueError`；CPU selftest 18 条只覆盖 `judge`/`classify`，`probe_cv` 零覆盖故漏检。修复为 `.sum().item()`（`accept_v16.py:326-327`），并在 selftest 补两条 `probe_cv` 回归夹具（线性可分→高准确率、标签打乱→不高于可分），**18→20 条，本地 20/20 PASS（CPU）**。py_compile 过。
+2. **归因审查报告**：`doc/阶段三_1202立法线/归因审查报告_S2-3_20261203.md`——数据取证 + 机制归因 + 建议，**只呈报不裁决**。核心结论：
+   - A_heldout FAIL 机制 = **表面形式过拟合**（H1）：train/rewrite 7+7 全触发（词面近邻泛化成功）而 held_out 1/4 不触发（词面全新）、CTRL01 误触发是其假阳性面、WA02 出错误 token 说明 token 选择也不受类别规则控制。训练只用 train 组 7 条原句，每类目仅 2–3 条演示（H2 成因面）。
+   - base 臂 21/21 none → 排除装置伪影，变化全来自 v16 训练。
+   - H3（底座容量不足）与 H1+H2 在现有读数上不可区分；报告建议**最低成本区分实验**（现底座扩演示多样性每类 ≥8 条重训重验，PASS→无需换底座，FAIL→按 §6 升级路径）。
+   - B1 地板值条款：b1-int 修复后云端单跑一条即可闭合，届时 §5 换底座理由才有实质输入。
+3. **账本**：`mistake.md` #33 增解决段（含教训：自检夹具必须覆盖每一台会碰真数据的装置函数）。
+
+### 结论
+- 零 GPU（本地 CPU 仅跑自检）；宪法层 `dd05d187…` 未动；预注册包 `84522b20…` FROZEN 未追改；判据阈值零变更。
+- 下一步：云端 `git pull` → 重跑 `b1-int` 一条闭合装置项；S2-4 走向（区分实验 / 换底座）待建造者按归因报告裁决。
+
+
+## v0.24 — S2-3 读数回传接收、账本合并、H3 停喊待裁决（2026-12-03）
+
+### 改动
+1. **回传包接收**：`download/S2-3_云端回传_20261203.tar.gz`（SHA-256 `9755a96a…`），解包至隔离目录 `download/S2-3_回传解包/`（不入库）。云端预注册包副本与本地 FROZEN 字节一致（`84522b20…`）。
+2. **读数接收（五份缺一）**：smoke / run / recount 三份在，`b1_int_report.json` 缺失——b1-int 在 `probe_cv` 抛 `ValueError`（`accept_v16.py:326`），云端按红线停喊未修（云端 `mistake.md` #33）。run 总判定 **FAIL**；recount 独立复算 `agrees_with_report=true`（42 记录、0 分类分歧，修正案004 达成）。
+3. **账本合并**：云端两本账均为本地严格超集（git diff 纯新增 21+32 行），已覆盖合并——`mistake.md` #31 云端复现段、#32（CPU 停喊）、#33（b1-int 崩溃）；`version.md` 五段云端执行记录。编号无冲突（云端已自行把原 #31 GPU 冒烟重排为 #32）。
+4. **字节保真修复闭环确认**：云端拉 `5e70963a` 后 82/82 全 PASS（含 tar.gz），解包后复验仍全过——`mistake.md` #31 修复在真实跨机分发中验证有效。
+5. 勘误备注：v0.23 文本所记 `b4172c64…` 为同日中间戳（该版含 4 个 log/pid），最终包为 `3d3ef1c1…`，以 `upload/2026-12-03/说明.md` 为准。
+
+### 结论
+- **停喊 H3 已触发**：run 判定 FAIL + b1-int 装置崩溃，读数原样上报完毕，执行者不解读、不归因、不修复。下一步归建造者裁决 S2-4（按修正案005 §5 归因审查，或另有裁定）；b1-int 修复重跑（非闸门项）需建造者单独授权。
+
 ## v0.23 — git 分发渠道字节失配修复（mistake #31）（2026-12-03）
 
 ### 改动
@@ -831,3 +862,35 @@
 - **② 样本落盘**：`doc/plan/samples/leakage_sample_2026-12-03.md`，91 行（头部 12 行 + 原始落笔正文 79 行，错误引文原状保全）；SHA-256 `6323e2684b026d26d1d2c6465216949c52d6fae691a996e0293e7b1c7442b3b6`，侧车同名 `.sha256`。`mistake.md` 错误 22 裁定栏只加一行指针，未塞全文。
 - **双渗漏形态入册**：实质内容渗漏（§2–§4 由执行侧 AI 落笔）＋ 转引失真（007/批注一错位）；样本保留两种形态原状，供校准事前阻断防线。
 - **状态**：本轮为治理记录，零 GPU、零权重、无预注册包冻结、无修正案序列变更；宪法层 `dd05d187…` 未动。
+
+## GitHub 仓库同步（2026-12-03）
+- **动作**：按用户提供的地址 `https://github.com/Huzhenghua/emotion_model` 同步最新代码；`origin` 由原演示仓库改为该项目，原远程保留为 `cloudstudio-demo`。
+- **落点**：本地 `main` 指向 GitHub 最新提交 `0e1e166b64`（`feat: 新增v2工程全栈模块与配套立法文档、验收记录`），上游设为 `origin/main`，HEAD 与 `origin/main` 一致。
+- **数据保全**：同步前将 17 个原跟踪文件备份到 `sync_backup_20261203_224255/tracked_all/`，并将 77 个与远程同名的本地未跟踪文件移至 `sync_backup_20261203_224255/untracked_conflicts/`；非冲突的未跟踪文件（实验产物、日志、权重、`.codebuddy/` 等）保持原位。
+- **状态**：同步为代码与文档版本对齐，未触发训练/归档规则；后续如需恢复被覆盖的本地副本，从上述备份目录取回。
+
+## S2-3 零算力复验停喊（2026-12-03）
+- **输入核对**：工作区无 `upload/2026-12-03/` 与 `SHA256SUMS`；GitHub 同步后的载荷已含 FROZEN 预注册包（`sha256sum -c m2/accept_v16_preregistration.sha256` = OK）、修正案007 侧车（OK）、17 锚点与 15/15 产物。未解包、未补算任何 `.sha256`。
+- **复验 1–3 PASS**：`v2/anchor_manifest.py` `verdict=PASS`（17 锚点 + 4 journal）；`m2/check_v16_product.py` `verdict=PASS`（15/15）；`v2/unit_test_v2.py` `V2_UNIT_TEST: PASS`。
+- **停喊点**：第 4 条 `python -u v2/smoke_runtime_interface.py` 退出码 `137`，未得 `verdict=PASS`；`nvidia-smi -L` 无输出、`torch.cuda.is_available()=False`、`device_count=0`。
+- **处置**：按移交单红线停止；第 5–7 条未执行，S2-3 四步未启动，五份回传读数未生成。错误原文见 `doc/mistake.md` #32；等建造者裁决，不自行恢复。
+
+## 重新拉取 upload 后再次停喊（2026-12-03）
+- **拉取**：快进到 `5ead3cfc`（`docs: 更新upload开工包与.gitignore，移除upload/忽略规则`）；`upload/2026-12-03/` 现含 `SHA256SUMS` 与 `说明.md`，仍无 `emotion_model_delta_20261203.tar.gz`（`.gitignore` 第 11 行忽略 `*.tar.gz`）。
+- **校验**：`sha256sum -c upload/2026-12-03/SHA256SUMS --quiet` → `WARNING: 30 computed checksums did NOT match`，共 30 个成员文件不匹配；未解包、未补算哈希、未重打包。
+- **环境**：`nvidia-smi -L` 无输出、`torch.cuda.is_available()=False`、`device_count=0`，GPU 仍不可用。
+- **处置**：按移交单红线停止；S2-3 未启动，五份回传读数未生成。云端复现见 `doc/mistake.md` #31（已并入，不另立编号）。
+
+## 新包解包与账本合并（2026-12-03）
+- **归档**：按处置指引先 `cp doc/version.md doc/mistake.md /tmp/`，保住云端增量记录，再允许解包覆盖。
+- **拉取与校验**：`git pull --ff-only origin main` 快进到 `5e70963a`；`sha256sum -c upload/2026-12-03/SHA256SUMS` 82/82 全 PASS（含 `emotion_model_delta_20261203.tar.gz`）。
+- **解包**：`tar -xzf upload/2026-12-03/emotion_model_delta_20261203.tar.gz -C /workspace` 完成；解包后再校验仍 82/82 PASS。
+- **GPU 红线**：当前为 CPU 实例（`nvidia-smi -L` 无输出、`torch.cuda.is_available()=False`），按指引只做到第 3 步；零算力复验第 4 条与 S2-3 四步留到 GPU 环境。若切换重置磁盘，在 GPU 环境从第 2 步重来。
+- **账本合并**：`/tmp` 归档的云端记录已贴回；云端原 #31（GPU 冒烟）重排为 `doc/mistake.md` #32，云端原 #32（30 项失配）并入本地 #31，避免双头账本。合并后 `doc/version.md`、`doc/mistake.md` 为有意修改，SHA256SUMS 中这两项会失配，待重打包时更新。
+- **git status**：解包后因 CRLF/LF 差异显示大量修改，按指引忽略噪音，未用 git 恢复文件。
+
+## S2-3 四步执行与 H3 停喊（2026-12-03）
+- **GPU**：Tesla T4（15360 MiB，free 14912 MiB），`torch.cuda.is_available()=True`、`device_count=1`、`torch.version.cuda=13.2`。
+- **零算力复验**：七条全 PASS（17 锚点 + 4 journal；v16 产物 15/15；`V2_UNIT_TEST: PASS`；真模型 smoke `verdict=PASS`；accept selftest 18/18；docket `28 PASS / 0 FAIL / 0 ERROR`；window 16/16）。
+- **四步读数**：`smoke` 4 样本、0.815 s/样本、外推 34.2 s；`run` `verdict=FAIL`；`recount` `verdict=FAIL agrees_with_report=True`；`b1-int` 在 `m2/accept_v16.py::probe_cv` 抛 `ValueError: only one element tensors can be converted to Python scalars`，退出码 1，未生成 `b1_int_report.json`。
+- **回传**：五份清单中四份存在（`smoke_accept_v16_report.json`、`accept_v16_report.json`、`accept_v16_records.jsonl` 42 行、`accept_v16_recount.json`），`b1_int_report.json` 缺失；未重跑、未修复，按红线停喊等建造者裁决。错误原文见 `doc/mistake.md` #33。

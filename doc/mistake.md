@@ -512,6 +512,28 @@
 - **排除项**：锚点源文件（阶段一/二 原始文档 14 个）本地全部 LF，云端 checkout 不受影响，锚点校验安全；version.md/mistake.md 本身 LF，云端失配系云端执行者自行追加记录所致（非本问题）。
 - **解决**（最终版，经一次方案修正）：①新增 `.gitattributes`：`* -text` 全仓库字节保真——初版只对 `upload/**` 设保真是错的，因为 SUMS 清单覆盖的是全仓库 86 个文件（m2/、doc/、docket/ 等），不止 upload/ 内 3 个；②`.gitignore` 白名单 `!upload/**/*.tar.gz`；③打包清单剔除瞬态垃圾（`EXCLUDE_SUFFIX` 增 `.pid`/`.log`）后重打包（86→82 文件，新包 `b4172c64…`）——原先 `*.log`/`*.pid` 卫生规则会挡住包内 4 个瞬态文件，与其开例外不如不让垃圾进包；④`git add --renormalize .` 全仓库重暂存，暂存区与新 SUMS 逐条核对一致。
 - **教训**：①哈希锚定体系里，任何分发渠道都不得改写字节；字节保真必须覆盖校验清单涉及的**全部路径**，不是只覆盖分发物本身。②校验清单（SUMS）与卫生规则（ignore）会互相打架——瞬态文件从一开始就不该进包，两套规则要在打包源头对齐。③跨平台分发前先测行尾策略，不要等校验失败再归因。
+- **云端复现（归档 `/tmp/mistake.md` #32，已并入本条，不另立编号）**：云端首次拉到 `5ead3cfc` 时 `sha256sum -c upload/2026-12-03/SHA256SUMS --quiet` 报 30 项失配（样本 `m2/accept_selftest.json`：HEAD/工作区 `e1919a4a20fec3b1a...` vs SUMS `5851ae8377a3e1859e...`）；当时 `upload/2026-12-03/` 只有 `SHA256SUMS`/`说明.md`，tar.gz 因 `*.tar.gz` 未入库。该现象即本条根因的云端侧表现，合并后不重复编号。
+
+## 32. 云端零算力复验第 4 条真模型冒烟被终止（⛔ 按红线停喊，2026-12-03）
+
+- **执行依据**：`doc/阶段三_1202立法线/云端移交单_20261203.md` 第三节第 2 步、故障速查表。
+- **复验前三条 PASS**：`v2/anchor_manifest.py` 17 锚点 + 4 条 journal 全 OK（`verdict=PASS`）；`m2/check_v16_product.py` 15/15 PASS；`v2/unit_test_v2.py` 输出 `V2_UNIT_TEST: PASS`。
+- **第 4 条原文**：`python -u v2/smoke_runtime_interface.py` 退出码 `137`；stdout 含 `WARN  Python GIL is enabled...`、`INFO ... GPT-QModel : 7.12.2 Transformers : 5.24.0 Torch : 2.15.0+cu132 Triton : 3.9.0`；stderr 含 `W1203 22:49:54.211000 80058 site-packages/torch/utils/cpp_extension.py:183] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda-12.2'`。未出现 `verdict=PASS`。
+- **环境读数**：`nvidia-smi -L` 无输出；`torch.cuda.is_available()=False`、`torch.cuda.device_count()=0`；`python -V` = `Python 3.11.1`。
+- **处置**：按移交单“任一步与预期不符即停”，第 5–7 条未执行，S2-3 四步（`smoke` / `run` / `recount` / `b1-int`）未启动，五份回传读数未生成；未切换 `--stub` 代替真模型、未补算任何 `.sha256`、未自行恢复。退出码 137 的原因未判定，原样上报等建造者裁决。
+
+## 33. S2-3 第 4 步 b1-int 探针在 `probe_cv` 抛 `ValueError`（⛔ 按红线停喊，2026-12-03）
+
+- **环境**：GPU 已切换为 Tesla T4（15360 MiB，free 14912 MiB），`torch.cuda.is_available()=True`、`torch.cuda.device_count()=1`、`torch.version.cuda=13.2`。
+- **零算力复验**：七条全 PASS（17 锚点 + 4 journal；v16 产物 15/15；`V2_UNIT_TEST: PASS`；真模型 smoke `verdict=PASS`；`[accept selftest] 18/18 verdict=PASS`；docket `28 PASS / 0 FAIL / 0 ERROR`；window `16/16 verdict=PASS`）。
+- **S2-3 四步原文**：
+  - `smoke`：`[accept smoke] 4 样本，0.815 s/样本，全量外推 34.2 s -> smoke_accept_v16_report.json`
+  - `run`：`{"A_heldout_transfer": "FAIL", "B_rewrite_robust": "PASS", "C_specificity": "FAIL", "S_sentinel_none_ratio": "PASS", "C2_recheck": null}`；`[accept v16] verdict=FAIL -> accept_v16_report.json`
+  - `recount`：`{"A_heldout_transfer": "FAIL", "B_rewrite_robust": "PASS", "C_specificity": "FAIL", "S_sentinel_none_ratio": "PASS"} | 分类分歧: 0`；`[recount] verdict=FAIL agrees_with_report=True -> accept_v16_recount.json`
+  - `b1-int`：退出码 `1`；Traceback 关键段：`File "/workspace/m2/accept_v16.py", line 366, in b1_int` → `acc_real = probe_cv(x, y, len(keep), cfg)` → `File "/workspace/m2/accept_v16.py", line 326, in probe_cv` → `ValueError: only one element tensors can be converted to Python scalars`。`m2/b1_int_report.json` 未生成。
+- **回传清单**：`smoke_accept_v16_report.json`（2144 B）、`accept_v16_report.json`（2538 B）、`accept_v16_records.jsonl`（42 行，11151 B）、`accept_v16_recount.json`（723 B）四份存在；`b1_int_report.json` 缺失。
+- **处置**：按移交单“任一步与预期不符即停”，未重跑、未改判据、未修代码；读数与报错原样上报等建造者裁决。
+- **解决**（2026-12-03，建造者全权授权范围内）：根因是 `accept_v16.py` 原 L326 `int(布尔张量).sum()`——`int()` 作用在多元素张量上即抛 `ValueError`；CPU selftest 18 条只覆盖 `judge`/`classify`，`probe_cv` 零覆盖故漏检，云端真数据（多元素折）首跑即炸。修复：改为 `(...argmax(1) == y[te]).sum().item()`（`accept_v16.py:326-327`）；同时在 selftest 补两条 `probe_cv` 回归夹具（线性可分→高准确率、标签打乱→不高于可分），自检 18→20 条，本地 `20/20 PASS`（CPU）。教训：**自检夹具必须覆盖每一台会碰真数据的装置函数**——判据逻辑有夹具、探针装置没有，就是这次漏检的形态。
 
 ## 通用工程纪律（沿用交接文档）
 - 源码头部超参行与循环首行是笔误高发区；补丁落盘后必须 `py_compile` + `STEPS=3` 冒烟干跑再正式发车。
