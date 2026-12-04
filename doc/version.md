@@ -13,6 +13,30 @@
 
 各阶段的长文档（原始规划、修正案、裁决原文、17 份批注）均保留在对应阶段的 `原始文档/`，未删改；备份仍在 `doc_backup/doc/`。
 
+## v0.30 — S2-5 走②启动备料：底座升级 Qwen3-14B（建造者裁决落地，2026-12-04）
+
+### 裁决
+- 建造者（2026-12-04）："走②批准启动，Qwen3-14B 起点放行（模型基座等在云端下载）"——S2-4 branch_fail 后按修正案005 §6 升级路径启动，H3 检验开工。
+
+### 改动（v16/v17 全链不动，v18 全套并行）
+1. **底座映射**：`m2/model.py` 增 `BASES = {v16/v17→Qwen3-8B, v18→Qwen3-14B}` + `base_dir(version)`；`load_base_4bit(version="v16")` 参数化（默认 8B，量化配置不改）；`base_sha256(path)` 保持签名（v16/v17 脚本零改动）。
+2. **train.py**：`--version v18`（输出目录 版本v18，场景库 v2 成对约束 v16↔v1 / v17/v18↔v2）；训练/测量段全部经 `base_dir(version)` 取哈希与加载——base 冻结停喊点②、版本清单对账、收据哈希对 14B 同程序生效；smoke 输出按版本分档。
+3. **v18 验收预注册包**：`m2/accept_v18_preregistration.json`（FROZEN `04c7f310…`，入锚点清单 20 项）——三判据阈值与 v16/v17 逐字相同（1.0/1.0/0.0）；数据注册与 v17 同一冻结库（84321e55…，24/16/24/8，只换底座不换数据）；14B base 哈希不写死字面值，注册三重自洽规则（报告 start/end/manifest 一致 + ≠8B 防挂错 + 权重哈希重算对账）；branch_pass = A/C 转 PASS→H3 成立；branch_fail = 提请 §6 下一级（32B）或重审任务设计；**vram_note 显式在册**：14B 理论峰值 13–14 GiB 贴近 13.26 GiB 闸门，越闸即硬中止（中止是保护不是失败），处置选项=换更大显存机型或修订闸门预注册（后者须建造者签发），不静默放宽。
+4. **v18 装置**：`m2/check_v18_product.py`（#36 同程序：registry 从冻结库独立重算 + base 三重自洽）；`m2/accept_v18.py`（selftest 23 条，含 #37 disable_adapter 回归守护与底座注册校验）；`m2/recount_v18.py`（修正案004 同程序）。
+5. **账本**：mistake #38（预注册包漏 data_registration 段，selftest 当场拦截，分发前修正）。
+
+### 自检
+- py_compile 全过；v18 selftest **23/23**；v17 回归 22/22；v16 回归 20/20；锚点 **20 项全 PASS**。
+- 零 GPU；宪法层 `dd05d187…` 未动；v16/v17 产物一字未动。
+
+### 下一步（云端 GPU）
+1. `git pull` → 零算力复验（锚点 20 + v16/v17 产物核对 + 三套 selftest）。
+2. 下载 Qwen3-14B 官方权重至 `/workspace/emotion_model/Qwen3-14B`（预注册 provenance 口径）。
+3. `python -u m2/train.py --mode dry-run --version v18` → `--mode smoke --version v18`（**盯峰值读数**：越 13.26 GiB 即硬中止，停喊上报等裁决）→ 版本清单（14B base 哈希）落盘 → `--mode train --version v18`（2000 步，断点续跑同程序）。
+4. `python -u m2/accept_v18.py --mode run` → `recount_v18.py` → `--mode b1-int`；五份读数回传。
+5. branch_pass / branch_fail 均提请建造者裁决，执行者不裁决。
+
+
 ## v0.29 — S2-4 回传接收、账本合并、#37 装置修复（2026-12-04）
 
 ### 回传接收与校验

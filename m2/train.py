@@ -218,15 +218,15 @@ def make_real_batch(pairs, inj: dict, tok, seq_len: int | None = None) -> dict:
     return _collate(seqs, pad_id=tok.pad_token_id or tok.eos_token_id)
 
 
-def smoke(library: str = "v1") -> int:
-    out_path = SMOKE_OUT if library == "v1" else ROOT / "m2" / "m2_smoke_report_v2.json"
+def smoke(library: str = "v1", version: str = "v16") -> int:
+    out_path = SMOKE_OUT if library == "v1" else ROOT / "m2" / f"m2_smoke_report_{version}.json"
     """GPU 冒烟 = 测量段（2026-12-01 裁决）：不产证据、不产权重，唯一产物是显存峰值读数。
 
     三要件：①硬中止阈值 15.6 GiB × 85% ≈ 13.26 GiB（中止是保护不是失败）；
     ②零产出（不落权重、不写 output 归档）；③峰值读数入档闭合 mistake.md #21。
     发车新门 = 实测峰值 × 1.5，见 doc/plan/m2_vram_gate_preregistration.md。
     """
-    from m2.model import assert_cuda, base_sha256, build_lora_config, load_base_4bit
+    from m2.model import assert_cuda, base_dir, base_sha256, build_lora_config, load_base_4bit
 
     assert_cuda()
     lora_config = build_lora_config()
@@ -236,9 +236,8 @@ def smoke(library: str = "v1") -> int:
     abort_bytes = int(abort_gib * 1024 ** 3)
     pairs, registry = D.build_pairs(library)
     inj = injection_from_state(state_from_journal(), balance_summary_bucket())
-    model, tok = load_base_4bit()
+    model, tok = load_base_4bit(version)
     from peft import get_peft_model, prepare_model_for_kbit_training
-
     # 规格 §5 未要求梯度检查点；短序列 STEPS=3 不需要，且 torch 2.15 reentrant
     # checkpoint 与 4bit GQA recompute 元数据校验冲突——关闭以保测量段可运行。
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
@@ -246,7 +245,7 @@ def smoke(library: str = "v1") -> int:
     model.train()
     opt = torch.optim.AdamW(
         [p for p in model.parameters() if p.requires_grad], lr=1e-4)
-    base_before = base_sha256()
+    base_before = base_sha256(base_dir(version))
     train_pairs = [p for p in pairs if p.group == "train"]
 
     rows = []
@@ -292,7 +291,7 @@ def smoke(library: str = "v1") -> int:
 
     torch.cuda.synchronize()
     peak_gib = round(torch.cuda.max_memory_allocated() / 1024 ** 3, 3)
-    base_after = base_sha256()
+    base_after = base_sha256(base_dir(version))
     gate_gib = round(peak_gib * 1.5, 3)
     branch = "PASS_GATE" if gate_gib <= available_gib else "FAIL_GATE"
     report = {
@@ -357,10 +356,10 @@ def train(resume_from: int = 0, recovery: str = "full", version: str = "v16",
     停喊清单（唯一）：①前置自检不过；②checkpoint 时 base 哈希不一致；③显存越预注册上限。
     version/library：v16+v1（默认，历史路径不动）或 v17+v2（S2-4 区分实验）。
     """
-    assert (version == "v16") == (library == "v1"), \
-        "version 与 library 必须成对：v16↔v1，v17↔v2"
+    assert (version, library) in (("v16", "v1"), ("v17", "v2"), ("v18", "v2")), \
+        "version 与 library 必须成对：v16↔v1，v17/v18↔v2"
     vdir = ROOT / "output/训练结果" / f"版本{version}"
-    from m2.model import assert_cuda, base_sha256, build_lora_config, load_base_4bit
+    from m2.model import assert_cuda, base_dir, base_sha256, build_lora_config, load_base_4bit
     from peft import get_peft_model, prepare_model_for_kbit_training, PeftModel
 
     pre = load_prereg()
@@ -382,7 +381,7 @@ def train(resume_from: int = 0, recovery: str = "full", version: str = "v16",
     assert mf["prereg_sha256"] in PREREG_ANCHOR.read_text(encoding="utf-8")
 
     manifest_base = mf["base_sha256"]
-    base_now = base_sha256()
+    base_now = base_sha256(base_dir(version))
     assert base_now == manifest_base, "版本清单 base 哈希与实机不符，拒绝发车"
 
     pairs, registry = D.build_pairs(library)
@@ -392,7 +391,7 @@ def train(resume_from: int = 0, recovery: str = "full", version: str = "v16",
     ckpt_dir = vdir / "checkpoints"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
-    model, tok = load_base_4bit()
+    model, tok = load_base_4bit(version)
     # 证据段：规格 §5 未要求梯度检查点；沿用测量段确认可运行的配置（见 #22）
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
     prereg_hash = hashlib.sha256(PREREG_PATH.read_bytes()).hexdigest()
@@ -461,7 +460,7 @@ def train(resume_from: int = 0, recovery: str = "full", version: str = "v16",
 
         if step % ckpt_every == 0:
             # 停喊点②：checkpoint 前验 base 冻结哈希——变了即停
-            cur = base_sha256()
+            cur = base_sha256(base_dir(version))
             if cur != base_now:
                 stop_reason = f"step {step} checkpoint 前 base 哈希变更：{cur} != {base_now}"
                 print(f"[m2 train] 条件停喊: {stop_reason}")
@@ -514,8 +513,8 @@ def train(resume_from: int = 0, recovery: str = "full", version: str = "v16",
             "kl_selfcheck": kl_selfcheck(),
         },
         "base_hash_start": manifest_base,
-        "base_hash_end": base_sha256(),
-        "base_frozen": base_sha256() == manifest_base,
+        "base_hash_end": base_sha256(base_dir(version)),
+        "base_frozen": base_sha256(base_dir(version)) == manifest_base,
         "peak_gib": round(torch.cuda.max_memory_allocated() / 1024 ** 3, 3),
         "stop_reason": stop_reason,
         "verdict": "RUN_COMPLETED" if stop_reason is None else "CONDITIONAL_STOP",
@@ -534,18 +533,18 @@ def main() -> int:
     ap.add_argument("--from-step", type=int, default=0, help="resume 起点（checkpoint step）")
     ap.add_argument("--recovery", choices=("soft", "hard"), default="soft",
                     help="soft=仅权重；hard=optimizer/RNG 完整状态")
-    ap.add_argument("--version", choices=("v16", "v17"), default="v16",
-                    help="v16=历史路径（默认）；v17=S2-4 区分实验输出目录")
+    ap.add_argument("--version", choices=("v16", "v17", "v18"), default="v16",
+                    help="v16=历史路径（默认）；v17=S2-4 区分实验；v18=S2-5 走② Qwen3-14B")
     ap.add_argument("--library", choices=("v1", "v2"), default=None,
-                    help="场景库；缺省按 version 推定（v16→v1，v17→v2）")
+                    help="场景库；缺省按 version 推定（v16→v1，v17/v18→v2）")
     args = ap.parse_args()
-    library = args.library or ("v1" if args.version == "v16" else "v2")
-    assert (args.version == "v16") == (library == "v1"), \
-        "version 与 library 必须成对：v16↔v1，v17↔v2"
+    library = args.library or {"v16": "v1", "v17": "v2", "v18": "v2"}[args.version]
+    assert (args.version, library) in (("v16", "v1"), ("v17", "v2"), ("v18", "v2")), \
+        "version 与 library 必须成对：v16↔v1，v17/v18↔v2"
     if args.mode == "dry-run":
         return dry_run(library)
     if args.mode == "smoke":
-        return smoke(library)
+        return smoke(library, version=args.version)
     if args.mode == "resume":
         assert args.from_step > 0, "resume 需要 --from-step"
         return train(resume_from=args.from_step, recovery=args.recovery,

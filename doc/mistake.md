@@ -567,6 +567,12 @@
 - **教训**：多臂装置移植时要逐臂核对“臂切换是否真的改变了被测对象”——与 #13“声明单变量前先盘点完整变更清单”同族，臂名不是臂生效的证明。
 - **解决**（2026-12-04，建造者全权授权内，装置修复非重试）：`m2/accept_v17.py::run()` 补 `ctx = model.disable_adapter() if arm == "base" else contextlib.nullcontext()`（对齐 `accept_v16.py:247`），并在 selftest 加静态回归守护“run() base 臂带 disable_adapter”。修复后 v17 selftest **22/22**、v16 回归 20/20。**base 臂补测合法**：v17 臂 72 行经查盘跳过原样保留（预注册断点续跑条款），只重跑 72 行 base 对照读数——这不是对 FAIL 判据的重试（判定只读 v17 臂），是把无效对照读数换有效的装置闭合。
 
+## 38. v18 预注册包漏 data_registration 段（✅ 自检当场拦截，分发前修正，2026-12-04）
+
+- **现象**：v18 selftest 首跑 KeyError `'data_registration'`——`load_prereg` 校验数据注册段，但起草预注册包时漏写了该段（包里只有 base_model/training_side 等新段）。
+- **修正**：补 `data_registration`（与 v17 完全同一冻结库 84321e55…，24/16/24/8），重算冻结哈希 `04c7f310…`；v18 selftest 23/23、锚点 20 全 PASS。
+- **教训**：新建预注册包时 runner 的每条 assert 都要在包里有对应字段——先跑 selftest 再冻结哈希，两步顺序不可反（本次顺序是对的，自检按设计拦截了）。
+
 ## 通用工程纪律（沿用交接文档）
 - 源码头部超参行与循环首行是笔误高发区；补丁落盘后必须 `py_compile` + `STEPS=3` 冒烟干跑再正式发车。
 - 补丁脚本每刀都要 `assert`，失败即 `raise`，禁止只 warning 后继续。

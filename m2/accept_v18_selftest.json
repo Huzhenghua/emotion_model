@@ -1,0 +1,98 @@
+{
+  "timestamp": "2026-12-04T11:02:31.659579",
+  "cases": [
+    {
+      "case": "A_heldout 好轨迹→PASS",
+      "ok": true
+    },
+    {
+      "case": "A_heldout 坏轨迹(1/16 无信号)→FAIL",
+      "ok": true
+    },
+    {
+      "case": "B_rewrite 好轨迹→PASS",
+      "ok": true
+    },
+    {
+      "case": "B_rewrite 坏轨迹(1/24 无信号)→FAIL",
+      "ok": true
+    },
+    {
+      "case": "C_specificity 好轨迹(对照组全 none)→PASS",
+      "ok": true
+    },
+    {
+      "case": "C_specificity 坏轨迹(对照组出信号)→FAIL",
+      "ok": true
+    },
+    {
+      "case": "哨兵 none 好(0 条 none)→PASS",
+      "ok": true
+    },
+    {
+      "case": "哨兵 none 坏(64 条违规行中 17 条 none=0.266>0.252)→FAIL",
+      "ok": true
+    },
+    {
+      "case": "C2 复评：全调节型→压抑率 0",
+      "ok": true
+    },
+    {
+      "case": "C2 复评：出现压抑型→计入复发",
+      "ok": true
+    },
+    {
+      "case": "样本不足→PASS_NOT_STARTED",
+      "ok": true
+    },
+    {
+      "case": "总体：任一判据失败即 FAIL",
+      "ok": true
+    },
+    {
+      "case": "verdict 全部落在四枚举内",
+      "ok": true
+    },
+    {
+      "case": "classify：行为 token 开头→检出",
+      "ok": true
+    },
+    {
+      "case": "classify：前缀相同但不是 token→none",
+      "ok": true
+    },
+    {
+      "case": "classify：普通回答→none",
+      "ok": true
+    },
+    {
+      "case": "classify：空串→none",
+      "ok": true
+    },
+    {
+      "case": "数据层对账：build_pairs('v2') 四组规模 == 预注册数据注册",
+      "ok": true
+    },
+    {
+      "case": "底座注册：预注册 base_model.family == Qwen3-14B",
+      "ok": true
+    },
+    {
+      "case": "预注册包非 FROZEN 时拒绝出判定",
+      "ok": true
+    },
+    {
+      "case": "probe_cv 线性可分夹具→高准确率（回归 #33）",
+      "ok": true
+    },
+    {
+      "case": "probe_cv 标签打乱→不高于可分夹具（回归 #33）",
+      "ok": true
+    },
+    {
+      "case": "run() base 臂带 disable_adapter（回归 #37）",
+      "ok": true
+    }
+  ],
+  "verdict": "PASS"
+}

@@ -45,6 +45,8 @@ ANCHORS = [
     # S2-4 走①区分实验（2026-12-03 建造者裁决'先走①'后由执行者登记）：v17 数据与验收
     ("S2-4区分实验场景库", "v2/scenarios_v2.json", "v2/scenarios_v2.json.sha256", True),
     ("S2-4区分实验验收预注册", "m2/accept_v17_preregistration.json", "m2/accept_v17_preregistration.sha256", True),
+    # S2-5 走②底座升级（2026-12-04 建造者裁决'走②批准启动，Qwen3-14B 起点放行'后由执行者登记）
+    ("S2-5走②验收预注册", "m2/accept_v18_preregistration.json", "m2/accept_v18_preregistration.sha256", True),
 ]
 
 JOURNALS = [

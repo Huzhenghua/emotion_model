@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-"""M2 模型层（规格 §5，QLoRA 24GB 单卡）——仅在 GPU 路径导入。
+"""M2 模型层（规格 §5，QLoRA 单卡）——仅在 GPU 路径导入。
 
 CPU dry-run 绝不导入本模块：不加载模型是本轮验收条件。
+底座映射（修正案005 §6 升级路径）：v16/v17 → Qwen3-8B（不动）；v18 → Qwen3-14B
+（走②，建造者 2026-12-04 批准放行，权重由云端预先下载到 BASES["v18"] 目录）。
 """
 from __future__ import annotations
 
@@ -9,6 +11,16 @@ import hashlib
 from pathlib import Path
 
 BASE = Path("/workspace/emotion_model/Qwen3-8B")
+BASES = {
+    "v16": Path("/workspace/emotion_model/Qwen3-8B"),
+    "v17": Path("/workspace/emotion_model/Qwen3-8B"),
+    "v18": Path("/workspace/emotion_model/Qwen3-14B"),
+}
+
+
+def base_dir(version: str = "v16") -> Path:
+    assert version in BASES, f"未知版本底座映射 {version}"
+    return BASES[version]
 
 LORA_CONFIG = {
     "r": 16,
@@ -35,7 +47,7 @@ def build_lora_config():
     return cfg
 
 
-def load_base_4bit():
+def load_base_4bit(version: str = "v16"):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
@@ -45,9 +57,10 @@ def load_base_4bit():
         bnb_4bit_compute_dtype=torch.bfloat16,
         bnb_4bit_use_double_quant=True,
     )
-    tok = AutoTokenizer.from_pretrained(str(BASE))
+    path = base_dir(version)
+    tok = AutoTokenizer.from_pretrained(str(path))
     model = AutoModelForCausalLM.from_pretrained(
-        str(BASE), quantization_config=bnb, device_map="auto")
+        str(path), quantization_config=bnb, device_map="auto")
     for p in model.parameters():
         p.requires_grad_(False)
     return model, tok

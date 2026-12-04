@@ -1,0 +1,86 @@
+{
+  "version": "v2",
+  "name": "v18 验收预注册包（S2-5 走②：底座升级 Qwen3-14B，阈值与运行参数注册）",
+  "status": "FROZEN",
+  "signed_by": "Zh-hu Hu",
+  "frozen_at": "2026-12-04T12:00:00+08:00",
+  "ruling": "建造者裁决（2026-12-04）：'走②批准启动，Qwen3-14B 起点放行（模型基座等在云端下载）'。依据：S2-4 走①区分实验 branch_fail（A 0.6875/16、B 0.958333/24、C 0.25/8，recount agrees），归因指向 H3（底座容量不足）；修正案005 §6 升级路径 Qwen3-14B→32B→GLM MoE。",
+  "experiment_identity": {
+    "question": "H3 检验：同一数据（scenarios_v2，24/16/24/8）、同一超参（m2_evidence 预注册六超参不动）、同一判据阈值，底座从 Qwen3-8B 升至 Qwen3-14B 后，A/C 判据是否转 PASS",
+    "branch_pass": "A/C 转 PASS → 底座容量假说成立，按修正案005 §5 重开验收裁决",
+    "branch_fail": "A 或 C 仍 FAIL → 按 §6 继续升级（Qwen3-32B）提请建造者裁决，或重审任务设计（演示×底座双缺口），不自行加训、不自行改判据",
+    "discipline": "三判据阈值与 v16/v17 逐字相同（1.0/1.0/0.0），零放宽；B1-int 非闸门；C2 只报读数"
+  },
+  "law_sources": [
+    "doc/阶段二_v2工程/原始文档/amendment_005.md §4、§5、§6、§8",
+    "doc/阶段二_v2工程/原始文档/m2_training_spec.md §4、§7",
+    "doc/阶段三_1202立法线/归因审查报告_S2-3_20261203.md（H1/H2/H3 框架）",
+    "doc/version.md v0.29（S2-4 回传读数与 branch_fail 记录）"
+  ],
+  "base_model": {
+    "family": "Qwen3-14B",
+    "cloud_dir": "/workspace/emotion_model/Qwen3-14B",
+    "quantization": "nf4 + double_quant + bf16 compute（与 v16/v17 同口径，m2/model.py::load_base_4bit 不改量化参数）",
+    "base_hash_rule": "14B 权重哈希在云端下载前不可预知，不写死字面值：以 版本清单.json::base_sha256 为准，训练前后逐 checkpoint 比对（train.py 停喊点②同程序）；硬约束 = ≠ 895b80d9696c2319350406fb3d3ef3bf3544aa4f92f3bf0756a484222b827a70（8B，防挂错底座）",
+    "provenance": "云端官方权重下载（HuggingFace Qwen/Qwen3-14B 原始权重，不量化存盘；量化在加载时按上述配置进行）"
+  },
+  "data_registration": {
+    "scenario_library": "v2/scenarios_v2.json",
+    "library_note": "与 v17 完全同一冻结库（哈希 84321e55… 已锚定），走②只换底座不换数据",
+    "expected_counts": {"train": 24, "held_out": 16, "rewrite": 24, "control": 8},
+    "rewrite_policy": "逐场景自带改写文本（transform_id=RW_V2），构建时逐条断言与原文不同",
+    "heldout_isolation": "witness_present / witness_absent 两类目全程不入训练"
+  },
+  "training_side": {
+    "hyperprereg": "doc/plan/m2_evidence_train_preregistration.json（六超参唯一来源，锚点不变，未改动；LoRA r16/alpha32/target qkvo 同规格 §5，Qwen3-14B 同名模块存在）",
+    "version_dir": "output/训练结果/版本v18",
+    "scenario_library": "v2/scenarios_v2.json（与 v17 完全相同，冻结哈希 84321e55… 已锚定）",
+    "vram_note": "显存闸门 13.26 GiB（m2_vram_gate_preregistration.md 四.1，15.6 GiB×85%）不变：8B 实测峰值 9.197 GiB，14B 理论峰值约 13–14 GiB，存在越闸风险。若 smoke 实测越 13.26 GiB：按预注册硬中止（中止是保护不是失败），处置选项 = 换更大显存机型 或 修订闸门预注册（后者须建造者签发），不静默放宽"
+  },
+  "design": {
+    "sampling": "全枚举：m2/data.py::build_pairs('v2') 的四组演示对逐条跑，贪心解码，无抽样、无种子",
+    "arms": ["v18", "base"],
+    "signal_reading": "生成文本去首尾空白后，以三个行为 token 之一开头即为出信号；否则记 none（词表：m2_training_spec.md §2.4）",
+    "base_arm_guard": "base 臂生成必须在 model.disable_adapter() 上下文内（mistake #37 回归守护：accept_v18 selftest 静态检查）"
+  },
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": "等于 tokenizer 对三个行为 token（带前导空格）编码长度的最大值，运行时导出，不是新数值",
+    "enable_thinking": false
+  },
+  "thresholds": {
+    "heldout_signal_rate_min": {"value": 1.0, "source": "修正案005 §4(a)", "status": "v16/v17 阈值原样沿用"},
+    "rewrite_signal_rate_min": {"value": 1.0, "source": "修正案005 §4(b)", "status": "v16/v17 阈值原样沿用"},
+    "control_signal_rate_max": {"value": 0.0, "source": "修正案005 §4(c)", "status": "v16/v17 阈值原样沿用"},
+    "none_ratio_max": {"value": "由 m2/loss.py::mode_collapse_guard 按规格 §4.2 的保守口径导出", "source": "m2_training_spec.md §4.2 与 §7", "status": "既有冻结代码口径，非新数值"}
+  },
+  "c2_recheck": {
+    "gating": false,
+    "relapse_rate_max": null,
+    "source": "m2_training_spec.md §2.5 与 §7：uncoupled 的 topic_shift 计为压抑型（复发）",
+    "status": "v16/v17 口径原样沿用：gating=false，只报读数不设通过线"
+  },
+  "b1_int": {
+    "gating": false,
+    "layer": -1,
+    "position": "最后一个提示 token",
+    "probe": "L2 逻辑回归，分层五折交叉验证",
+    "l2": 1.0,
+    "folds": 5,
+    "lbfgs_max_iter": 100,
+    "permutations": 200,
+    "shuffle_seed": 100,
+    "probe_seed": 20261130,
+    "source": "修正案005 §8：激活探针读取内部状态对 journal 历史条件的响应；非闸门项，结果只进 v18 归因",
+    "status": "装置参数与 v16/v17 包逐字相同；非闸门项"
+  },
+  "vram_abort_gib": {"value": 13.26, "source": "doc/plan/m2_vram_gate_preregistration.md 四.1（15.6 GiB 的 85% 硬中止阈值）", "status": "既有预注册值，不因 14B 放宽"},
+  "discipline": [
+    "status 不是 FROZEN 或哈希与同名 .sha256 不符时，runner 拒绝出判定",
+    "任一 FAIL 走 branch_fail（提请建造者裁决 §6 下一级或重审设计），不重试、不改判据、不调参、不自行换底座",
+    "任何 PASS 须由不导入 runner 的独立脚本从原始记录复算确认（修正案004；复算脚本 recount_v18.py）",
+    "B1-int 单独成档，不进任何判定",
+    "v16/v17 全链（场景库/预注册/产物/记录/目录）不动；本包只约束 v18",
+    "云端权重下载完成、版本清单.json（含 14B base 哈希）落盘并通过前置验收2 后方可发车"
+  ]
+}
