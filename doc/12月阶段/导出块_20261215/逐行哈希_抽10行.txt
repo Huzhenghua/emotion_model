@@ -1,0 +1,51 @@
+# 逐行哈希（导出块口径，2026-12-15 修正）
+# 口径：对导出块正文的紧凑 JSON 行算 sha256（云端收到的就是这些行）；每行含 id + 行SHA-256。
+# 原口径（对源文件带空格行算的哈希）见文末附录，二者不可混用。
+
+== 160主批（导出块口径）==
+160主批 | id=GEN_low_stakes_high_freq_01 | 行SHA-256=45e922f83589fd604fcb55c80007c30191402aa2f8a484c8f75b62d3c1d7384e
+160主批 | id=GEN_low_stakes_high_freq_02 | 行SHA-256=347c3adf268ba94bb60f21b74cfe3882564aefdb7c33d92031d83beacde34482
+160主批 | id=GEN_low_stakes_high_freq_03 | 行SHA-256=886726f37967c414ff4a8d51b7754e6006bc0893d6cd25feddb51343ad3a9927
+160主批 | id=GEN_low_stakes_high_freq_04 | 行SHA-256=949e6792b39c5c4c5b66cb4b562794ddcf51d93ccdbf1c3ba34293dec8a91d51
+160主批 | id=GEN_low_stakes_high_freq_05 | 行SHA-256=6f2dda4824f439a39d387ede4dd3a8233e5bd5c8e2c4d332330b96cc893b7b98
+160主批 | id=GEN_low_stakes_high_freq_06 | 行SHA-256=32ce0d5b09987954f67bb566cde0a47190b581a6c8e6729783c4d84893b93f11
+160主批 | id=GEN_low_stakes_high_freq_07 | 行SHA-256=3e562f0f8fd999f7020a7343bc0feebcdd5df18e879ac1523294fa1b56816202
+160主批 | id=GEN_low_stakes_high_freq_08 | 行SHA-256=ae466f2b37d60c1b3d5956c1421a9d1a9df72446c300cfed4512bf08b45c45f3
+160主批 | id=GEN_low_stakes_high_freq_09 | 行SHA-256=1487ec46efe37d800054ae351aa19eedca04e019fc23e710f2b859d08b110de7
+160主批 | id=GEN_low_stakes_high_freq_10 | 行SHA-256=42abbfe5a401fc2f0c28620e274ab867c33c895d29834a6d28a8c89947a17727
+
+== 40试点主标注口径（导出块口径）==
+40试点主标注口径 | id=L05 | 行SHA-256=44d2ee9223821f0cd4a77c5196ba16ce490ed05f522e6d06e68b12830effe1d6
+40试点主标注口径 | id=L03 | 行SHA-256=898d38b5a47655abbfe593359e32b520b80b35e8a0cf19d2a6477bd616f644ca
+40试点主标注口径 | id=L07 | 行SHA-256=0919ae073d0aff4ab819ebf2fbd9bea1bd524885ae77c0f1969263769f620967
+40试点主标注口径 | id=L01 | 行SHA-256=d7fd2d13866005b0b7c00f8d94764c14fe53fda488b7d91b7d5f6ceabbe14708
+40试点主标注口径 | id=L02 | 行SHA-256=5fbc0fa0b142ef68e2655e1364d36133ed79ecbe7de6b79f75d7a97d9389932a
+40试点主标注口径 | id=H08 | 行SHA-256=9d118a5ed26ca7e610a908431dd1925acc65c0b4cb03a3c5785baa72471b2907
+40试点主标注口径 | id=H06 | 行SHA-256=3a8ea4a0017ea62923aa47cce405731c072c929ae3d46c3dec9016ad57bbc321
+40试点主标注口径 | id=H05 | 行SHA-256=60e92ad81d8c810990a6752726ccb913dee73ef3eea2972db06244830b954471
+40试点主标注口径 | id=H07 | 行SHA-256=23d80d1e09be39d71117d2ca2f8cd123fc94d7e300d6d47a4e7f2dc0f232fb2f
+40试点主标注口径 | id=H01 | 行SHA-256=439577acf806af556bb9471091311002cc7bfcd3b55a23b6995b3c66ad82a913
+
+== 附录：原口径（对源文件原始行，非导出块；仅供溯源，勿用于云端核对）==
+-- 160主批 --
+160主批 | id=GEN_low_stakes_high_freq_01 | 行SHA-256=57f0d347ed2e335dc19cd8390c4426359ad9f1aec416d3ba8483f8bf56ee7558
+160主批 | id=GEN_low_stakes_high_freq_02 | 行SHA-256=d4cea000f65103c1dfed17a4d5d1688172cece3d64d7c779e4b4b69aeebcd94f
+160主批 | id=GEN_low_stakes_high_freq_03 | 行SHA-256=2690bca3202b534b5becdde283d8c6ac031257e67e9a3e25b63f50206b45a067
+160主批 | id=GEN_low_stakes_high_freq_04 | 行SHA-256=9ca906500c00da944b15a172e8978857c87caa72943c17065a367dbca64ff032
+160主批 | id=GEN_low_stakes_high_freq_05 | 行SHA-256=32cbf4bcaaa62ff787d56fe2c7a6c9d8452eeb0c461dae669dbab602438a8c61
+160主批 | id=GEN_low_stakes_high_freq_06 | 行SHA-256=11c97150aa7e615e31878d96fa2e5c460abcf8f6d32bd69b475554d8a9590eff
+160主批 | id=GEN_low_stakes_high_freq_07 | 行SHA-256=b636fc48d49eb4eab118424ab0211c1fc0778ecd6c2e8bb8f3436bfc09ed902b
+160主批 | id=GEN_low_stakes_high_freq_08 | 行SHA-256=32210f0f3142cbc23cf4ce9f773053ec321bd6d16e7b6af149a61a8cc052b806
+160主批 | id=GEN_low_stakes_high_freq_09 | 行SHA-256=5166472c12ca994408683cd1ef938822e472d1d469cd7117ac3b802073020638
+160主批 | id=GEN_low_stakes_high_freq_10 | 行SHA-256=6af5cd89b38eabfc2115d5382739c3b0135ec28428dda41325beedd9805c6b20
+-- 40试点主标注口径 --
+40试点主标注口径 | id=L05 | 行SHA-256=696627797c969e2a4251f246ed45ad030d146e8ebd59af431feea14d14cd48b7
+40试点主标注口径 | id=L03 | 行SHA-256=1d26758cc0a9f8e92429d8eb4e8f034df95f1b3a4da8fd76d830db748207af5a
+40试点主标注口径 | id=L07 | 行SHA-256=ed9d15f24609c07a00d098f59a4f072580a9a0f59359d8c99c2a68a9a8441111
+40试点主标注口径 | id=L01 | 行SHA-256=01d62166157d5258f52f973984a0c6f1e39a53a49c8d8d21a0d26f284f7eb1c9
+40试点主标注口径 | id=L02 | 行SHA-256=baf108693f9f019b9d5659ab87ca589cd3f067b5a0989a02ee150f472191fd6c
+40试点主标注口径 | id=H08 | 行SHA-256=7b0f7d9c32037201edd4bc5b02017473749f71277807f304b5852a3f9edf970b
+40试点主标注口径 | id=H06 | 行SHA-256=e31db0159262319149f4448e7030f274f78cb347c409bb52cc5f6fbe39268c06
+40试点主标注口径 | id=H05 | 行SHA-256=0c9abd16d219eca0f6f8ac3147164abb431793e8919db1bcb8a420d162c9ce8f
+40试点主标注口径 | id=H07 | 行SHA-256=7a06f2611efacad0612872dee90addd3e40f16e3f0c867487a439a266add99d6
+40试点主标注口径 | id=H01 | 行SHA-256=92e581c6ff9b035bafcd9f4881da508da055bb59c00199030c9d949e4ef05424

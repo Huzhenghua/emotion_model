@@ -1,0 +1,11 @@
+{
+  "operation": "coder1_recode",
+  "manual_sha256": "07be7f067c7503aaf320d9fd813b4f3048f4a06c37cb7919c934b5f12d80e8fd",
+  "files_read_via_audited_open": [
+    "doc/12月阶段/recode_coder1_blank_v1_1_40.jsonl",
+    "doc/12月阶段/标注手册_v1_1_修订冻结版_20261213.md"
+  ],
+  "forbidden_accessed": [],
+  "isolation_level": "file-level only (not memory-level)",
+  "note": "same-session agent; conversation history may contain old scores/diagnostic — memory isolation NOT guaranteed"
+}
