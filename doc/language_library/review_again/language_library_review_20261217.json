@@ -1,0 +1,3858 @@
+{
+  "schema": "language_library.v1",
+  "kind": "consolidated_review_again",
+  "generated_at": "2026-12-17 21:35:13",
+  "source_manifest": [
+    "B_website_had_vad_20261217.json",
+    "bilibili_vad_20261217_210725.json",
+    "bilibili_vad_20261217_211022.json",
+    "bilibili_vad_20261217_211224.json",
+    "bilibili_vad_20261217_211408.json",
+    "bilibili_vad_20261217_211621.json",
+    "bilibili_vad_20261217_211849.json",
+    "bilibili_vad_20261217_212028.json",
+    "bilibili_vad_20261217_212243.json",
+    "bilibili_vad_20261217_212426.json",
+    "bilibili_vad_20261217_212543.json"
+  ],
+  "axes": {
+    "v": "效价 valence，-1..1",
+    "a": "唤醒 arousal，0..1",
+    "d": "控制感 dominance，0..1"
+  },
+  "annotation": {
+    "note": "存疑条目：分拣理由见 reasons 字段；本轮建造者已人工改判 18 条并回迁 allow_practise（含匿名化修订），剩余条目待复核"
+  },
+  "count": 254,
+  "entries": [
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 24,
+      "coder": "mia-vad-2b",
+      "likes": 186,
+      "chars": 8,
+      "text": "饿     啊~",
+      "v": -0.2,
+      "a": 0.32,
+      "d": 0.34,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 1
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 36,
+      "coder": "mia-vad-2b",
+      "likes": 11,
+      "chars": 1,
+      "text": "😂",
+      "v": 0.07,
+      "a": 0.38,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 2
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 42,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 26,
+      "text": "BV1J2UAzEEGh\n枪手至少贡献了一个经典配音",
+      "v": 0.5,
+      "a": 0.29,
+      "d": 0.56,
+      "reasons": [
+        "人工审读：BV号引用，脱离上下文不可训练"
+      ],
+      "id": 3
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 50,
+      "coder": "mia-vad-2b",
+      "likes": 82,
+      "chars": 3,
+      "text": "槍手：",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 4
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 54,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 4,
+      "text": "这是好事",
+      "v": 0.41,
+      "a": 0.26,
+      "d": 0.53,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 5
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 81,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 42,
+      "text": "@Barus_ @united1234 @Moono0405 @闪耀的火鸡 惊天大区",
+      "v": 0.01,
+      "a": 0.26,
+      "d": 0.54,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 6
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 93,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "@泫楝",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 7
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 101,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "可惜了",
+      "v": -0.33,
+      "a": 0.25,
+      "d": 0.45,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 8
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 108,
+      "coder": "mia-vad-2b",
+      "likes": 14,
+      "chars": 1,
+      "text": "1",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 9
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 116,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 2,
+      "text": "1.",
+      "v": -0.01,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 10
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 131,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "推沟里去",
+      "v": -0.35,
+      "a": 0.29,
+      "d": 0.72,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 11
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 140,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 8,
+      "text": "@_亻尔个犭句_",
+      "v": -0.04,
+      "a": 0.16,
+      "d": 0.5,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 12
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 154,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 5,
+      "text": "14分钟前",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "人工审读：时间戳噪音，无情绪语义"
+      ],
+      "id": 13
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 155,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 6,
+      "text": "这也太潮酷了",
+      "v": 0.65,
+      "a": 0.53,
+      "d": 0.57,
+      "reasons": [
+        "人工审读：语义矛盾：梗文化反讽判高正向(+0.65)"
+      ],
+      "id": 14
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 156,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 18,
+      "text": "@飞行社社长 建议收录到潮酷小伙录里",
+      "v": 0.24,
+      "a": 0.24,
+      "d": 0.73,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 15
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 157,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 11,
+      "text": "@霞露拾鸢_Siyoi",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 16
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 165,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 55,
+      "text": "王牌对王牌@桜小路游星a @Icemilkk @卡卡记得喝水 @神楽咩奈 @Demon丶北溟 @浅羽LX111",
+      "v": 0.02,
+      "a": 0.06,
+      "d": 0.53,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 17
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 166,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 91,
+      "text": "https://www.bilibili.com/video/BV1QkUwzwEYS/?vd_source=7fb7a503be414e1e2796381df250a4a7\n\n饿啊",
+      "v": -0.3,
+      "a": 0.3,
+      "d": 0.34,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 18
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 168,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "菜的钥匙",
+      "v": 0.0,
+      "a": 0.03,
+      "d": 0.53,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 19
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 173,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 57,
+      "text": "@花谱从小也很可爱 @大道克虚 @-雨男 @已结束的未来 @安卓斯特之裔 @沃雅妮莎单推人 @huh酸奶 这期带劲",
+      "v": 0.58,
+      "a": 0.48,
+      "d": 0.62,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 20
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 191,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 6,
+      "text": "@修罗灬天使",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 21
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 195,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 1,
+      "text": "4",
+      "v": 0.0,
+      "a": 0.06,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 22
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 198,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 40,
+      "text": "@Seaborn收容专家 @Toans @dc_xiaoyu @by_山川皆无恙",
+      "v": 0.0,
+      "a": 0.05,
+      "d": 0.54,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 23
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 199,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "没踩点吗",
+      "v": -0.11,
+      "a": 0.26,
+      "d": 0.53,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 24
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 204,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "来了。",
+      "v": 0.01,
+      "a": 0.05,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 25
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 205,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "0146",
+      "v": 0.0,
+      "a": 0.0,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 26
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 206,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "饿啊",
+      "v": -0.25,
+      "a": 0.26,
+      "d": 0.35,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 27
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 219,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 15,
+      "text": "@怀玉握瑾 这个战术是什么水平",
+      "v": -0.15,
+      "a": 0.36,
+      "d": 0.59,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 28
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 223,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "来晚了。",
+      "v": -0.3,
+      "a": 0.23,
+      "d": 0.39,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 29
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 245,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 13,
+      "text": "@唐沐大肥鱼 @肥鱼吃星鱼",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 30
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 254,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 5,
+      "text": "18分钟前",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "人工审读：时间戳噪音，无情绪语义"
+      ],
+      "id": 31
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 257,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "第99",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 32
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 276,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "来了",
+      "v": 0.05,
+      "a": 0.12,
+      "d": 0.56,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 33
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 278,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 5,
+      "text": "@失意菜鸟",
+      "v": -0.04,
+      "a": 0.07,
+      "d": 0.5,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 34
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 281,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "@可怡蒋",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 35
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 289,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "知乎来的",
+      "v": 0.01,
+      "a": 0.03,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 36
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 292,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 11,
+      "text": "@带秀乌鸦 又是猛攻区",
+      "v": -0.11,
+      "a": 0.31,
+      "d": 0.6,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 37
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 303,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 2,
+      "text": "可惜",
+      "v": -0.33,
+      "a": 0.25,
+      "d": 0.39,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 38
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 313,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "坐着看",
+      "v": 0.01,
+      "a": 0.02,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 39
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 315,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 11,
+      "text": "@萧鹰扬 来看北美大区",
+      "v": 0.02,
+      "a": 0.05,
+      "d": 0.56,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 40
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 320,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "前排",
+      "v": 0.03,
+      "a": 0.07,
+      "d": 0.54,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 41
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 324,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 24,
+      "text": "@布-什-戈-门 @毒蝎是只猫 淘菜菜大手子来了",
+      "v": 0.09,
+      "a": 0.21,
+      "d": 0.54,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 42
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 325,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 10,
+      "text": "@Replica氵氵",
+      "v": -0.01,
+      "a": 0.07,
+      "d": 0.52,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 43
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 327,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 5,
+      "text": "11111",
+      "v": 0.01,
+      "a": 0.3,
+      "d": 0.5,
+      "reasons": [
+        "人工审读：无语义复读（11111）"
+      ],
+      "id": 44
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 328,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 1,
+      "text": "9",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 45
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 330,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "666",
+      "v": 0.06,
+      "a": 0.34,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 46
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 331,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 1,
+      "text": "2",
+      "v": -0.01,
+      "a": 0.1,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 47
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 332,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "刚刚",
+      "v": 0.0,
+      "a": 0.0,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 48
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 335,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "10",
+      "v": 0.01,
+      "a": 0.16,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 49
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 336,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "热乎的",
+      "v": 0.35,
+      "a": 0.19,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 50
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 337,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "秒吃",
+      "v": 0.19,
+      "a": 0.19,
+      "d": 0.63,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 51
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211022.json",
+      "src_id": 339,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "12",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 52
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 2,
+      "coder": "mia-vad-2b",
+      "likes": 7,
+      "chars": 49,
+      "text": "酒鬼女神的酒诡手机版不用谢\nhttps://pan.quark.cn/s/dfe9a2c7cfab",
+      "v": 0.14,
+      "a": 0.1,
+      "d": 0.56,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 53
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 11,
+      "coder": "mia-vad-2b",
+      "likes": 542,
+      "chars": 1,
+      "text": "■",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 54
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 20,
+      "coder": "mia-vad-2b",
+      "likes": 2113,
+      "chars": 3,
+      "text": "弱爆了",
+      "v": -0.6,
+      "a": 0.33,
+      "d": 0.44,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 55
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 36,
+      "coder": "mia-vad-2b",
+      "likes": 1890,
+      "chars": 4,
+      "text": "注意到…",
+      "v": 0.0,
+      "a": 0.06,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 56
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 44,
+      "coder": "mia-vad-2b",
+      "likes": 70,
+      "chars": 4,
+      "text": "怎么说呢",
+      "v": -0.01,
+      "a": 0.08,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 57
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 51,
+      "coder": "mia-vad-2b",
+      "likes": 263,
+      "chars": 2,
+      "text": "……",
+      "v": -0.01,
+      "a": 0.02,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 58
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 66,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 48,
+      "text": "手机版酒鬼女神的酒诡不用谢https://pan.quark.cn/s/43a39b4d407b",
+      "v": 0.23,
+      "a": 0.12,
+      "d": 0.58,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 59
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 67,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 49,
+      "text": "酒鬼女神的酒诡手机版不用谢\nhttps://pan.quark.cn/s/43a39b4d407b",
+      "v": 0.14,
+      "a": 0.1,
+      "d": 0.56,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 60
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 70,
+      "coder": "mia-vad-2b",
+      "likes": 222,
+      "chars": 2,
+      "text": "你好",
+      "v": 0.01,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 61
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 73,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 7,
+      "text": "@仙尊的大肥鱼",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 62
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 75,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 78,
+      "text": "@卡哇伊の57酱 @没想到网名就不取了 @胡羽1490 @一只爱画画的电磁鹅 @冰冻西瓜UP @无聊的犹格斯 @鹅补药上学 @Q东一 @攻击力X-X教大教主",
+      "v": 0.0,
+      "a": 0.14,
+      "d": 0.54,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 63
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 80,
+      "coder": "mia-vad-2b",
+      "likes": 175,
+      "chars": 3,
+      "text": "结局：",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 64
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 81,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 8,
+      "text": "@巧乐兹里的乐子",
+      "v": 0.05,
+      "a": 0.2,
+      "d": 0.52,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 65
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 84,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 14,
+      "text": "@高性能萝卜- 纳尼玩h的来",
+      "v": 0.03,
+      "a": 0.17,
+      "d": 0.54,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 66
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 86,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 48,
+      "text": "酒鬼女神的酒诡手机版不用谢https://pan.quark.cn/s/43a39b4d407b",
+      "v": 0.18,
+      "a": 0.11,
+      "d": 0.58,
+      "reasons": [
+        "含URL/网盘链接（导流）",
+        "跨条目重复（首见于 211224#67）"
+      ],
+      "id": 67
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 87,
+      "coder": "mia-vad-2b",
+      "likes": 535,
+      "chars": 4,
+      "text": "你们懂的",
+      "v": -0.03,
+      "a": 0.15,
+      "d": 0.58,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 68
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 90,
+      "coder": "mia-vad-2b",
+      "likes": 44,
+      "chars": 4,
+      "text": "哦对了快",
+      "v": 0.01,
+      "a": 0.32,
+      "d": 0.57,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 69
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 99,
+      "coder": "mia-vad-2b",
+      "likes": 41,
+      "chars": 4,
+      "text": "她真好看",
+      "v": 0.63,
+      "a": 0.34,
+      "d": 0.52,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 70
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 102,
+      "coder": "mia-vad-2b",
+      "likes": 218,
+      "chars": 3,
+      "text": "打核爆",
+      "v": -0.65,
+      "a": 0.7,
+      "d": 0.85,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 71
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 117,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 7,
+      "text": "@夏雀_zZZ",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 72
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211224.json",
+      "src_id": 120,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 10,
+      "text": "@Muzaikaku",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 73
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 10,
+      "coder": "mia-vad-2b",
+      "likes": 67,
+      "chars": 4,
+      "text": "这是什么",
+      "v": -0.01,
+      "a": 0.05,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 74
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 12,
+      "coder": "mia-vad-2b",
+      "likes": 54,
+      "chars": 3,
+      "text": "依旧…",
+      "v": -0.03,
+      "a": 0.08,
+      "d": 0.47,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 75
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 28,
+      "coder": "mia-vad-2b",
+      "likes": 17,
+      "chars": 4,
+      "text": "征兵成功",
+      "v": 0.36,
+      "a": 0.29,
+      "d": 0.57,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 76
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 40,
+      "coder": "mia-vad-2b",
+      "likes": 9,
+      "chars": 4,
+      "text": "我不明白",
+      "v": -0.12,
+      "a": 0.24,
+      "d": 0.36,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 77
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 55,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 1,
+      "text": "😂",
+      "v": 0.07,
+      "a": 0.38,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）",
+        "跨条目重复（首见于 211022#36）"
+      ],
+      "id": 78
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 57,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 2,
+      "text": "依旧",
+      "v": 0.0,
+      "a": 0.06,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 79
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 66,
+      "coder": "mia-vad-2b",
+      "likes": 3,
+      "chars": 3,
+      "text": "666",
+      "v": 0.06,
+      "a": 0.34,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）",
+        "跨条目重复（首见于 211022#330）"
+      ],
+      "id": 80
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 74,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 2,
+      "text": "s1",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 81
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 83,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 4,
+      "text": "玩了一天",
+      "v": 0.04,
+      "a": 0.14,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 82
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 95,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 6,
+      "text": "点击输入文本",
+      "v": 0.0,
+      "a": 0.0,
+      "d": 0.52,
+      "reasons": [
+        "人工审读：无语义占位文本"
+      ],
+      "id": 83
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 105,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "要撤离时",
+      "v": -0.06,
+      "a": 0.06,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 84
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 107,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "@离康凤",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 85
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 110,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 7,
+      "text": "@渃真宅_zy",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 86
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 113,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 27,
+      "text": "https://b23.tv/BV1aucuzwEu3",
+      "v": 0.01,
+      "a": 0.04,
+      "d": 0.51,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 87
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 117,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "依旧征兵",
+      "v": -0.05,
+      "a": 0.1,
+      "d": 0.68,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 88
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 124,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 11,
+      "text": "@枯血酱青愁 入坑吧！",
+      "v": 0.47,
+      "a": 0.36,
+      "d": 0.61,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 89
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 128,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "哪一集",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 90
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 148,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "@梅迪哇",
+      "v": 0.0,
+      "a": 0.03,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 91
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 153,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 8,
+      "text": "@陌陌一暗区突围",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 92
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 158,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "@贯日虹",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 93
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 162,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 51,
+      "text": "早就有经验了，不然你猜猜我当年是怎么入坑使命召唤https://b23.tv/BV1CL41147Vw",
+      "v": 0.08,
+      "a": 0.24,
+      "d": 0.64,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 94
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 167,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 19,
+      "text": "@体育馆仓库看看多可爱,所以快入坑暗区",
+      "v": 0.52,
+      "a": 0.41,
+      "d": 0.71,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 95
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 168,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 34,
+      "text": "【征兵广告-哔哩哔哩】 https://b23.tv/8u1CuSw",
+      "v": 0.0,
+      "a": 0.03,
+      "d": 0.51,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 96
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 169,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "1738",
+      "v": 0.0,
+      "a": 0.0,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 97
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 170,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 15,
+      "text": "@WholeLottaRein",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.52,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 98
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 180,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 5,
+      "text": "@氯化亚童",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 99
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 182,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 14,
+      "text": "@小vvvvvvvvwvvv",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 100
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 183,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "太好玩了",
+      "v": 0.68,
+      "a": 0.62,
+      "d": 0.6,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 101
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 186,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 27,
+      "text": "https://b23.tv/BV1EJ4m1E7ac",
+      "v": 0.01,
+      "a": 0.04,
+      "d": 0.5,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 102
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 190,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 1,
+      "text": "立",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.54,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 103
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 198,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 14,
+      "text": "BGM是啥？@听歌识曲小助手",
+      "v": 0.0,
+      "a": 0.06,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 104
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 200,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 72,
+      "text": "@HINA来咯 \n@焦员烽 \n@二刺猿贷盐人 \n@抢走你呀 @所有的爱也是真的 \n@对热诱哈气的红外弹 \n@七七星云椒 \n@aaa建材批发捞比瞪",
+      "v": 0.08,
+      "a": 0.3,
+      "d": 0.61,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 105
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 207,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "哈哈……",
+      "v": 0.49,
+      "a": 0.44,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 106
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 209,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "极限了",
+      "v": -0.31,
+      "a": 0.42,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 107
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 210,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "什么歌",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 108
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 211,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "实际上",
+      "v": 0.0,
+      "a": 0.0,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 109
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 222,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "求bgm",
+      "v": 0.1,
+      "a": 0.17,
+      "d": 0.47,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 110
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 227,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 6,
+      "text": "@per嫣然",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 111
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 233,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "征兵",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.56,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 112
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 234,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 1,
+      "text": "劲",
+      "v": 0.05,
+      "a": 0.3,
+      "d": 0.52,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 113
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 240,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 10,
+      "text": "@无敌贝利亚大王_-",
+      "v": 0.0,
+      "a": 0.05,
+      "d": 0.52,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 114
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 250,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 2,
+      "text": "下了",
+      "v": -0.01,
+      "a": 0.01,
+      "d": 0.52,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 115
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 253,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 2,
+      "text": "三天",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 116
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211408.json",
+      "src_id": 255,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 14,
+      "text": "@暗区突围 @游戏策划117",
+      "v": 0.0,
+      "a": 0.03,
+      "d": 0.53,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 117
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 14,
+      "coder": "mia-vad-2b",
+      "likes": 35,
+      "chars": 5,
+      "text": "小爱的看法",
+      "v": 0.0,
+      "a": 0.0,
+      "d": 0.51,
+      "reasons": [
+        "人工审读：无语义片段"
+      ],
+      "id": 118
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 78,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 3,
+      "text": "站正方",
+      "v": 0.01,
+      "a": 0.07,
+      "d": 0.63,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 119
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 79,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 14,
+      "text": "上条艾特原视频在这里@乐盈-",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 120
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 85,
+      "coder": "mia-vad-2b",
+      "likes": 3,
+      "chars": 4,
+      "text": "爱是放手",
+      "v": 0.07,
+      "a": 0.12,
+      "d": 0.55,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 121
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 87,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 12,
+      "text": "@宋今天 很经典，很精彩",
+      "v": 0.66,
+      "a": 0.48,
+      "d": 0.59,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 122
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 90,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "痴迷？",
+      "v": -0.03,
+      "a": 0.18,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 123
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 99,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "钞能力",
+      "v": -0.02,
+      "a": 0.21,
+      "d": 0.57,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 124
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 102,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 11,
+      "text": "我刘阴带小鸟在线观看！",
+      "v": 0.34,
+      "a": 0.47,
+      "d": 0.67,
+      "reasons": [
+        "人工审读：语义不清（乱码梗）"
+      ],
+      "id": 125
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 114,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 6,
+      "text": "@巧合-_-",
+      "v": -0.01,
+      "a": 0.16,
+      "d": 0.49,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 126
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 129,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "@中哩哩",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 127
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 158,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 2,
+      "text": "反方",
+      "v": -0.03,
+      "a": 0.02,
+      "d": 0.52,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 128
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 161,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 16,
+      "text": "@观海听浪声-一串乱码 说哭我了",
+      "v": -0.58,
+      "a": 0.61,
+      "d": 0.33,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 129
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 176,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 5,
+      "text": "49:30",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "人工审读：时间戳噪音"
+      ],
+      "id": 130
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 185,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 8,
+      "text": "@NESTARo",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 131
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 187,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 6,
+      "text": "@Btyyb",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 132
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 191,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "钞能力？",
+      "v": -0.07,
+      "a": 0.25,
+      "d": 0.53,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 133
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 193,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "我会不用",
+      "v": -0.09,
+      "a": 0.1,
+      "d": 0.52,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 134
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 196,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "@丰年r",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 135
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 197,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 12,
+      "text": "@Quondam_ 好看",
+      "v": 0.5,
+      "a": 0.28,
+      "d": 0.52,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 136
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 200,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 5,
+      "text": "26:56",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "人工审读：时间戳噪音"
+      ],
+      "id": 137
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211621.json",
+      "src_id": 213,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 1,
+      "text": "会",
+      "v": 0.02,
+      "a": 0.05,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 138
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 39,
+      "coder": "mia-vad-2b",
+      "likes": 22,
+      "chars": 2,
+      "text": "确实",
+      "v": 0.0,
+      "a": 0.13,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 139
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 88,
+      "coder": "mia-vad-2b",
+      "likes": 14,
+      "chars": 4,
+      "text": "千言万语",
+      "v": -0.01,
+      "a": 0.16,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 140
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 97,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 4,
+      "text": "刷到的唉",
+      "v": -0.3,
+      "a": 0.25,
+      "d": 0.39,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 141
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 134,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 15,
+      "text": "我是你可堪回首的记忆--李小盛",
+      "v": 0.09,
+      "a": 0.11,
+      "d": 0.51,
+      "reasons": [
+        "人工审读：含个人署名（隐私风险）"
+      ],
+      "id": 142
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 174,
+      "coder": "mia-vad-2b",
+      "likes": 3,
+      "chars": 2,
+      "text": "秒吃",
+      "v": 0.19,
+      "a": 0.19,
+      "d": 0.63,
+      "reasons": [
+        "过短（≤4字，信号不足）",
+        "跨条目重复（首见于 211022#337）"
+      ],
+      "id": 143
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 191,
+      "coder": "mia-vad-2b",
+      "likes": 3,
+      "chars": 9,
+      "text": "@mizigooo",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 144
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 196,
+      "coder": "mia-vad-2b",
+      "likes": 3,
+      "chars": 4,
+      "text": "年更up",
+      "v": 0.07,
+      "a": 0.1,
+      "d": 0.59,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 145
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 221,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 3,
+      "text": "来 走",
+      "v": 0.04,
+      "a": 0.14,
+      "d": 0.71,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 146
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 223,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 6,
+      "text": "@是阿円哟_",
+      "v": 0.0,
+      "a": 0.04,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 147
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 226,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 18,
+      "text": "@小小弟布林 zx不能落入虚无主义啊",
+      "v": -0.24,
+      "a": 0.35,
+      "d": 0.63,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 148
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 248,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 21,
+      "text": "@实在找不到能用的名字 @无敌chu方大王",
+      "v": -0.03,
+      "a": 0.11,
+      "d": 0.48,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 149
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 253,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 7,
+      "text": "@7915野尽",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 150
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 255,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 4,
+      "text": "热爱生命",
+      "v": 0.54,
+      "a": 0.23,
+      "d": 0.54,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 151
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 256,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 4,
+      "text": "俺来了！",
+      "v": 0.5,
+      "a": 0.58,
+      "d": 0.74,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 152
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 257,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 3,
+      "text": "第二！",
+      "v": 0.14,
+      "a": 0.4,
+      "d": 0.71,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 153
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 266,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 14,
+      "text": "@Millennium-千年",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 154
+    },
+    {
+      "source_file": "bilibili_vad_20261217_211849.json",
+      "src_id": 280,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 4,
+      "text": "@橘前克",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 155
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 53,
+      "coder": "mia-vad-2b",
+      "likes": 22,
+      "chars": 4,
+      "text": "忆！悟！",
+      "v": 0.04,
+      "a": 0.29,
+      "d": 0.53,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 156
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 85,
+      "coder": "mia-vad-2b",
+      "likes": 10,
+      "chars": 2,
+      "text": "牛的",
+      "v": 0.47,
+      "a": 0.21,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 157
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 113,
+      "coder": "mia-vad-2b",
+      "likes": 6,
+      "chars": 56,
+      "text": "}空闲时在网上做-%任务多不限制时间地点每天花一两个小时做个月能够获得三千多元的收入我觉得也还行！放动态了！！！",
+      "v": 0.47,
+      "a": 0.45,
+      "d": 0.73,
+      "reasons": [
+        "人工审读：兼职广告导流"
+      ],
+      "id": 158
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 136,
+      "coder": "mia-vad-2b",
+      "likes": 6,
+      "chars": 3,
+      "text": "总集篇",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 159
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 137,
+      "coder": "mia-vad-2b",
+      "likes": 6,
+      "chars": 3,
+      "text": "三口气",
+      "v": -0.01,
+      "a": 0.08,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 160
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 144,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 13,
+      "text": "@江漓溟 可以腾出时间看看",
+      "v": 0.11,
+      "a": 0.17,
+      "d": 0.64,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 161
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 155,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 49,
+      "text": "点赞了，我用任务平台一天花一两小时都能赚个七八十的生活费，都是时间的积累 贴在东泰啦 来看看🌹🌹🌹",
+      "v": 0.58,
+      "a": 0.4,
+      "d": 0.68,
+      "reasons": [
+        "人工审读：兼职广告导流"
+      ],
+      "id": 162
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 156,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 41,
+      "text": "大学生亲测，\n一天能有几十上百\n虽然多的没有主要轻松无脑操作一天一两小时\n放动态啦",
+      "v": 0.37,
+      "a": 0.29,
+      "d": 0.64,
+      "reasons": [
+        "人工审读：兼职广告导流"
+      ],
+      "id": 163
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 164,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 3,
+      "text": "1坤年",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 164
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 178,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 4,
+      "text": "飞升了🥺",
+      "v": 0.2,
+      "a": 0.31,
+      "d": 0.42,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 165
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 181,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 23,
+      "text": "中国人必须看这种视频，符合基本盘的特性，稳啦！",
+      "v": 0.56,
+      "a": 0.52,
+      "d": 0.8,
+      "reasons": [
+        "人工审读：语义疑似：反讽判正向"
+      ],
+      "id": 166
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 184,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 2,
+      "text": "哇焯",
+      "v": 0.12,
+      "a": 0.58,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 167
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 190,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 6,
+      "text": "@执灯人-w",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 168
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 195,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 10,
+      "text": "@不灭元始相已！悟！",
+      "v": 0.49,
+      "a": 0.53,
+      "d": 0.65,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 169
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 210,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 28,
+      "text": "@睡大摸 @鸣狐TSUKI @风之传说007 @于梦求真",
+      "v": 0.0,
+      "a": 0.03,
+      "d": 0.53,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 170
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 217,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 4,
+      "text": "疑？悟！",
+      "v": -0.03,
+      "a": 0.5,
+      "d": 0.54,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 171
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 223,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 3,
+      "text": "开睡！",
+      "v": 0.11,
+      "a": 0.24,
+      "d": 0.75,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 172
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 225,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 4,
+      "text": "咦？悟！",
+      "v": 0.15,
+      "a": 0.48,
+      "d": 0.52,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 173
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 227,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 3,
+      "text": "你没悟",
+      "v": -0.57,
+      "a": 0.42,
+      "d": 0.7,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 174
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 237,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 1,
+      "text": "踩",
+      "v": -0.07,
+      "a": 0.04,
+      "d": 0.57,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 175
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 244,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 2,
+      "text": "啊？",
+      "v": -0.03,
+      "a": 0.38,
+      "d": 0.47,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 176
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 247,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 4,
+      "text": "阿赖耶识",
+      "v": 0.0,
+      "a": 0.0,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 177
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 250,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 3,
+      "text": "大视频",
+      "v": 0.01,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 178
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 252,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 2,
+      "text": "已悟",
+      "v": 0.07,
+      "a": 0.16,
+      "d": 0.54,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 179
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 253,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 4,
+      "text": "真24h",
+      "v": 0.05,
+      "a": 0.11,
+      "d": 0.52,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 180
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 254,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 4,
+      "text": "义！悟！",
+      "v": 0.32,
+      "a": 0.51,
+      "d": 0.6,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 181
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 258,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 37,
+      "text": "@AI全文总结 @有趣的程序员 @360安全卫士官方账号 @AI视频小助理",
+      "v": 0.02,
+      "a": 0.09,
+      "d": 0.54,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 182
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 263,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 3,
+      "text": "你悟了",
+      "v": -0.03,
+      "a": 0.36,
+      "d": 0.65,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 183
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 264,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 2,
+      "text": "nb",
+      "v": -0.03,
+      "a": 0.13,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 184
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 268,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 20,
+      "text": "@piz乙a @显像管 这个up讲的可以",
+      "v": 0.43,
+      "a": 0.28,
+      "d": 0.59,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 185
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 270,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 3,
+      "text": "亿口气",
+      "v": -0.01,
+      "a": 0.34,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 186
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 273,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 12,
+      "text": "@祈声Nel 来思考人生",
+      "v": 0.0,
+      "a": 0.1,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 187
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 277,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 2,
+      "text": "哥？",
+      "v": 0.0,
+      "a": 0.14,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 188
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 279,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 3,
+      "text": "wtf",
+      "v": -0.74,
+      "a": 0.74,
+      "d": 0.61,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 189
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 280,
+      "coder": "mia-vad-2b",
+      "likes": 5,
+      "chars": 39,
+      "text": "@啊梓想睡觉@隐投之病@Viper_逸修@青麟不是柴@Xiaoxuan_426",
+      "v": -0.01,
+      "a": 0.09,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 190
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212028.json",
+      "src_id": 287,
+      "coder": "mia-vad-2b",
+      "likes": 3,
+      "chars": 49,
+      "text": "我这种普通人，还是不折腾别的了，老实上班吧，，闲时电脑做点小活，每月也能多一千，抓紧多存点钱再说了",
+      "v": 0.12,
+      "a": 0.24,
+      "d": 0.62,
+      "reasons": [
+        "人工审读：兼职广告导流"
+      ],
+      "id": 191
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 21,
+      "coder": "mia-vad-2b",
+      "likes": 3748,
+      "chars": 2,
+      "text": "神作",
+      "v": 0.7,
+      "a": 0.44,
+      "d": 0.55,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 192
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 40,
+      "coder": "mia-vad-2b",
+      "likes": 1061,
+      "chars": 2,
+      "text": "阿这",
+      "v": -0.29,
+      "a": 0.35,
+      "d": 0.42,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 193
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 67,
+      "coder": "mia-vad-2b",
+      "likes": 213,
+      "chars": 4,
+      "text": "然后……",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 194
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 74,
+      "coder": "mia-vad-2b",
+      "likes": 212,
+      "chars": 24,
+      "text": "@火柴人AlanBecker up小心视频被盗用",
+      "v": -0.13,
+      "a": 0.25,
+      "d": 0.62,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 195
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 107,
+      "coder": "mia-vad-2b",
+      "likes": 78,
+      "chars": 3,
+      "text": "666",
+      "v": 0.06,
+      "a": 0.34,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）",
+        "跨条目重复（首见于 211022#330）"
+      ],
+      "id": 196
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 118,
+      "coder": "mia-vad-2b",
+      "likes": 75,
+      "chars": 2,
+      "text": "6！",
+      "v": 0.22,
+      "a": 0.48,
+      "d": 0.54,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 197
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 130,
+      "coder": "mia-vad-2b",
+      "likes": 58,
+      "chars": 7,
+      "text": "一 模 一 样",
+      "v": -0.1,
+      "a": 0.17,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 198
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 139,
+      "coder": "mia-vad-2b",
+      "likes": 49,
+      "chars": 4,
+      "text": "完美首页",
+      "v": 0.52,
+      "a": 0.23,
+      "d": 0.53,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 199
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 176,
+      "coder": "mia-vad-2b",
+      "likes": 36,
+      "chars": 3,
+      "text": "？？？",
+      "v": -0.04,
+      "a": 0.35,
+      "d": 0.47,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 200
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 196,
+      "coder": "mia-vad-2b",
+      "likes": 28,
+      "chars": 4,
+      "text": "好耶！@",
+      "v": 0.66,
+      "a": 0.63,
+      "d": 0.6,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 201
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 217,
+      "coder": "mia-vad-2b",
+      "likes": 22,
+      "chars": 4,
+      "text": "上报纸了",
+      "v": -0.04,
+      "a": 0.19,
+      "d": 0.62,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 202
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 267,
+      "coder": "mia-vad-2b",
+      "likes": 17,
+      "chars": 38,
+      "text": "快去看火柴人vs物理！https://b23.tv/BV1cG411e75o",
+      "v": 0.19,
+      "a": 0.35,
+      "d": 0.6,
+      "reasons": [
+        "含URL/网盘链接（导流）"
+      ],
+      "id": 203
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 301,
+      "coder": "mia-vad-2b",
+      "likes": 22,
+      "chars": 4,
+      "text": "万恶之源",
+      "v": -0.83,
+      "a": 0.61,
+      "d": 0.62,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 204
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212243.json",
+      "src_id": 304,
+      "coder": "mia-vad-2b",
+      "likes": 14,
+      "chars": 15,
+      "text": "前传：BV1tiwjzSEZr",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "人工审读：纯BV号引用"
+      ],
+      "id": 205
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 1,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 89,
+      "text": "@绚丽的金盏花 @生横趣妙牢电 @小米走熊 @小肥鱼小馒 @超熊的高冷 @坚强的黄昏投手 @臭猫Smellycat3 @网友乐顺宾 @不怕人的光明 @バオイェン 这个时间短，看完",
+      "v": 0.0,
+      "a": 0.16,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 206
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 2,
+      "coder": "mia-vad-2b",
+      "likes": 3,
+      "chars": 81,
+      "text": "@活泼可爱的美美 @一只可爱小送 @神奇整活的巾巾啊 @守护之心_ @平成骑士永恒 @后室迷驾到 @满天昕yx @普通的南海 @小柴尘泽-取关木飞 @韵染清hyz",
+      "v": 0.03,
+      "a": 0.13,
+      "d": 0.54,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 207
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 5,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 22,
+      "text": "@-向-阳-而-生- 这次不整你了，过来听歌",
+      "v": 0.23,
+      "a": 0.25,
+      "d": 0.69,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 208
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 6,
+      "coder": "mia-vad-2b",
+      "likes": 3,
+      "chars": 30,
+      "text": "@想为生活加点言 @云衢yunqu @L日落西山L @胡比娅",
+      "v": 0.01,
+      "a": 0.07,
+      "d": 0.53,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 209
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 11,
+      "coder": "mia-vad-2b",
+      "likes": 4,
+      "chars": 29,
+      "text": "@红色冰岛人 跟我一起emo，要是虾吧唧回复，回头给你配了",
+      "v": -0.3,
+      "a": 0.33,
+      "d": 0.58,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 210
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 14,
+      "coder": "mia-vad-2b",
+      "likes": 2,
+      "chars": 2,
+      "text": "喜欢",
+      "v": 0.58,
+      "a": 0.27,
+      "d": 0.52,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 211
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 16,
+      "coder": "mia-vad-2b",
+      "likes": 15,
+      "chars": 3,
+      "text": "。你好",
+      "v": 0.01,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 212
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 22,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 2,
+      "text": "可以",
+      "v": 0.29,
+      "a": 0.22,
+      "d": 0.54,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 213
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 31,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "@林小貪",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 214
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 34,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "@白帝二",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 215
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 35,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 33,
+      "text": "【庆祝】154.83.窗外14.245窗外取消就是【嘿哈】【天啊】",
+      "v": 0.47,
+      "a": 0.71,
+      "d": 0.56,
+      "reasons": [
+        "人工审读：语义不清（乱码）"
+      ],
+      "id": 216
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 37,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 2,
+      "text": "好听",
+      "v": 0.52,
+      "a": 0.27,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 217
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 43,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 13,
+      "text": "@是一只小破孩 来欣赏音乐",
+      "v": 0.27,
+      "a": 0.18,
+      "d": 0.59,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 218
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 45,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "好听爱听",
+      "v": 0.64,
+      "a": 0.38,
+      "d": 0.55,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 219
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 47,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "吓尿了",
+      "v": -0.66,
+      "a": 0.73,
+      "d": 0.33,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 220
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 49,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 2,
+      "text": "妈妈",
+      "v": 0.0,
+      "a": 0.03,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 221
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 50,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "有歌单吗",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 222
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 52,
+      "coder": "mia-vad-2b",
+      "likes": 20,
+      "chars": 14,
+      "text": "依旧肝上长了一个@白白的空格",
+      "v": -0.23,
+      "a": 0.25,
+      "d": 0.4,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 223
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 53,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 5,
+      "text": "@真人特遣",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 224
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 56,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 6,
+      "text": "@扶墙oqo",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 225
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 66,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 11,
+      "text": "@送你个球 @hj卡戎",
+      "v": 0.04,
+      "a": 0.15,
+      "d": 0.58,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 226
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 67,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 13,
+      "text": "@_青_水_ @输入名称l",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 227
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 70,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "夺少",
+      "v": -0.03,
+      "a": 0.11,
+      "d": 0.56,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 228
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 73,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 11,
+      "text": "@goodbigtom",
+      "v": 0.05,
+      "a": 0.04,
+      "d": 0.52,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 229
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 76,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "好好听",
+      "v": 0.55,
+      "a": 0.28,
+      "d": 0.53,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 230
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 78,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "000",
+      "v": 0.0,
+      "a": 0.01,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 231
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 79,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 13,
+      "text": "@陈然想睡觉 @在下墨清霜",
+      "v": -0.03,
+      "a": 0.08,
+      "d": 0.49,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 232
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 81,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 8,
+      "text": "@能治百病的刀片",
+      "v": 0.01,
+      "a": 0.28,
+      "d": 0.59,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 233
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 82,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 1,
+      "text": "5",
+      "v": 0.0,
+      "a": 0.09,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 234
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 84,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 4,
+      "text": "作者牛逼",
+      "v": 0.63,
+      "a": 0.49,
+      "d": 0.69,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 235
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 85,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 2,
+      "text": "……",
+      "v": -0.01,
+      "a": 0.02,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）",
+        "跨条目重复（首见于 211224#51）"
+      ],
+      "id": 236
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 86,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 8,
+      "text": "@宓颐 逆天时长",
+      "v": -0.3,
+      "a": 0.44,
+      "d": 0.6,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 237
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 87,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "没海底",
+      "v": -0.11,
+      "a": 0.07,
+      "d": 0.49,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 238
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 88,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "真爱粉",
+      "v": 0.35,
+      "a": 0.24,
+      "d": 0.54,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 239
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 89,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "@薇娅娜",
+      "v": 0.0,
+      "a": 0.02,
+      "d": 0.51,
+      "reasons": [
+        "含@提及（匿名化违规）",
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 240
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 90,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 9,
+      "text": "@是白小弈不是祏弌",
+      "v": 0.0,
+      "a": 0.03,
+      "d": 0.53,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 241
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 91,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "俩币",
+      "v": -0.01,
+      "a": 0.04,
+      "d": 0.51,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 242
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 98,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 4,
+      "text": "好好好👍",
+      "v": 0.51,
+      "a": 0.3,
+      "d": 0.59,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 243
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 99,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 7,
+      "text": "(=・ω・=)",
+      "v": 0.24,
+      "a": 0.22,
+      "d": 0.5,
+      "reasons": [
+        "人工审读：纯颜文字，无语义"
+      ],
+      "id": 244
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 101,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 5,
+      "text": "1000+",
+      "v": 0.01,
+      "a": 0.05,
+      "d": 0.5,
+      "reasons": [
+        "人工审读：无语义计数"
+      ],
+      "id": 245
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 102,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "三连咯",
+      "v": 0.29,
+      "a": 0.29,
+      "d": 0.57,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 246
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 103,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 7,
+      "text": "刘雨维我喜欢你",
+      "v": 0.66,
+      "a": 0.43,
+      "d": 0.62,
+      "reasons": [
+        "人工审读：含真实人名（隐私风险）"
+      ],
+      "id": 247
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 104,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 2,
+      "text": "nb",
+      "v": -0.03,
+      "a": 0.13,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）",
+        "跨条目重复（首见于 212028#264）"
+      ],
+      "id": 248
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 108,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 11,
+      "text": "@白白的空格up主nb",
+      "v": 0.03,
+      "a": 0.14,
+      "d": 0.53,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 249
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 112,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 3,
+      "text": "爱了😍",
+      "v": 0.7,
+      "a": 0.58,
+      "d": 0.58,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 250
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 115,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 17,
+      "text": "怎么会有这么痛的歌@溯雪留诗 饿啊",
+      "v": -0.49,
+      "a": 0.49,
+      "d": 0.36,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 251
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 116,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 41,
+      "text": "@晚枫云梦 @你的呼吸成手动挡了 @芝麻不作死 @张_3b 这期不给大份给你们次了",
+      "v": -0.07,
+      "a": 0.4,
+      "d": 0.71,
+      "reasons": [
+        "含@提及（匿名化违规）"
+      ],
+      "id": 252
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 117,
+      "coder": "mia-vad-2b",
+      "likes": 0,
+      "chars": 1,
+      "text": "攥",
+      "v": -0.01,
+      "a": 0.01,
+      "d": 0.53,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 253
+    },
+    {
+      "source_file": "bilibili_vad_20261217_212426.json",
+      "src_id": 119,
+      "coder": "mia-vad-2b",
+      "likes": 1,
+      "chars": 3,
+      "text": "111",
+      "v": 0.0,
+      "a": 0.07,
+      "d": 0.5,
+      "reasons": [
+        "过短（≤4字，信号不足）"
+      ],
+      "id": 254
+    }
+  ],
+  "human_reviewed_count": 18
+}

@@ -69,6 +69,7 @@
 | 101 | 2026-12-12 | `ignore_globs` 用 `**/doc/...` 写法排除文件失效（多搜而非少搜）：判定性检查第一次搜索命中本轮刚写入的文件、属自证；「所有命中都在 X」类结论不可靠，「无命中」类结论不受影响 | ✅ 已入账为已知工具限制；判定性检查统一改用「快照 + grep」；阶段4 术语检查方法已复核、原判定成立 |
 | 102 | 2026-12-15 | 上一轮回答「训练 NF4 / 部署 AWQ」只说模型家族与量化口径，未写死 LoRA→AWQ 产物链（bf16 底座→合并 LoRA→再 AWQ）与判定对象=部署件，易被理解为「LoRA 可直接挂现成 AWQ」 | ✅ 建造者裁决补正，条款照录 `doc/12月阶段/云端AI简报补充条款_v2.0补1_20261215.md`；执行者未代填授权、未改条款文字 |
 | 103 | 2026-12-15 | 训练前导出逐行哈希口径错配：哈希对**源文件带空格原始行**算，导出块正文却是**紧凑 JSON 行**，云端用块核对会 20/20 全不符、误停 | ✅ 修正为对导出块实际行算哈希（20/20 复核通过），原口径移入附录标明「勿用于云端核对」；根因是「哈希对象 ≠ 交付对象」 |
+| 104 | 2026-12-17 | decider-ai 1.10.0 的 `PrefixCache` 与 transformers 5.23 的 qwen3_5 缓存接口不兼容（`AttributeError: 'PrefixCache' object has no attribute 'get_conv_state'`），README 官方示例代码在当前环境直接崩溃 | ✅ 按旧接口语义补 `get_conv_state` / `get_recurrent_state` / `is_recording_past` 三方法兼容补丁（未降级 transformers），带补丁的官方代码输出与 vad_infer.py 逐字一致；详见正文 #104 |
 
 ---
 
@@ -1176,3 +1177,18 @@
 - **解决**：提案 v1.22 已修订（§3.1 表达侧/触发侧分岔 + 落点④新增）；本条目入册后执行者以本三层口径为准。真实评论的**表达侧**用法（原话即目标风格）正是从"像用户"直接推出的。
 - **教训**：定性项目目标前先查宪法层原文（批注系列的"她"框架）与最新建造者澄清，不要从单一装置文档（M2 规格）外推全项目目标——装置文档描述的是"怎么验收"，不是"为什么造"。
 
+
+## 104. decider-ai PrefixCache 与 transformers 5.23 缓存接口不兼容（✅ 已解决，2026-12-17）
+
+- **现象**：VAD_Auth 新增 mia-vad-2b 调用脚本时，按 README 官方示例跑通加载后，推理首步即崩：`AttributeError: 'PrefixCache' object has no attribute 'get_conv_state'`（出错点 `transformers/models/qwen3_5/modeling_qwen3_5.py:558`）。
+- **根因**：transformers 5.23 重构了 qwen3_5 线性注意力（delta-net）层的缓存 API——prefill 路径改为先 `get_conv_state` / `get_recurrent_state` 读旧态、再 `update_conv_state` / `update_recurrent_state` 写新态，另增 `is_recording_past` 区分单步解码；而 decider-ai 1.10.0 的 `PrefixCache`（鸭子类型缓存）只实现了旧接口（`update_conv_state` 等），模型配置声明的 transformers 5.17.0 为其开发基线。
+- **解决**：按项目纪律不做高风险大版本降级，在 `VAD_Auth/vad_infer.py` 内对 `PrefixCache` 打兼容补丁，按其只读前缀缓存语义补齐三方法：`get_conv_state` 返回存档 conv 态、`get_recurrent_state` 返回 `layers[i].recurrent_states[0]`（即旧版 transformers 直接访问的字段）、`is_recording_past` 恒 False。补丁后官方示例代码与脚本输出逐字一致（valence 1.97 / sentiment 正面 0.937），语义等价成立。
+- **教训**：第三方推理框架（decider-ai）自带鸭子类型 Cache 时，对 transformers 版本变动最脆弱；升级/混装依赖前先核对模型卡声明的 `transformers_version` 与本机版本是否同代。附带发现：flash-linear-attention 已安装但 transformers 在 Windows（无 triton）下仍走参考实现，功能正确、仅速度慢，属已知环境限制非错误。
+
+---
+
+## 108. 云端移交单把标注工具误写为训练对象（✅ 已更正，2026-12-17）
+- **现象**：执行者起草《云端移交单_mia-vad-2b_VAD语料训练》时，把社区现成的 VAD 标注专用模型 mia-vad-2b 误定性为"本项目待训练模型"，移交单标题与任务定义（"继续训练 mia-vad-2b"）随之全错。
+- **根因**：只凭语料 JSON 里 `coder=mia-vad-2b` 字段就推断其为被训练模型，未向建造者核实该模型来历与云端训练目标；且在"云端训练对象是什么"这一关键空白未钉死前就动笔成文。
+- **更正**：建造者澄清流水线＝mia-vad-2b 批量标注 → 人工复查筛选/改判 → 1809 条训练集；训练对象实为 Qwen3-14B（m2 v18 映射，NF4 QLoRA，底座 SHA 82289ba7… 冻结，产物链 bf16→合并 LoRA→AWQ→部署件，判定对象为部署件）。移交单重写为《云端移交单_m2_v18_Qwen3-14B训练_20261217.md》，旧单与旧包 mia_vad_train_pkg_20261217.zip 删除（回收站），训练包更名重打包（version v1.35 在册）。
+- **教训**：移交单/训练单这类任务定义型文档动笔前必须先钉死三个空——训练对象是什么、基座是什么、判定对象是什么；数据字段里的模型代号（coder=mia-vad-2b）只说明标注来源，不等于训练对象。
